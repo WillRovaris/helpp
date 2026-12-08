@@ -5,14 +5,15 @@ import { useAuth } from "../auth/AuthContext";
 import { useCasa } from "../casa/CasaContext";
 import { Botao, Chip, estiloInput, TelaFormulario } from "../components/ui";
 import { mesDeReferencia, useCartoes, useCategorias } from "../data/hooks";
-import { totalDaCategoriaNoMes } from "../data/limites";
+import { despesasDoMes, entradasDoMes, totalDaCategoriaNoMes } from "../data/limites";
 import { avisoLimite } from "../lib/limites";
-import { emojiCategoria, FORMAS_PAGAMENTO, type FormaPagamento } from "../data/tipos";
+import { emojiCategoria, FORMAS_PAGAMENTO, type FormaPagamento, type Receita, tipoReceita } from "../data/tipos";
 import { SeletorCategoria } from "../components/SeletorCategoria";
 import { idPrincipal } from "../lib/categorias";
 import { diaMes, faturaDaCompra, somarMeses } from "../lib/fatura";
-import { centavosDoTexto, formatarReais, gerarUuid, hojeISO, isoDeTextoBR, mascaraData, rotuloDia, somarDias } from "../lib/format";
-import { linhas, obter } from "../offline/banco";
+import { centavosDoTexto, formatarReais, gerarUuid, hojeISO, isoDeTextoBR, MESES, mascaraData, rotuloDia, somarDias } from "../lib/format";
+import { passouDasEntradas } from "../lib/saldo";
+import { gravarMeta, lerMeta, linhas, obter } from "../offline/banco";
 import { atualizar, excluir as excluirRegistros, inserir, inserirVarios } from "../offline/repo";
 import { type DespesaComparavel, pareceMesmaDespesa } from "../lib/duplicadas";
 import type { RootStackParamList } from "../navigation/types";
@@ -162,6 +163,7 @@ export function GastoFormScreen({ navigation, route }: Props) {
     const categoria = categoriaId ? categorias.find((c) => c.id === idPrincipal(categoriaId, categorias)) : undefined;
     const mesDaDespesa = mesDeReferencia({ data: dataFinal, cartao_id: forma === "credito" ? cartaoId : null, data_pagamento: pagamentoFinal }, cartoes);
     const antes = categoria?.limite ? totalDaCategoriaNoMes(casa.id, categoria.id, mesDaDespesa) : 0;
+    const despesasAntes = despesasDoMes(casa.id, mesDaDespesa);
 
     // Grava no celular (aparece na hora) e sobe para a nuvem na sincronização.
     if (gastoId) {
@@ -184,8 +186,50 @@ export function GastoFormScreen({ navigation, route }: Props) {
     }
     setSalvando(false);
     const aviso = categoria?.limite ? avisoLimite(categoria.nome, antes, totalDaCategoriaNoMes(casa.id, categoria.id, mesDaDespesa), categoria.limite) : null;
-    if (aviso) return Alert.alert(aviso.titulo, aviso.texto, [{ text: "OK", onPress: () => navigation.goBack() }], { cancelable: false });
-    navigation.goBack();
+    const sair = () => navigation.goBack();
+    const depoisDoLimite = () => {
+      if (!perguntarEntradas(mesDaDespesa, despesasAntes, sair)) sair();
+    };
+    if (aviso) return Alert.alert(aviso.titulo, aviso.texto, [{ text: "OK", onPress: depoisDoLimite }], { cancelable: false });
+    depoisDoLimite();
+  }
+
+  /**
+   * Pedido do dono: quando a despesa faz as despesas do mês passarem das entradas, pergunta se a renda
+   * que varia (ex.: a da Thamara, sem salário fixo) foi maior e oferece ajustar só aquele mês.
+   * Salários fixos ficam de fora. Avisa uma vez por mês (de novo só se as entradas mudarem).
+   */
+  function perguntarEntradas(mes: string, despesasAntes: number, sair: () => void): boolean {
+    if (!casa) return false;
+    const entradas = entradasDoMes(casa.id, mes);
+    const totalEntradas = Math.round(entradas.reduce((s, r) => s + r.valor, 0) * 100) / 100;
+    const despesasDepois = despesasDoMes(casa.id, mes);
+    if (!passouDasEntradas(despesasAntes, despesasDepois, totalEntradas)) return false;
+    const chave = `aviso_entradas:${casa.id}:${mes}`;
+    if (lerMeta(chave) === String(totalEntradas)) return false;
+    gravarMeta(chave, String(totalEntradas));
+
+    const nome = (r: Receita) => {
+      const quem = membros.length > 1 ? membros.find((m) => m.user_id === r.recebido_por)?.nome : null;
+      return quem ? `${tipoReceita(r.tipo).nome.toLowerCase()} de ${quem}` : r.descricao || tipoReceita(r.tipo).nome.toLowerCase();
+    };
+    const variaveis = entradas.filter((r) => r.recorrente && r.variavel);
+    const botoes = variaveis.slice(0, 2).map((r) => ({
+      text: `Ajustar ${nome(r)}`,
+      onPress: () => navigation.replace("ReceitaForm", { receitaId: r.id, mes, soEsteMes: true }),
+    }));
+    if (!botoes.length) botoes.push({ text: "Lançar entrada", onPress: () => navigation.replace("ReceitaForm", { mes }) });
+    const nomeMes = MESES[Number(mes.slice(5, 7)) - 1].toLowerCase();
+    Alert.alert(
+      "💡 As despesas passaram das entradas",
+      `Em ${nomeMes}, as despesas (${formatarReais(despesasDepois)}) passaram das entradas (${formatarReais(totalEntradas)}) em ${formatarReais(despesasDepois - totalEntradas)}.\n\n` +
+        (variaveis.length
+          ? "A renda deste mês foi maior? Ajuste só o valor deste mês; os outros meses não mudam."
+          : "Entrou mais dinheiro este mês? Lance a entrada.\n\nDica: em quem não tem salário fixo, marque \"Valor varia todo mês\" na entrada para ajustar direto daqui."),
+      [{ text: "Agora não", style: "cancel", onPress: sair }, ...botoes],
+      { cancelable: false },
+    );
+    return true;
   }
 
   /** Procura despesa igual já lançada (até 1 dia de diferença), na cópia do celular (funciona sem internet). */

@@ -9,7 +9,7 @@ export type RootStackParamList = {
   GastoForm: { gastoId?: string };
   Historico: { categoriaId?: string; mes?: string };
   Entradas: { mes?: string } | undefined;
-  ReceitaForm: { receitaId?: string; mes?: string };
+  ReceitaForm: { receitaId?: string; mes?: string; soEsteMes?: boolean };
   Importar: undefined;
   Contas: { mes?: string } | undefined;
   ContaForm: { contaId?: string; preencher?: { nome?: string; valor?: number; dia?: number; categoriaId?: string | null; meses?: number } };

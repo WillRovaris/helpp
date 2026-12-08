@@ -17,6 +17,23 @@ export function receitaNoMes(r: { data: string; recorrente?: boolean | null; ate
 }
 
 /**
+ * Valor da entrada no mês (YYYY-MM). Entrada que varia (ex.: renda da Thamara) pode ter o valor de um
+ * mês corrigido sem mudar os outros: `ajustes` guarda mês → valor (SQL 29).
+ */
+export function valorNoMes(r: { valor: number; ajustes?: Record<string, number> | null }, mes: string): number {
+  const ajuste = r.ajustes?.[mes];
+  return ajuste != null ? Number(ajuste) : r.valor;
+}
+
+/**
+ * A despesa que acabou de ser salva fez as despesas do mês passarem das entradas? (Só avisa na hora
+ * em que passa; mês sem entradas lançadas não avisa.)
+ */
+export function passouDasEntradas(despesasAntes: number, despesasDepois: number, entradas: number): boolean {
+  return entradas > 0 && despesasAntes <= entradas && despesasDepois > entradas;
+}
+
+/**
  * Sobra que vem do mês anterior para `mes` (YYYY-MM).
  * @param entradasDoMes total de entradas de um mês
  * @param despesaDoMes total de despesas de um mês

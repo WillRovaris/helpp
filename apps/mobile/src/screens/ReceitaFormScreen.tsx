@@ -6,7 +6,7 @@ import { useCasa } from "../casa/CasaContext";
 import { Botao, Chip, estiloInput, TelaFormulario } from "../components/ui";
 import { tipoReceita, TIPOS_RECEITA } from "../data/tipos";
 import { centavosDoTexto, formatarReais, hojeISO, isoDeTextoBR, MESES, mascaraData, rotuloDia } from "../lib/format";
-import { mesAnterior } from "../lib/saldo";
+import { mesAnterior, valorNoMes } from "../lib/saldo";
 import { obter } from "../offline/banco";
 import { atualizar, excluir, inserir } from "../offline/repo";
 import type { RootStackParamList } from "../navigation/types";
@@ -17,7 +17,8 @@ type Props = NativeStackScreenProps<RootStackParamList, "ReceitaForm">;
 const nomeMes = (mes: string) => `${MESES[Number(mes.slice(5, 7)) - 1].toLowerCase()}`;
 
 // Lançar (ou editar) uma entrada de dinheiro. O tipo é escolhido tocando no ícone.
-// "Repete todo mês" (ex.: salário) vale do mês da data em diante.
+// "Repete todo mês" (ex.: salário) vale do mês da data em diante. "Valor varia todo mês" (renda sem salário
+// fixo) permite corrigir o valor de um mês só; o aviso de despesas acima das entradas abre aqui com soEsteMes.
 export function ReceitaFormScreen({ navigation, route }: Props) {
   const { receitaId } = route.params;
   const { userId } = useAuth();
@@ -27,7 +28,11 @@ export function ReceitaFormScreen({ navigation, route }: Props) {
   const mesVisto = route.params.mes ?? hojeISO().slice(0, 7);
   const dataInicial = existente?.data ?? (mesVisto === hojeISO().slice(0, 7) ? hojeISO() : `${mesVisto}-01`);
 
-  const [centavos, setCentavos] = useState(existente ? Math.round(Number(existente.valor) * 100) : 0);
+  const ajustes: Record<string, number> = (existente?.ajustes as Record<string, number> | null) ?? {};
+  const valorDeSempre = existente ? Number(existente.valor) : 0;
+  const ajusteDoMes = existente?.recorrente ? ajustes[mesVisto] : undefined;
+  const [centavos, setCentavos] = useState(existente ? Math.round((existente.recorrente ? valorNoMes({ valor: valorDeSempre, ajustes }, mesVisto) : valorDeSempre) * 100) : 0);
+  const [variavel, setVariavel] = useState<boolean>(!!existente?.variavel);
   const [tipo, setTipo] = useState<string>(existente?.tipo ?? "salario");
   const [descricao, setDescricao] = useState<string>(existente?.descricao ?? "");
   const [recebidoPor, setRecebidoPor] = useState<string | null>(existente ? existente.recebido_por : userId);
@@ -43,6 +48,10 @@ export function ReceitaFormScreen({ navigation, route }: Props) {
   const data = isoDeTextoBR(textoData);
   // Recorrente que começou antes do mês visto: mudança pode valer só daqui para frente.
   const comecouAntes = !!existente?.recorrente && existente.data.slice(0, 7) < mesVisto;
+  // Ao editar uma entrada que repete: a mudança vale só para o mês visto, daqui em diante ou para todos os meses.
+  const [alcance, setAlcance] = useState<"mes" | "diante" | "todos">(
+    route.params.soEsteMes || existente?.variavel || ajusteDoMes != null ? "mes" : comecouAntes ? "diante" : "todos",
+  );
 
   function escolherTipo(valor: string) {
     setTipo(valor);
@@ -63,31 +72,25 @@ export function ReceitaFormScreen({ navigation, route }: Props) {
       recebido_por: recebidoPor,
       recorrente,
       ate: recorrente ? (existente?.ate ?? null) : null,
+      variavel: recorrente && variavel,
     };
     if (!existente) {
       inserir("receitas", { ...dados, casa_id: casa.id, created_by: userId });
       return navigation.goBack();
     }
-    if (comecouAntes) {
-      return Alert.alert("Mudar a partir de quando?", `Essa entrada repete todo mês desde ${nomeMes(existente.data)}.`, [
-        { text: "Cancelar", style: "cancel" },
-        {
-          text: `De ${nomeMes(mesVisto)} em diante`,
-          onPress: () => {
-            // a antiga para no mês anterior; a nova começa no mês visto
-            atualizar("receitas", existente.id, { ate: mesAnterior(mesVisto) });
-            inserir("receitas", { ...dados, data: `${mesVisto}-01`, casa_id: casa.id, created_by: userId });
-            navigation.goBack();
-          },
-        },
-        {
-          text: "Em todos os meses",
-          onPress: () => {
-            atualizar("receitas", existente.id, dados);
-            navigation.goBack();
-          },
-        },
-      ]);
+    if (existente.recorrente && alcance === "mes") {
+      // Só o valor deste mês muda; os outros meses continuam com o valor de sempre.
+      const novos = { ...ajustes, [mesVisto]: centavos / 100 };
+      if (centavos / 100 === valorDeSempre) delete novos[mesVisto];
+      atualizar("receitas", existente.id, { ajustes: novos, variavel: variavel });
+      return navigation.goBack();
+    }
+    if (existente.recorrente && alcance === "diante" && comecouAntes) {
+      // a antiga para no mês anterior; a nova começa no mês visto (levando os ajustes dali em diante)
+      const futuros = Object.fromEntries(Object.entries(ajustes).filter(([m]) => m >= mesVisto));
+      atualizar("receitas", existente.id, { ate: mesAnterior(mesVisto) });
+      inserir("receitas", { ...dados, data: `${mesVisto}-01`, ajustes: futuros, casa_id: casa.id, created_by: userId });
+      return navigation.goBack();
     }
     atualizar("receitas", existente.id, dados);
     navigation.goBack();
@@ -185,6 +188,42 @@ export function ReceitaFormScreen({ navigation, route }: Props) {
         </View>
         <Switch value={recorrente} onValueChange={setRecorrente} trackColor={{ true: colors.accent, false: colors.border }} />
       </View>
+
+      {recorrente && (
+        <View style={{ flexDirection: "row", alignItems: "center", marginTop: spacing.md }}>
+          <View style={{ flex: 1 }}>
+            <Text style={[typography.body, { fontWeight: "600" }]}>📈 Valor varia todo mês</Text>
+            <Text style={typography.label}>Para quem não tem salário fixo: quando as despesas passarem das entradas, o app pergunta se esta renda foi maior.</Text>
+          </View>
+          <Switch value={variavel} onValueChange={setVariavel} trackColor={{ true: colors.accent, false: colors.border }} />
+        </View>
+      )}
+
+      {!!existente?.recorrente && recorrente && (
+        <Secao titulo="ESSA MUDANÇA VALE PARA">
+          <Chip rotulo={`Só ${nomeMes(mesVisto)}`} ativo={alcance === "mes"} onPress={() => setAlcance("mes")} />
+          {comecouAntes && <Chip rotulo={`De ${nomeMes(mesVisto)} em diante`} ativo={alcance === "diante"} onPress={() => setAlcance("diante")} />}
+          <Chip rotulo="Todos os meses" ativo={alcance === "todos"} onPress={() => setAlcance("todos")} />
+        </Secao>
+      )}
+      {!!existente?.recorrente && recorrente && alcance === "mes" && (
+        <Text style={[typography.label, { marginTop: spacing.xs }]}>
+          Só o valor muda em {nomeMes(mesVisto)}. Nos outros meses continua {formatarReais(valorDeSempre)}.
+        </Text>
+      )}
+      {ajusteDoMes != null && (
+        <TouchableOpacity
+          onPress={() => {
+            const novos = { ...ajustes };
+            delete novos[mesVisto];
+            atualizar("receitas", existente!.id, { ajustes: novos });
+            navigation.goBack();
+          }}
+          style={{ marginTop: spacing.sm }}
+        >
+          <Text style={[typography.label, { color: colors.accent, fontWeight: "700" }]}>↩️ Usar o valor de sempre ({formatarReais(valorDeSempre)}) em {nomeMes(mesVisto)}</Text>
+        </TouchableOpacity>
+      )}
 
       <Botao titulo="Salvar" onPress={salvar} style={{ marginTop: spacing.xl }} />
       {existente && <Botao titulo="Excluir entrada" variante="link" onPress={apagar} style={{ marginTop: spacing.sm }} />}

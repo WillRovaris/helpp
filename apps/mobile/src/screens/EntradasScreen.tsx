@@ -82,7 +82,11 @@ export function EntradasScreen({ navigation, route }: Props) {
         <Cartao style={{ paddingVertical: spacing.xs }}>
           {entradas.map((r, i) => {
             const t = tipoReceita(r.tipo);
-            const detalhes = [membros.length > 1 ? nomeDe(r.recebido_por) : "", r.recorrente ? "🔁 todo mês" : r.data.split("-").reverse().slice(0, 2).join("/")].filter(Boolean);
+            const detalhes = [
+              membros.length > 1 ? nomeDe(r.recebido_por) : "",
+              r.recorrente ? (r.variavel ? "📈 varia todo mês" : "🔁 todo mês") : r.data.split("-").reverse().slice(0, 2).join("/"),
+              r.ajustes?.[mes] != null ? `✏️ valor de ${nomeMes(mes).toLowerCase()}` : "",
+            ].filter(Boolean);
             return (
               <TouchableOpacity
                 key={r.id}

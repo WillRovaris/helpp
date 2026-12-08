@@ -3,7 +3,7 @@ import { useCasa } from "../casa/CasaContext";
 import { mesPagamentoCartao, somarMeses } from "../lib/fatura";
 import { hojeISO, limitesDoMes, somarDias as somarDiasISO } from "../lib/format";
 import { competencia, contasComoDespesas, contasDoMes } from "../lib/contas";
-import { mesAnterior as mesAnteriorISO, receitaNoMes, saldoAnterior } from "../lib/saldo";
+import { mesAnterior as mesAnteriorISO, receitaNoMes, saldoAnterior, valorNoMes } from "../lib/saldo";
 import { alertasDeCategoria, alertasRepetidos } from "../lib/alertas";
 import { montarCompras, montarComprasDoMes } from "../lib/compras";
 import { idPrincipal, idsDaFamilia } from "../lib/categorias";
@@ -172,7 +172,7 @@ export function useSugestoes() {
 }
 
 function comoReceita(r: Linha): Receita {
-  return { ...r, valor: Number(r.valor), recorrente: !!r.recorrente } as Receita;
+  return { ...r, valor: Number(r.valor), recorrente: !!r.recorrente, variavel: !!r.variavel, ajustes: r.ajustes ?? null } as Receita;
 }
 
 /** Todas as entradas lançadas (avulsas e recorrentes). */
@@ -181,11 +181,11 @@ export function useReceitas() {
   return { receitas: itens, ...resto };
 }
 
-/** Entradas que valem no mês (mes = 0–11) e o total. */
+/** Entradas que valem no mês (mes = 0–11) e o total. `valor` já é o daquele mês (com o ajuste, se houver). */
 export function useEntradasDoMes(ano: number, mes: number) {
   const { receitas, ...resto } = useReceitas();
   const alvo = competencia(ano, mes).slice(0, 7);
-  const entradas = useMemo(() => receitas.filter((r) => receitaNoMes(r, alvo)), [receitas, alvo]);
+  const entradas = useMemo(() => receitas.filter((r) => receitaNoMes(r, alvo)).map((r) => ({ ...r, valor: valorNoMes(r, alvo) })), [receitas, alvo]);
   return { entradas, total: entradas.reduce((s, r) => s + r.valor, 0), ...resto };
 }
 
@@ -223,7 +223,7 @@ export function useCalculoMensal() {
       const m = mesDeReferencia(g, cartoes);
       porMes.set(m, (porMes.get(m) ?? 0) + g.valor);
     }
-    const entradasDoMes = (m: string) => receitas.filter((r) => receitaNoMes(r, m)).reduce((s, r) => s + r.valor, 0);
+    const entradasDoMes = (m: string) => receitas.filter((r) => receitaNoMes(r, m)).reduce((s, r) => s + valorNoMes(r, m), 0);
     const despesaDoMes = (m: string) => {
       const comp = `${m}-01`;
       // conta fixa só pesa a partir do mês em que foi cadastrada

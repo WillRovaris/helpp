@@ -152,6 +152,10 @@ export interface Receita {
   recorrente: boolean;
   ate: string | null;
   created_at: string;
+  /** "Valor varia todo mês" (renda sem salário fixo): o app sugere ajustar quando as despesas passam das entradas (SQL 29). */
+  variavel?: boolean;
+  /** Valor corrigido de meses específicos: "2026-12" → 4200 (SQL 29). */
+  ajustes?: Record<string, number> | null;
 }
 
 /** Tipos de entrada (ícone escolhido na hora de lançar). */
