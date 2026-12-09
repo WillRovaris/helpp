@@ -7,3 +7,7 @@ dist/
 apps/api/prisma/dev.db
 apps/api/prisma/dev.db-journal
 .DS_Store
+
+# MemPalace per-project files (issue #185)
+mempalace.yaml
+entities.json
