@@ -157,7 +157,21 @@ export function ReceitaFormScreen({ navigation, route }: Props) {
         style={{ fontSize: 40, fontWeight: "700", color: colors.accent, paddingVertical: spacing.sm }}
       />
 
-      <Text style={[typography.label, { marginTop: spacing.sm, marginBottom: spacing.xs }]}>DESCRIÇÃO (OPCIONAL)</Text>
+      {/* Pedido do dono (09/12): escolha bem visível entre entrada só deste mês e entrada que repete. */}
+      {/* Entrada que já repete não troca aqui (apagaria os outros meses): para parar, "Excluir entrada" → "Parar a partir de". */}
+      {!existente?.recorrente && (
+        <>
+          <Secao titulo="ESSA ENTRADA VALE">
+            <Chip rotulo={`📅 Só em ${data ? nomeMes(data) : "este mês"}`} ativo={!recorrente} onPress={() => setRecorrente(false)} />
+            <Chip rotulo="🔁 Todo mês" ativo={recorrente} onPress={() => setRecorrente(true)} />
+          </Secao>
+          <Text style={[typography.label, { marginTop: spacing.xs }]}>
+            {recorrente ? `Entra sozinha todo mês a partir de ${data ? nomeMes(data) : "…"}.` : "Conta só neste mês; nos outros meses não aparece."}
+          </Text>
+        </>
+      )}
+
+      <Text style={[typography.label, { marginTop: spacing.md, marginBottom: spacing.xs }]}>DESCRIÇÃO (OPCIONAL)</Text>
       <TextInput value={descricao} onChangeText={setDescricao} placeholder="Ex.: Empresa, cliente, serviço" placeholderTextColor={colors.textSecondary} style={estiloInput()} />
 
       {membros.length > 1 && (
@@ -181,14 +195,6 @@ export function ReceitaFormScreen({ navigation, route }: Props) {
         />
         <Text style={typography.label}>{data ? rotuloDia(data) : "complete a data"}</Text>
       </Secao>
-
-      <View style={{ flexDirection: "row", alignItems: "center", marginTop: spacing.lg }}>
-        <View style={{ flex: 1 }}>
-          <Text style={[typography.body, { fontWeight: "600" }]}>🔁 Repete todo mês</Text>
-          <Text style={typography.label}>{recorrente ? `Entra sozinha todo mês a partir de ${data ? nomeMes(data) : "…"}` : "Só neste mês"}</Text>
-        </View>
-        <Switch value={recorrente} onValueChange={setRecorrente} trackColor={{ true: colors.accent, false: colors.border }} />
-      </View>
 
       {recorrente && (
         <View style={{ flexDirection: "row", alignItems: "center", marginTop: spacing.md }}>
