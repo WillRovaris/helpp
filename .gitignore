@@ -14,3 +14,6 @@ entities.json
 
 # Graphify (mapa do projeto, gerado neste computador)
 graphify-out/
+
+# oh-my-claudecode (estado interno, deste computador)
+.omc/

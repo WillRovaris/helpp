@@ -78,11 +78,12 @@ export function ReceitaFormScreen({ navigation, route }: Props) {
       inserir("receitas", { ...dados, casa_id: casa.id, created_by: userId });
       return navigation.goBack();
     }
-    if (existente.recorrente && alcance === "mes") {
-      // Só o valor deste mês muda; os outros meses continuam com o valor de sempre.
+    if (existente.recorrente && recorrente && alcance === "mes") {
+      // Só o valor deste mês muda; os outros meses continuam com o valor de sempre. Tipo, descrição e
+      // quem recebeu não dependem do mês, então valem para todos.
       const novos = { ...ajustes, [mesVisto]: centavos / 100 };
       if (centavos / 100 === valorDeSempre) delete novos[mesVisto];
-      atualizar("receitas", existente.id, { ajustes: novos, variavel: variavel });
+      atualizar("receitas", existente.id, { ajustes: novos, variavel, tipo, descricao: dados.descricao, recebido_por: recebidoPor });
       return navigation.goBack();
     }
     if (existente.recorrente && alcance === "diante" && comecouAntes) {

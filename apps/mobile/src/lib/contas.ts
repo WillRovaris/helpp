@@ -51,8 +51,11 @@ export function contasDoMes(contas: ContaFixa[], pagamentos: PagamentoConta[], c
   const lista = contas.flatMap((conta) => {
     const periodo = periodoNoMes(conta, comp);
     if (!periodo) return []; // fora do período da conta
-    const vencimento = vencimentoNoMes(comp, conta.dia_vencimento);
     const pagamento = porConta.get(conta.id) ?? null;
+    // Conta só pesa a partir do mês em que foi cadastrada (se não foi paga antes disso). Mesma regra em
+    // tela inicial, Histórico, Contas, limites, sobra e Balanço.
+    if (!pagamento && conta.created_at && String(conta.created_at).slice(0, 7) > comp.slice(0, 7)) return [];
+    const vencimento = vencimentoNoMes(comp, conta.dia_vencimento);
     const dias = Math.round((dataDeISO(vencimento).getTime() - dataDeISO(hoje).getTime()) / msDia);
     const situacao: SituacaoConta = pagamento ? "paga" : dias < 0 ? "atrasada" : dias <= 3 ? "vence-logo" : "a-vencer";
     const parcela = periodo.parcela != null ? { atual: periodo.parcela, total: periodo.total } : null;
