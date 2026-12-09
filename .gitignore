@@ -11,3 +11,6 @@ apps/api/prisma/dev.db-journal
 # MemPalace per-project files (issue #185)
 mempalace.yaml
 entities.json
+
+# Graphify (mapa do projeto, gerado neste computador)
+graphify-out/
