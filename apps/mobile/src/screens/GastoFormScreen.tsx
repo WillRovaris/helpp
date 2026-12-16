@@ -16,6 +16,7 @@ import { passouDasEntradas } from "../lib/saldo";
 import { gravarMeta, lerMeta, linhas, obter } from "../offline/banco";
 import { atualizar, excluir as excluirRegistros, inserir, inserirVarios } from "../offline/repo";
 import { type DespesaComparavel, pareceMesmaDespesa } from "../lib/duplicadas";
+import { descartarDetectados } from "../data/detectados";
 import type { RootStackParamList } from "../navigation/types";
 import { colors, spacing, typography } from "../theme";
 import { ItensDaNota } from "./NotaConfirmarScreen";
@@ -63,7 +64,21 @@ export function GastoFormScreen({ navigation, route }: Props) {
 
   useEffect(() => {
     navigation.setOptions({ title: gastoId ? "Editar despesa" : "Lançar despesa" });
-    if (!gastoId) return;
+    if (!gastoId) {
+      // Veio de uma notificação do banco (tela Detectados): já preenche o que deu para ler.
+      const p = route.params?.preencher;
+      if (p) {
+        if (p.valor) setCentavos(Math.round(p.valor * 100));
+        if (p.descricao) setDescricao(p.descricao);
+        if (p.data) {
+          setData(p.data);
+          setOutraData(p.data.split("-").reverse().join("/"));
+        }
+        if (p.forma) setForma(p.forma);
+        if (p.cartaoId) setCartaoId(p.cartaoId);
+      }
+      return;
+    }
     {
       const g = obter("gastos", gastoId);
       {
@@ -185,6 +200,7 @@ export function GastoFormScreen({ navigation, route }: Props) {
       inserir("gastos", { ...base, valor: centavos / 100, data: dataFinal, ...comPagamento(pagamentoFinal) });
     }
     setSalvando(false);
+    if (route.params?.detectadoId) descartarDetectados([route.params.detectadoId]);
     const aviso = categoria?.limite ? avisoLimite(categoria.nome, antes, totalDaCategoriaNoMes(casa.id, categoria.id, mesDaDespesa), categoria.limite) : null;
     const sair = () => navigation.goBack();
     const depoisDoLimite = () => {

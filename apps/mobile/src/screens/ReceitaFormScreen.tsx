@@ -9,6 +9,7 @@ import { centavosDoTexto, formatarReais, hojeISO, isoDeTextoBR, MESES, mascaraDa
 import { mesAnterior, valorNoMes } from "../lib/saldo";
 import { obter } from "../offline/banco";
 import { atualizar, excluir, inserir } from "../offline/repo";
+import { descartarDetectados } from "../data/detectados";
 import type { RootStackParamList } from "../navigation/types";
 import { colors, spacing, typography } from "../theme";
 
@@ -26,17 +27,18 @@ export function ReceitaFormScreen({ navigation, route }: Props) {
   const existente = receitaId ? obter("receitas", receitaId) : undefined;
   // Mês que a pessoa estava vendo (para editar uma recorrente "daqui para frente").
   const mesVisto = route.params.mes ?? hojeISO().slice(0, 7);
-  const dataInicial = existente?.data ?? (mesVisto === hojeISO().slice(0, 7) ? hojeISO() : `${mesVisto}-01`);
+  const preencher = existente ? undefined : route.params.preencher;
+  const dataInicial = existente?.data ?? preencher?.data ?? (mesVisto === hojeISO().slice(0, 7) ? hojeISO() : `${mesVisto}-01`);
 
   const ajustes: Record<string, number> = (existente?.ajustes as Record<string, number> | null) ?? {};
   const valorDeSempre = existente ? Number(existente.valor) : 0;
   const ajusteDoMes = existente?.recorrente ? ajustes[mesVisto] : undefined;
-  const [centavos, setCentavos] = useState(existente ? Math.round((existente.recorrente ? valorNoMes({ valor: valorDeSempre, ajustes }, mesVisto) : valorDeSempre) * 100) : 0);
+  const [centavos, setCentavos] = useState(existente ? Math.round((existente.recorrente ? valorNoMes({ valor: valorDeSempre, ajustes }, mesVisto) : valorDeSempre) * 100) : Math.round((preencher?.valor ?? 0) * 100));
   const [variavel, setVariavel] = useState<boolean>(!!existente?.variavel);
-  const [tipo, setTipo] = useState<string>(existente?.tipo ?? "salario");
-  const [descricao, setDescricao] = useState<string>(existente?.descricao ?? "");
+  const [tipo, setTipo] = useState<string>(existente?.tipo ?? (preencher ? "outro" : "salario"));
+  const [descricao, setDescricao] = useState<string>(existente?.descricao ?? preencher?.descricao ?? "");
   const [recebidoPor, setRecebidoPor] = useState<string | null>(existente ? existente.recebido_por : userId);
-  const [recorrente, setRecorrente] = useState<boolean>(existente ? !!existente.recorrente : true);
+  const [recorrente, setRecorrente] = useState<boolean>(existente ? !!existente.recorrente : !preencher);
   const [textoData, setTextoData] = useState(dataInicial.split("-").reverse().join("/"));
   const [escolhendoTipo, setEscolhendoTipo] = useState(false);
 
@@ -76,6 +78,7 @@ export function ReceitaFormScreen({ navigation, route }: Props) {
     };
     if (!existente) {
       inserir("receitas", { ...dados, casa_id: casa.id, created_by: userId });
+      if (route.params.detectadoId) descartarDetectados([route.params.detectadoId]);
       return navigation.goBack();
     }
     if (existente.recorrente && recorrente && alcance === "mes") {

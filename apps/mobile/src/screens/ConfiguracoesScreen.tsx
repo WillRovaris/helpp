@@ -1,6 +1,6 @@
 import type { NativeStackScreenProps } from "@react-navigation/native-stack";
 import React from "react";
-import { Alert, ScrollView, Text, TouchableOpacity } from "react-native";
+import { Alert, Platform, ScrollView, Text, TouchableOpacity } from "react-native";
 import { useAuth } from "../auth/AuthContext";
 import { useCasa } from "../casa/CasaContext";
 import { Botao, Cartao, useEspacoRodape } from "../components/ui";
@@ -45,6 +45,7 @@ export function ConfiguracoesScreen({ navigation }: Props) {
         <Item titulo="🎯 Limites por categoria" onPress={() => navigation.navigate("Limites")} borda />
         <Item titulo="🛒 Preço dos produtos" onPress={() => navigation.navigate("Produtos")} borda />
         <Item titulo="📄 Importar extrato ou fatura" onPress={() => navigation.navigate("Importar")} borda />
+        {Platform.OS === "android" && <Item titulo="📲 Lançar pelas notificações do banco" onPress={() => navigation.navigate("Detectados")} borda />}
         <Item
           titulo={membros.length > 1 ? "👥 Casa compartilhada" : "👥 Compartilhar com alguém"}
           detalhe={membros.length > 1 ? membros.map((m) => m.nome).join(" e ") : "Opcional"}

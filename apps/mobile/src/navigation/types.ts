@@ -6,10 +6,15 @@ export type RootStackParamList = {
   Home: undefined;
   Compartilhar: undefined;
   Configuracoes: undefined;
-  GastoForm: { gastoId?: string };
+  GastoForm: {
+    gastoId?: string;
+    /** Vem da tela Detectados (notificação do banco): campos já preenchidos. */
+    preencher?: { valor?: number; descricao?: string | null; data?: string; forma?: "credito" | "debito" | "pix"; cartaoId?: string | null };
+    detectadoId?: string;
+  };
   Historico: { categoriaId?: string; mes?: string };
   Entradas: { mes?: string } | undefined;
-  ReceitaForm: { receitaId?: string; mes?: string; soEsteMes?: boolean };
+  ReceitaForm: { receitaId?: string; mes?: string; soEsteMes?: boolean; preencher?: { valor?: number; descricao?: string | null; data?: string }; detectadoId?: string };
   Importar: undefined;
   Contas: { mes?: string } | undefined;
   ContaForm: { contaId?: string; preencher?: { nome?: string; valor?: number; dia?: number; categoriaId?: string | null; meses?: number } };
@@ -44,4 +49,5 @@ export type RootStackParamList = {
   Alimentos: { mes?: string } | undefined;
   Assinaturas: undefined;
   Dividas: undefined;
+  Detectados: undefined;
 };

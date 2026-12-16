@@ -1,8 +1,8 @@
 import { createNavigationContainerRef, DarkTheme, DefaultTheme, NavigationContainer } from "@react-navigation/native";
 import * as Notifications from "expo-notifications";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
-import React, { useEffect, useRef } from "react";
-import { ActivityIndicator, Platform, View } from "react-native";
+import React, { useEffect, useRef, useState } from "react";
+import { ActivityIndicator, Linking, Platform, View } from "react-native";
 import { useAuth } from "../auth/AuthContext";
 import { useCasa } from "../casa/CasaContext";
 import { CartaoDetalheScreen } from "../screens/CartaoDetalheScreen";
@@ -35,6 +35,7 @@ import { ComprasMesScreen } from "../screens/ComprasMesScreen";
 import { ListaComprasScreen } from "../screens/ListaComprasScreen";
 import { AssinaturasScreen } from "../screens/AssinaturasScreen";
 import { DividasScreen } from "../screens/DividasScreen";
+import { DetectadosScreen } from "../screens/DetectadosScreen";
 import { ContaFormScreen } from "../screens/ContaFormScreen";
 import { ContasScreen } from "../screens/ContasScreen";
 import { GastoFormScreen } from "../screens/GastoFormScreen";
@@ -75,6 +76,25 @@ export function RootNavigator() {
     else if (tela === "Fechamento") navegacao.navigate("Fechamento", {});
     else if (tela === "Lancar") navegacao.navigate("GastoForm", {});
   }, [resposta, temCasa]);
+
+  // Tocar no aviso "💳 Movimentação detectada" (feito pelo Android, fora do JS) abre helpp://detectados.
+  const [pronto, setPronto] = useState(false);
+  const [abrirDetectados, setAbrirDetectados] = useState(false);
+  useEffect(() => {
+    if (Platform.OS !== "android") return;
+    const ver = (url: string | null) => {
+      if (url && url.startsWith("helpp://detectados")) setAbrirDetectados(true);
+    };
+    Linking.getInitialURL().then(ver).catch(() => {});
+    const sub = Linking.addEventListener("url", (e) => ver(e.url));
+    return () => sub.remove();
+  }, []);
+  useEffect(() => {
+    if (!abrirDetectados || !temCasa || !pronto || !navegacao.isReady()) return;
+    setAbrirDetectados(false);
+    navegacao.navigate("Detectados");
+  }, [abrirDetectados, temCasa, pronto]);
+
   const base = escuro ? DarkTheme : DefaultTheme;
   const temaNavegacao = {
     ...base,
@@ -90,7 +110,7 @@ export function RootNavigator() {
   }
 
   return (
-    <NavigationContainer theme={temaNavegacao} ref={navegacao}>
+    <NavigationContainer theme={temaNavegacao} ref={navegacao} onReady={() => setPronto(true)}>
       <Stack.Navigator screenOptions={{ headerShown: false }}>
         {!session ? (
           <Stack.Screen name="Login" component={LoginScreen} />
@@ -124,6 +144,7 @@ export function RootNavigator() {
             <Stack.Screen name="ComprasMes" component={ComprasMesScreen} options={{ headerShown: true, title: "Compras do mês" }} />
             <Stack.Screen name="Alimentos" component={AlimentosScreen} options={{ headerShown: true, title: "Tipos de Alimentos" }} />
             <Stack.Screen name="Assinaturas" component={AssinaturasScreen} options={{ headerShown: true, title: "Assinaturas" }} />
+            <Stack.Screen name="Detectados" component={DetectadosScreen} options={{ headerShown: true, title: "📥 Detectados" }} />
             <Stack.Screen name="Dividas" component={DividasScreen} options={{ headerShown: true, title: "Dívidas e parcelamentos" }} />
             <Stack.Screen name="GastoForm" component={GastoFormScreen} options={{ headerShown: true, title: "Nova despesa" }} />
             <Stack.Screen name="Historico" component={HistoricoScreen} options={{ headerShown: true, title: "Histórico" }} />

@@ -2,7 +2,8 @@
   "expo": {
     "name": "Helpp",
     "slug": "helpp",
-    "version": "1.4.0",
+    "scheme": "helpp",
+    "version": "1.5.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
@@ -28,7 +29,7 @@
       "runtimeVersion": {
         "policy": "appVersion"
       },
-      "versionCode": 5
+      "versionCode": 6
     },
     "web": {
       "favicon": "./assets/favicon.png",
