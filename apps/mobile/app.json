@@ -31,7 +31,11 @@
       "versionCode": 5
     },
     "web": {
-      "favicon": "./assets/favicon.png"
+      "favicon": "./assets/favicon.png",
+      "output": "single",
+      "name": "Helpp",
+      "shortName": "Helpp",
+      "lang": "pt-BR"
     },
     "plugins": [
       [

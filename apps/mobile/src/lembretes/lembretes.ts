@@ -19,10 +19,12 @@ export interface ConfigLembretes {
 
 const PADRAO: ConfigLembretes = { ativo: true, hora: 9, noturno: false, horaNoturno: 21 };
 
-// Notificação que chega com o app aberto também aparece.
-Notifications.setNotificationHandler({
-  handleNotification: async () => ({ shouldShowBanner: true, shouldShowList: true, shouldPlaySound: true, shouldSetBadge: false }),
-});
+// Notificação que chega com o app aberto também aparece. (Na versão Web não há lembretes.)
+if (Platform.OS !== "web") {
+  Notifications.setNotificationHandler({
+    handleNotification: async () => ({ shouldShowBanner: true, shouldShowList: true, shouldPlaySound: true, shouldSetBadge: false }),
+  });
+}
 
 export async function lerConfigLembretes(): Promise<ConfigLembretes> {
   try {
@@ -52,6 +54,7 @@ function lancouHoje(casaId: string): boolean {
  * Chamado ao abrir a tela inicial; no máximo uma vez por minuto, a não ser que `forcar`.
  */
 export async function reagendarLembretes(casaId: string, forcar = false): Promise<void> {
+  if (Platform.OS === "web") return; // navegador: sem lembretes
   // Lançou a primeira despesa do dia: refaz na hora (o lembrete da noite de hoje sai).
   const lancou = lancouHoje(casaId);
   if (!forcar && Date.now() - ultimo < 60_000 && lancou === ultimoLancou) return;

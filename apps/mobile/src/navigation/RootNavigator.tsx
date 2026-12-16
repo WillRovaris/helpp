@@ -2,7 +2,7 @@ import { createNavigationContainerRef, DarkTheme, DefaultTheme, NavigationContai
 import * as Notifications from "expo-notifications";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import React, { useEffect, useRef } from "react";
-import { ActivityIndicator, View } from "react-native";
+import { ActivityIndicator, Platform, View } from "react-native";
 import { useAuth } from "../auth/AuthContext";
 import { useCasa } from "../casa/CasaContext";
 import { CartaoDetalheScreen } from "../screens/CartaoDetalheScreen";
@@ -61,7 +61,8 @@ export function RootNavigator() {
   const { escuro } = useTema();
 
   // Tocar num lembrete abre a tela dele (contas ou cartões).
-  const resposta = Notifications.useLastNotificationResponse();
+  // Versão Web não tem lembretes (Platform não muda durante o uso, então o hook é sempre o mesmo).
+  const resposta = Platform.OS === "web" ? null : Notifications.useLastNotificationResponse();
   const respostaTratada = useRef<string | null>(null);
   const temCasa = !!casa;
   useEffect(() => {

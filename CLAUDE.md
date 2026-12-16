@@ -23,6 +23,12 @@ o que mudou para quem usa o app, sem jargão.
 - Teste da sincronização: simulação com 2 celulares e nuvem falsa (mock de expo-sqlite + supabase) — 32 cenários; refazer se mexer em `sync.ts`.
 - 23505 com o MESMO id (os dois celulares criaram o mesmo registro, ex.: salário migrado): o sync busca a versão da nuvem e grava local (antes apagava e o registro sumia daquele celular para sempre — bug da receita da Thamara, 27/10). `VERSAO_RECARGA` em sync.ts: ao mudar, cada celular zera os cursores uma vez e baixa todas as tabelas de novo (conserta cópias furadas).
 
+## Versão Web (desde 16/12, pedido do dono)
+- O MESMO app roda no navegador: **https://helpp.expo.app** (Expo Hosting, `web.output: "single"` no app.json). Publicar: em `apps/mobile`, `npx expo export --platform web` (gera `dist`) e `npx eas-cli deploy --non-interactive --prod`. Toda mudança de tela = OTA do celular **e** novo deploy da Web.
+- Arquivos `.web.ts(x)` substituem os do celular só no navegador: `offline/armazem.web.ts` (cópia local no IndexedDB, em memória; `armazem.ts` = SQLite do celular; `banco.ts` usa os dois), `lib/armazenamentoSeguro.web.ts` (login no localStorage), `lib/versao.web.ts` ("Web"), `importacao/PdfTexto.web.tsx` (PDF só no celular), `NotaScannerScreen.web.tsx`/`NotaConsultaScreen.web.tsx` (aviso `SoNoCelular`). Lembretes desligados na Web (`Platform.OS === "web"` em lembretes.ts e RootNavigator).
+- `App.tsx` na Web: espera `prepararArmazem()` antes de abrir; `AlertaWeb` troca o `Alert.alert` (que não faz nada no navegador) por uma janelinha com os botões; `MolduraWeb` centraliza com largura máxima 640.
+- Não usar o SQLite do Expo na Web (está em teste e exige cabeçalhos COOP/COEP no site). Importar na Web: CSV/OFX/Excel (arquivo vem em `asset.file`).
+
 ## Backend
 - Supabase projeto "Helpp", ref `tpsytskbvcousydgpnlp`, chave *publishable* em `apps/mobile/src/lib/supabase.ts` (pode ficar no código; segurança é o RLS).
 - As tabelas antigas `User`, `Receipt`, `Product`... são da API antiga — **não mexer**.

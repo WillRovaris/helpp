@@ -2,7 +2,7 @@ import type { NativeStackScreenProps } from "@react-navigation/native-stack";
 import * as DocumentPicker from "expo-document-picker";
 import { File } from "expo-file-system";
 import React, { useEffect, useMemo, useState } from "react";
-import { ActivityIndicator, Alert, Modal, Pressable, ScrollView, Switch, Text, TouchableOpacity, View } from "react-native";
+import { ActivityIndicator, Alert, Modal, Platform, Pressable, ScrollView, Switch, Text, TouchableOpacity, View } from "react-native";
 import { useAuth } from "../auth/AuthContext";
 import { useCasa } from "../casa/CasaContext";
 import { Botao, Campo, Cartao, Chip, useEspacoRodape, IconeCategoria } from "../components/ui";
@@ -176,10 +176,12 @@ export function ImportarScreen({ navigation }: Props) {
     }
     setLendo(true);
     try {
-      const file = new File(r.assets[0].uri);
-      const bytes = await file.bytes();
+      // Versão Web: o navegador entrega o arquivo direto (não há pasta do celular).
+      const doNavegador = Platform.OS === "web" ? r.assets[0].file : undefined;
+      const file = doNavegador ? null : new File(r.assets[0].uri);
+      const bytes = doNavegador ? new Uint8Array(await doNavegador.arrayBuffer()) : await file!.bytes();
       if (ehPDF(bytes)) {
-        setPdf({ base64: await file.base64(), nome: r.assets[0].name, senha: "", pedindoSenha: false, tentativa: 0 });
+        setPdf({ base64: file ? await file.base64() : "", nome: r.assets[0].name, senha: "", pedindoSenha: false, tentativa: 0 });
         return; // continua em aoLerPdf
       }
       aplicarLido(lerArquivo(bytes), r.assets[0].name);
