@@ -8,7 +8,6 @@ import { useCasa } from "../casa/CasaContext";
 import { CartaoSobra, PorCategoria, textoComparacao } from "../components/ResumoMes";
 import { StatusSincronizacao } from "../components/StatusSincronizacao";
 import { useDetectados } from "../data/detectados";
-import { CartaoAlertas } from "../components/Alertas";
 import { Botao, Cartao, useEspacoRodape, IconeCategoria } from "../components/ui";
 import { useAlertas, useCartoes, useCategorias, useContasFixas, useEntradasDoMes, useFaturasPagas, useGastosCredito, useGastosDoMes, useListaCompras, usePagamentosDoMes, useResumoDoMes, useSaldoAnterior, useSugestoes, useUltimosGastos } from "../data/hooks";
 import { reagendarLembretes } from "../lembretes/lembretes";
@@ -28,7 +27,7 @@ type Props = NativeStackScreenProps<RootStackParamList, "Home">;
 
 export function HomeScreen({ navigation }: Props) {
   const { mostrarValor } = usePrivacidade();
-  const { alertas, dispensar: dispensarAlerta } = useAlertas(mostrarValor);
+  const { alertas } = useAlertas(mostrarValor);
   const rodape = useEspacoRodape();
   const { casa, meuNome } = useCasa();
   const detectados = useDetectados(casa?.id).lista;
@@ -117,6 +116,15 @@ export function HomeScreen({ navigation }: Props) {
             <Text style={typography.title}>{casa.nome}</Text>
           </View>
           <BotaoOlho />
+          {/* 🔔 Alertas espertos + movimentações detectadas nas notificações do banco (pedido do dono, 16/12). */}
+          <TouchableOpacity onPress={() => navigation.navigate("Alertas")} style={{ padding: spacing.sm }} accessibilityLabel="Notificações">
+            <Text style={{ fontSize: 24 }}>🔔</Text>
+            {alertas.length + detectados.length > 0 && (
+              <View style={{ position: "absolute", top: 2, right: 0, minWidth: 18, height: 18, borderRadius: 9, backgroundColor: colors.danger, alignItems: "center", justifyContent: "center", paddingHorizontal: 4 }}>
+                <Text style={{ color: "#fff", fontSize: 11, fontWeight: "700" }}>{alertas.length + detectados.length}</Text>
+              </View>
+            )}
+          </TouchableOpacity>
           <TouchableOpacity onPress={() => navigation.navigate("Configuracoes")} style={{ padding: spacing.sm }} accessibilityLabel="Configurações">
             <Text style={{ fontSize: 24 }}>⚙️</Text>
             {sugestoesDeOutros > 0 && (
@@ -128,21 +136,6 @@ export function HomeScreen({ navigation }: Props) {
         </View>
 
         <StatusSincronizacao />
-
-        {/* Movimentações lidas das notificações do banco, esperando conferência. */}
-        {detectados.length > 0 && (
-          <TouchableOpacity onPress={() => navigation.navigate("Detectados")} activeOpacity={0.8}>
-            <Cartao style={{ flexDirection: "row", alignItems: "center", gap: spacing.md, borderColor: colors.accent }}>
-              <Text style={{ fontSize: 26 }}>📥</Text>
-              <View style={{ flex: 1 }}>
-                <Text style={[typography.body, { fontWeight: "700" }]}>
-                  {detectados.length === 1 ? "1 movimentação detectada" : `${detectados.length} movimentações detectadas`}
-                </Text>
-                <Text style={typography.label}>Das notificações do banco · conferir ›</Text>
-              </View>
-            </Cartao>
-          </TouchableOpacity>
-        )}
 
         {/* Primeiros dias do mês: aviso do fechamento do mês que acabou (✕ esconde). */}
         {hoje.getDate() <= 7 && !fechamentoVisto && (
@@ -212,14 +205,6 @@ export function HomeScreen({ navigation }: Props) {
           variante="secundario"
           onPress={() => navigation.navigate("Relatorios")}
           style={{ minHeight: 58 }}
-        />
-
-        <CartaoAlertas
-          alertas={alertas}
-          max={2}
-          onDispensar={dispensarAlerta}
-          onVerTodos={() => navigation.navigate("Alertas")}
-          onAbrir={(a) => (a.categoriaId ? navigation.navigate("Historico", { categoriaId: a.categoriaId }) : a.gastoId ? navigation.navigate("GastoForm", { gastoId: a.gastoId }) : undefined)}
         />
 
         {/* "+ Lançamento": escolhe entre despesa e receita. */}

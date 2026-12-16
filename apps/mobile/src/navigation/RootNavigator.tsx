@@ -138,7 +138,7 @@ export function RootNavigator() {
             <Stack.Screen name="Caixinhas" component={CaixinhasScreen} options={{ headerShown: true, title: "Caixinhas" }} />
             <Stack.Screen name="Caixinha" component={CaixinhaScreen} options={{ headerShown: true, title: "Caixinha" }} />
             <Stack.Screen name="CaixinhaForm" component={CaixinhaFormScreen} options={{ headerShown: true, title: "Caixinha" }} />
-            <Stack.Screen name="Alertas" component={AlertasScreen} options={{ headerShown: true, title: "Alertas" }} />
+            <Stack.Screen name="Alertas" component={AlertasScreen} options={{ headerShown: true, title: "🔔 Notificações" }} />
             <Stack.Screen name="Calendario" component={CalendarioScreen} options={{ headerShown: true, title: "Calendário" }} />
             <Stack.Screen name="ListaCompras" component={ListaComprasScreen} options={{ headerShown: true, title: "Lista de compras" }} />
             <Stack.Screen name="ComprasMes" component={ComprasMesScreen} options={{ headerShown: true, title: "Compras do mês" }} />

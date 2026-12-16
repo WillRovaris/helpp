@@ -1,8 +1,10 @@
 import type { NativeStackScreenProps } from "@react-navigation/native-stack";
 import React, { useEffect } from "react";
-import { ScrollView, Text } from "react-native";
+import { ScrollView, Text, TouchableOpacity, View } from "react-native";
+import { useCasa } from "../casa/CasaContext";
 import { CartaoAlertas } from "../components/Alertas";
-import { useEspacoRodape } from "../components/ui";
+import { Cartao, useEspacoRodape } from "../components/ui";
+import { useDetectados } from "../data/detectados";
 import { useAlertas } from "../data/hooks";
 import type { RootStackParamList } from "../navigation/types";
 import { BotaoOlho, usePrivacidade } from "../privacidade/PrivacidadeContext";
@@ -10,11 +12,13 @@ import { colors, spacing, typography } from "../theme";
 
 type Props = NativeStackScreenProps<RootStackParamList, "Alertas">;
 
-// Todos os alertas espertos (a tela inicial mostra só os 2 primeiros).
+// 🔔 da tela inicial: movimentações detectadas nas notificações do banco (esperando conferência) e os alertas espertos.
 export function AlertasScreen({ navigation }: Props) {
   const rodape = useEspacoRodape();
   const { mostrarValor } = usePrivacidade();
   const { alertas, dispensar } = useAlertas(mostrarValor);
+  const { casa } = useCasa();
+  const detectados = useDetectados(casa?.id).lista;
 
   useEffect(() => {
     navigation.setOptions({ headerRight: () => <BotaoOlho tamanho={24} /> });
@@ -22,6 +26,19 @@ export function AlertasScreen({ navigation }: Props) {
 
   return (
     <ScrollView style={{ backgroundColor: colors.background }} contentContainerStyle={{ padding: spacing.lg, gap: spacing.md, paddingBottom: rodape }}>
+      {detectados.length > 0 && (
+        <TouchableOpacity onPress={() => navigation.navigate("Detectados")} activeOpacity={0.8}>
+          <Cartao style={{ flexDirection: "row", alignItems: "center", gap: spacing.md, borderColor: colors.accent }}>
+            <Text style={{ fontSize: 26 }}>📥</Text>
+            <View style={{ flex: 1 }}>
+              <Text style={[typography.body, { fontWeight: "700" }]}>
+                {detectados.length === 1 ? "1 movimentação para conferir" : `${detectados.length} movimentações para conferir`}
+              </Text>
+              <Text style={typography.label}>Lidas das notificações do banco e ainda não lançadas · conferir ›</Text>
+            </View>
+          </Cartao>
+        </TouchableOpacity>
+      )}
       <Text style={[typography.body, { color: colors.textSecondary }]}>
         O app compara este mês com a média dos últimos meses e procura cobranças repetidas. Toque num alerta para ver as despesas; o ✕ esconde.
       </Text>
