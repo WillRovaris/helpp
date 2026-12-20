@@ -1,5 +1,6 @@
 import React, { useState } from "react";
-import { Alert, KeyboardAvoidingView, ScrollView, Text, View } from "react-native";
+import { Alert, KeyboardAvoidingView, ScrollView, View } from "react-native";
+import { Text } from "../components/Texto";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useAuth } from "../auth/AuthContext";
 import { useCasa } from "../casa/CasaContext";

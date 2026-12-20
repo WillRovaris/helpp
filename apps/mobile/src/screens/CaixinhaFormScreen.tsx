@@ -1,6 +1,7 @@
 import type { NativeStackScreenProps } from "@react-navigation/native-stack";
 import React, { useEffect, useState } from "react";
-import { Alert, Text, TextInput, TouchableOpacity, View } from "react-native";
+import { Alert, TouchableOpacity, View } from "react-native";
+import { Text, TextInput } from "../components/Texto";
 import { useCasa } from "../casa/CasaContext";
 import { Botao, Campo, estiloInput, IconeCategoria, TelaFormulario } from "../components/ui";
 import { CORES_CATEGORIA } from "../data/tipos";

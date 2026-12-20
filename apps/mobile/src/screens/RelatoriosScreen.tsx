@@ -1,6 +1,7 @@
 import type { NativeStackScreenProps } from "@react-navigation/native-stack";
 import React from "react";
-import { ScrollView, Text, TouchableOpacity, View } from "react-native";
+import { ScrollView, TouchableOpacity, View } from "react-native";
+import { Text } from "../components/Texto";
 import { useEspacoRodape } from "../components/ui";
 import { useAlertas, useAssinaturas, useCartoes, useFaturasPagas, useGastosCredito } from "../data/hooks";
 import { usePrivacidade } from "../privacidade/PrivacidadeContext";

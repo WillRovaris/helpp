@@ -1,7 +1,8 @@
 import { useFocusEffect } from "@react-navigation/native";
 import type { NativeStackScreenProps } from "@react-navigation/native-stack";
 import React, { useCallback, useEffect } from "react";
-import { ScrollView, Text } from "react-native";
+import { ScrollView } from "react-native";
+import { Text } from "../components/Texto";
 import { ResumoCartaoCard } from "../components/ResumoCartaoCard";
 import { Botao, useEspacoRodape } from "../components/ui";
 import { useCartoes, useFaturasPagas, useGastosCredito } from "../data/hooks";

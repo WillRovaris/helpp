@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
-import { Modal, Pressable, Text, TouchableOpacity, View } from "react-native";
+import { Modal, Pressable, TouchableOpacity, View } from "react-native";
+import { Text } from "./Texto";
 import { colors, radius, spacing, typography } from "../theme";
 import { Botao } from "./ui";
 

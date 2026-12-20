@@ -1,5 +1,6 @@
 import React, { createContext, useCallback, useContext, useState } from "react";
-import { Image, TouchableOpacity } from "react-native";
+import { TouchableOpacity } from "react-native";
+import { Icone } from "../components/Icone";
 import { formatarReais } from "../lib/format";
 import { colors } from "../theme";
 
@@ -35,11 +36,7 @@ export function BotaoOlho({ tamanho = 26 }: { tamanho?: number }) {
   const { visivel, alternar } = usePrivacidade();
   return (
     <TouchableOpacity onPress={alternar} style={{ padding: 8 }} accessibilityLabel={visivel ? "Esconder valores" : "Mostrar valores"} hitSlop={8}>
-      <Image
-        source={visivel ? require("../../assets/olho-aberto.png") : require("../../assets/olho-fechado.png")}
-        style={{ width: tamanho, height: tamanho, tintColor: colors.textPrimary }}
-        resizeMode="contain"
-      />
+      <Icone nome={visivel ? "olho" : "olhoFechado"} tamanho={tamanho - 2} cor={colors.textPrimary} />
     </TouchableOpacity>
   );
 }

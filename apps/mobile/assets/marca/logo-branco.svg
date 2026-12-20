@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 100" width="360" height="100">
+  <rect x="16" y="24" width="22" height="60" rx="11" fill="#FFFFFF"/>
+  <rect x="62" y="16" width="22" height="60" rx="11" fill="#FFFFFF"/>
+  <path d="M27 63 L73 39" stroke="#FFFFFF" stroke-width="16" stroke-linecap="round"/>
+  <text x="104" y="70" font-family="Inter, Manrope, Arial, sans-serif" font-weight="700" font-size="58" letter-spacing="-1.5" fill="#FFFFFF">Helpp</text>
+</svg>

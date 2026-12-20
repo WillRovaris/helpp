@@ -2,7 +2,8 @@
 // Alert.alert por uma janelinha igual à do celular (título, texto e botões), para todos os avisos e
 // confirmações do app funcionarem sem mudar as telas.
 import React, { useEffect, useState } from "react";
-import { Alert, type AlertButton, Modal, Pressable, Text, View } from "react-native";
+import { Alert, type AlertButton, Modal, Pressable, View } from "react-native";
+import { Text } from "./Texto";
 import { colors, radius, spacing, typography } from "../theme";
 
 interface Aviso {

@@ -1,6 +1,7 @@
 import type { NativeStackScreenProps } from "@react-navigation/native-stack";
 import React, { useState } from "react";
-import { Alert, Text, TextInput, View } from "react-native";
+import { Alert, View } from "react-native";
+import { Text, TextInput } from "../components/Texto";
 import { useCasa } from "../casa/CasaContext";
 import { Botao, Cartao, estiloInput, TelaFormulario, IconeCategoria } from "../components/ui";
 import { totalDaCategoriaNoMes } from "../data/limites";

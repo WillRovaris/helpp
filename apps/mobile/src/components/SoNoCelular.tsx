@@ -1,6 +1,7 @@
 // Versão Web: aviso para as telas que só funcionam no celular (câmera da nota, site da SEFAZ).
 import React from "react";
-import { Text, View } from "react-native";
+import { View } from "react-native";
+import { Text } from "./Texto";
 import { colors, spacing, typography } from "../theme";
 import { Botao } from "./ui";
 

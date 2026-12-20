@@ -1,5 +1,6 @@
 import React from "react";
-import { Text, TouchableOpacity, View } from "react-native";
+import { TouchableOpacity, View } from "react-native";
+import { Text } from "./Texto";
 import type { Alerta } from "../lib/alertas";
 import { colors, spacing, typography } from "../theme";
 import { Cartao } from "./ui";

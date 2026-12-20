@@ -1,5 +1,6 @@
 import React from "react";
-import { Text, TouchableOpacity, View } from "react-native";
+import { TouchableOpacity, View } from "react-native";
+import { Text } from "./Texto";
 import type { Cartao as CartaoTipo } from "../data/tipos";
 import { diaMes, type ResumoCartao } from "../lib/fatura";
 import { colors, spacing, typography } from "../theme";

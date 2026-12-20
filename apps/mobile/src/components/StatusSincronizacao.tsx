@@ -1,5 +1,6 @@
 import React from "react";
-import { Alert, Text, TouchableOpacity, View } from "react-native";
+import { Alert, TouchableOpacity, View } from "react-native";
+import { Text } from "./Texto";
 import { useCasa } from "../casa/CasaContext";
 import { useSincronizacao } from "../offline/SincronizacaoContext";
 import { colors, radius, spacing, typography } from "../theme";

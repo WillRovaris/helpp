@@ -1,9 +1,11 @@
 import { HeaderHeightContext } from "@react-navigation/elements";
 import React, { useContext, useState } from "react";
-import { ActivityIndicator, Image, KeyboardAvoidingView, ScrollView, StyleSheet, Text, TextInput, TextInputProps, TouchableOpacity, View, ViewStyle } from "react-native";
+import { ActivityIndicator, KeyboardAvoidingView, ScrollView, StyleSheet, TextInputProps, TouchableOpacity, View, ViewStyle } from "react-native";
+import { Text, TextInput } from "./Texto";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { colors, radius, spacing, typography } from "../theme";
 import { emojiCategoria } from "../data/tipos";
+import { desenhoDaCategoria, Icone } from "./Icone";
 
 /**
  * Espaço no fim das telas com rolagem: a altura dos botões de navegação do
@@ -30,7 +32,7 @@ export function Botao({
     variante === "primario"
       ? { backgroundColor: colors.accent }
       : variante === "secundario"
-        ? { backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.accent }
+        ? { backgroundColor: colors.surfaceAlt, borderWidth: 1, borderColor: colors.border }
         : styles.link;
   const corTexto = variante === "primario" ? colors.accentContrast : colors.accent;
   return (
@@ -62,6 +64,8 @@ export function IconeCategoria({
   emoji?: string;
   style?: ViewStyle;
 }) {
+  // Emoji forçado (ex.: ✅ conta paga) continua emoji; senão, o desenho padronizado da categoria.
+  const Desenho = emoji ? null : desenhoDaCategoria(categoria?.icone);
   return (
     <View
       style={[
@@ -69,7 +73,11 @@ export function IconeCategoria({
         style,
       ]}
     >
-      <Text style={{ fontSize: Math.round(tamanho * 0.52) }}>{emoji ?? emojiCategoria(categoria?.icone)}</Text>
+      {Desenho ? (
+        <Desenho size={Math.round(tamanho * 0.5)} color="#FFFFFF" strokeWidth={2.2} />
+      ) : (
+        <Text style={{ fontSize: Math.round(tamanho * 0.52) }}>{emoji ?? emojiCategoria(categoria?.icone)}</Text>
+      )}
     </View>
   );
 }
@@ -95,11 +103,7 @@ export function CampoSenha({ rotulo, ...props }: Omit<TextInputProps, "secureTex
           hitSlop={8}
           style={{ position: "absolute", right: 10, padding: 4 }}
         >
-          <Image
-            source={visivel ? require("../../assets/olho-aberto.png") : require("../../assets/olho-fechado.png")}
-            style={{ width: 24, height: 24, tintColor: colors.textSecondary }}
-            resizeMode="contain"
-          />
+          <Icone nome={visivel ? "olho" : "olhoFechado"} tamanho={22} cor={colors.textSecondary} />
         </TouchableOpacity>
       </View>
     </View>
@@ -119,9 +123,9 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.lg,
   },
   link: { backgroundColor: "transparent", minHeight: 40 },
-  botaoTexto: { fontSize: 16, fontWeight: "600" },
+  botaoTexto: { fontSize: 16, fontWeight: "700" },
   cartao: {
-    borderRadius: radius.md,
+    borderRadius: radius.lg,
     borderWidth: 1,
     padding: spacing.md,
   },
@@ -130,10 +134,10 @@ const styles = StyleSheet.create({
 /** Estilo de campo de texto com as cores do tema atual (por isso é função, não StyleSheet). */
 export function estiloInput() {
   return {
-    backgroundColor: colors.surface,
+    backgroundColor: colors.surfaceAlt,
     borderWidth: 1,
     borderColor: colors.border,
-    borderRadius: radius.sm,
+    borderRadius: radius.md,
     paddingHorizontal: spacing.md,
     paddingVertical: 12,
     fontSize: 16,
@@ -148,7 +152,7 @@ export function Chip({ rotulo, ativo, onPress, cor }: { rotulo: string; ativo: b
     <TouchableOpacity
       onPress={onPress}
       activeOpacity={0.8}
-      style={[chipStyles.chip, ativo ? { backgroundColor: corAtiva, borderColor: corAtiva } : { backgroundColor: colors.surface, borderColor: colors.border }]}
+      style={[chipStyles.chip, ativo ? { backgroundColor: corAtiva, borderColor: corAtiva } : { backgroundColor: colors.surfaceAlt, borderColor: colors.border }]}
     >
       <Text style={[chipStyles.texto, { color: ativo ? colors.accentContrast : colors.textPrimary }]}>{rotulo}</Text>
     </TouchableOpacity>
@@ -157,7 +161,7 @@ export function Chip({ rotulo, ativo, onPress, cor }: { rotulo: string; ativo: b
 
 const chipStyles = StyleSheet.create({
   chip: { borderWidth: 1, borderRadius: 999, paddingHorizontal: 14, paddingVertical: 8 },
-  texto: { fontSize: 14, fontWeight: "500" },
+  texto: { fontSize: 14, fontWeight: "600" },
 });
 
 /**

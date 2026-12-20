@@ -23,7 +23,7 @@ const TemaContext = createContext<TemaContextValue | undefined>(undefined);
  */
 export function TemaProvider({ children }: { children: React.ReactNode }) {
   const sistema = useColorScheme();
-  const [preferencia, setPreferencia] = useState<PreferenciaTema>("sistema");
+  const [preferencia, setPreferencia] = useState<PreferenciaTema>("escuro");
   const [carregado, setCarregado] = useState(false);
 
   useEffect(() => {

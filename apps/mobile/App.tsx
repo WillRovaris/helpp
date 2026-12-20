@@ -1,6 +1,12 @@
 import React, { useEffect, useState } from "react";
 import { ActivityIndicator, Platform, View } from "react-native";
 import { SafeAreaProvider } from "react-native-safe-area-context";
+import { useFonts } from "expo-font";
+import { Inter_400Regular } from "@expo-google-fonts/inter/400Regular";
+import { Inter_500Medium } from "@expo-google-fonts/inter/500Medium";
+import { Inter_600SemiBold } from "@expo-google-fonts/inter/600SemiBold";
+import { Inter_700Bold } from "@expo-google-fonts/inter/700Bold";
+import { Inter_800ExtraBold } from "@expo-google-fonts/inter/800ExtraBold";
 import { AuthProvider } from "./src/auth/AuthContext";
 import { CasaProvider } from "./src/casa/CasaContext";
 import { AlertaWeb } from "./src/components/AlertaWeb";
@@ -32,10 +38,13 @@ export default function App() {
     if (WEB) prepararArmazem().finally(() => setPronto(true));
   }, []);
 
-  if (!pronto) {
+  // Fonte Inter (um arquivo por peso). Se falhar, segue com a fonte do sistema.
+  const [fontesProntas, erroFontes] = useFonts({ Inter_400Regular, Inter_500Medium, Inter_600SemiBold, Inter_700Bold, Inter_800ExtraBold });
+
+  if (!pronto || (!fontesProntas && !erroFontes)) {
     return (
-      <View style={{ flex: 1, alignItems: "center", justifyContent: "center" }}>
-        <ActivityIndicator />
+      <View style={{ flex: 1, alignItems: "center", justifyContent: "center", backgroundColor: "#0B0F0D" }}>
+        <ActivityIndicator color="#22C55E" />
       </View>
     );
   }

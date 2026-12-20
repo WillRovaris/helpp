@@ -1,5 +1,6 @@
 import React, { useState } from "react";
-import { Text, TouchableOpacity, View } from "react-native";
+import { TouchableOpacity, View } from "react-native";
+import { Text } from "./Texto";
 import type { Categoria, Gasto } from "../data/tipos";
 import { colors, radius, spacing, typography } from "../theme";
 import { Cartao, IconeCategoria } from "./ui";

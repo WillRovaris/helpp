@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
-import { ActivityIndicator, Text, TouchableOpacity, View } from "react-native";
+import { ActivityIndicator, TouchableOpacity, View } from "react-native";
+import { Text } from "./Texto";
 import { useCasa } from "../casa/CasaContext";
 import { type Categoria, type Gasto, tituloGasto } from "../data/tipos";
 import { MESES } from "../lib/format";

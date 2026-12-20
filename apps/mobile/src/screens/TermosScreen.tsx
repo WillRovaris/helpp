@@ -1,5 +1,6 @@
 import React from "react";
-import { ScrollView, Text } from "react-native";
+import { ScrollView } from "react-native";
+import { Text } from "../components/Texto";
 import { Cartao, useEspacoRodape } from "../components/ui";
 import { colors, spacing, typography } from "../theme";
 

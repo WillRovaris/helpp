@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
-import { ScrollView, Text, View } from "react-native";
+import { ScrollView, View } from "react-native";
+import { Text } from "../components/Texto";
 import { useCasa } from "../casa/CasaContext";
 import { Cartao, Chip, useEspacoRodape } from "../components/ui";
 import { type ConfigLembretes, lerConfigLembretes, salvarConfigLembretes } from "../lembretes/lembretes";

@@ -1,5 +1,6 @@
 import React from "react";
-import { ScrollView, Text, View } from "react-native";
+import { ScrollView, View } from "react-native";
+import { Text } from "./Texto";
 import { type Categoria, emojiCategoria } from "../data/tipos";
 import { idPrincipal, principaisDe, subcategoriasDe } from "../lib/categorias";
 import { spacing, typography } from "../theme";

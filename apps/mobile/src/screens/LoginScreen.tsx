@@ -1,5 +1,7 @@
 import React, { useState } from "react";
-import { Alert, Image, KeyboardAvoidingView, ScrollView, Text, View } from "react-native";
+import { Alert, KeyboardAvoidingView, ScrollView, View } from "react-native";
+import { Text } from "../components/Texto";
+import { LogoHelpp } from "../components/Logo";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useAuth } from "../auth/AuthContext";
 import { Botao, Campo, CampoSenha } from "../components/ui";
@@ -57,8 +59,8 @@ export function LoginScreen() {
       <KeyboardAvoidingView style={{ flex: 1 }} behavior="padding">
         <ScrollView contentContainerStyle={{ padding: spacing.lg, flexGrow: 1, justifyContent: "center" }} keyboardShouldPersistTaps="handled">
           <View style={{ marginBottom: spacing.xl, alignItems: "center" }}>
-            <Image source={require("../../assets/logo.png")} style={{ width: 180, height: 180 }} resizeMode="contain" accessibilityLabel="Helpp" />
-            <Text style={[typography.title, { marginTop: spacing.sm, textAlign: "center", fontSize: 22 }]}>Precisa de ajuda? Dá um Helpp aí!</Text>
+            <LogoHelpp tamanho={56} />
+            <Text style={[typography.title, { marginTop: spacing.lg, textAlign: "center", fontSize: 22 }]}>Precisa de ajuda? Dá um Helpp aí!</Text>
             <Text style={[typography.subtitle, { marginTop: spacing.xs, textAlign: "center" }]}>As finanças da casa, simples e juntas.</Text>
           </View>
 

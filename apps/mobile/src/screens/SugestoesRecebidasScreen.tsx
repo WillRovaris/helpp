@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useState } from "react";
-import { ActivityIndicator, Alert, ScrollView, Text, TextInput, TouchableOpacity, View } from "react-native";
+import { ActivityIndicator, Alert, ScrollView, TouchableOpacity, View } from "react-native";
+import { Text, TextInput } from "../components/Texto";
 import { Botao, Cartao, Chip, estiloInput, useEspacoRodape } from "../components/ui";
 import { dataISO, rotuloDia } from "../lib/format";
 import { carregarRecebidas, responder, rotuloSituacao, SITUACOES, type SituacaoSugestao, type SugestaoRecebida } from "../sugestoes/admin";

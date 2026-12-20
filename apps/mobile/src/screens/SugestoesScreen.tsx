@@ -1,7 +1,8 @@
 import { useNavigation } from "@react-navigation/native";
 import type { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import React, { useEffect, useState } from "react";
-import { Alert, Platform, Share, Text, TextInput, TouchableOpacity, View } from "react-native";
+import { Alert, Platform, Share, TouchableOpacity, View } from "react-native";
+import { Text, TextInput } from "../components/Texto";
 import { useAuth } from "../auth/AuthContext";
 import { useCasa } from "../casa/CasaContext";
 import { Botao, Cartao, estiloInput, TelaFormulario } from "../components/ui";

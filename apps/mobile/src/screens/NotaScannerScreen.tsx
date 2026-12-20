@@ -1,7 +1,8 @@
 import type { NativeStackScreenProps } from "@react-navigation/native-stack";
 import { CameraView, useCameraPermissions } from "expo-camera";
 import React, { useRef } from "react";
-import { Alert, StyleSheet, Text, View } from "react-native";
+import { Alert, StyleSheet, View } from "react-native";
+import { Text } from "../components/Texto";
 import { Botao } from "../components/ui";
 import { chaveDoQr } from "../fiscal/nfce";
 import type { RootStackParamList } from "../navigation/types";

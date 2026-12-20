@@ -1,6 +1,7 @@
 import type { NativeStackScreenProps } from "@react-navigation/native-stack";
 import React, { useEffect } from "react";
-import { ScrollView, Text, TouchableOpacity, View } from "react-native";
+import { ScrollView, TouchableOpacity, View } from "react-native";
+import { Text } from "../components/Texto";
 import { useCasa } from "../casa/CasaContext";
 import { CartaoAlertas } from "../components/Alertas";
 import { Cartao, useEspacoRodape } from "../components/ui";

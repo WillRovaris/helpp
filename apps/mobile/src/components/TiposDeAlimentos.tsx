@@ -1,5 +1,6 @@
 import React, { useState } from "react";
-import { Alert, Modal, Pressable, Text, TextInput, TouchableOpacity, View } from "react-native";
+import { Alert, Modal, Pressable, TouchableOpacity, View } from "react-native";
+import { Text, TextInput } from "./Texto";
 import { useCasa } from "../casa/CasaContext";
 import { useComprasPorGrupo, useTiposDeProduto } from "../data/hooks";
 import { idDeTexto } from "../importacao/historico";

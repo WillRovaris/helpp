@@ -17,3 +17,4 @@ graphify-out/
 
 # oh-my-claudecode (estado interno, deste computador)
 .omc/
+.playwright-mcp/

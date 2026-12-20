@@ -1,5 +1,6 @@
 import React, { useState } from "react";
-import { Alert, ScrollView, Share, Text } from "react-native";
+import { Alert, ScrollView, Share } from "react-native";
+import { Text } from "../components/Texto";
 import { useCasa } from "../casa/CasaContext";
 import { Botao, Cartao, useEspacoRodape } from "../components/ui";
 import { colors, spacing, typography } from "../theme";

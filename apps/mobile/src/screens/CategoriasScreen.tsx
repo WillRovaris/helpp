@@ -1,6 +1,7 @@
 import type { NativeStackScreenProps } from "@react-navigation/native-stack";
 import React from "react";
-import { ScrollView, Text, TouchableOpacity, View } from "react-native";
+import { ScrollView, TouchableOpacity, View } from "react-native";
+import { Text } from "../components/Texto";
 import { Botao, Cartao, IconeCategoria, useEspacoRodape } from "../components/ui";
 import { useCategorias } from "../data/hooks";
 import { emojiCategoria } from "../data/tipos";

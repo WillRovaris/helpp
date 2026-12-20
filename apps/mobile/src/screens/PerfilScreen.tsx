@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
-import { Alert, Switch, Text, View } from "react-native";
+import { Alert, Switch, View } from "react-native";
+import { Text } from "../components/Texto";
 import { useAuth } from "../auth/AuthContext";
 import { useCasa } from "../casa/CasaContext";
 import { Botao, Campo, CampoSenha, Cartao, Chip, TelaFormulario } from "../components/ui";
