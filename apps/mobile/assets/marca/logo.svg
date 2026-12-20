@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 100" width="360" height="100">
-  <rect x="16" y="24" width="22" height="60" rx="11" fill="#22C55E"/>
-  <rect x="62" y="16" width="22" height="60" rx="11" fill="#22C55E"/>
-  <path d="M27 63 L73 39" stroke="#86EFAC" stroke-width="16" stroke-linecap="round"/>
-  <text x="104" y="70" font-family="Inter, Manrope, Arial, sans-serif" font-weight="700" font-size="58" letter-spacing="-1.5" fill="#F0F5F2">Helpp</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 520" width="1800" height="520">
+  <g transform="translate(35,65) scale(1.18)"><path d="M58 91 Q58 80 68 74 L117 44 Q132 35 132 52 L132 292 Q132 305 121 312 L72 342 Q58 351 58 334 Z" fill="#20E88A"/>
+  <path d="M151 154 Q151 145 160 140 L205 113 Q218 105 218 120 L218 242 Q218 253 208 259 L163 286 Q151 293 151 279 Z" fill="#20E88A"/>
+  <path d="M239 48 Q239 37 250 31 L299 2 Q314 -7 314 10 L314 294 Q314 307 303 314 L254 344 Q239 353 239 336 Z" fill="#20E88A"/></g>
+  <text x="455" y="365" font-family="Inter, Arial, sans-serif" font-weight="700" font-size="285" letter-spacing="-10" fill="#F6F8F7">Helpp</text>
 </svg>

@@ -29,6 +29,13 @@ o que mudou para quem usa o app, sem jargão.
 - `App.tsx` na Web: espera `prepararArmazem()` antes de abrir; `AlertaWeb` troca o `Alert.alert` (que não faz nada no navegador) por uma janelinha com os botões; `MolduraWeb` centraliza com largura máxima 640.
 - Não usar o SQLite do Expo na Web (está em teste e exige cabeçalhos COOP/COEP no site). Importar na Web: CSV/OFX/Excel (arquivo vem em `asset.file`).
 
+## Remodelação visual (desde 20/12, pedido do dono; ramo `feature/helpp-premium-redesign`)
+- Visual "verde-escuro premium": paletas em `src/theme.ts` (escuro = padrão; claro opção; novos `surfaceAlt`, `accentSoft`, `info`; texto sobre o verde = `accentContrast` escuro).
+- Fonte Inter (`@expo-google-fonts/inter`, carregada no App.tsx com `useFonts`). TODAS as telas importam `Text`/`TextInput` de `components/Texto.tsx` (não de "react-native"): ele troca `fontWeight` pelo arquivo da fonte do peso.
+- Ícones: `components/Icone.tsx` (Lucide via react-native-svg; nomes em português em `ICONES`). Categorias viram desenho por `desenhoDaCategoria` (nome padrão ou emoji → desenho; emoji sem par continua emoji).
+- Marca: arte do dono (três barras = "H", verde #20E88A, fundo #071C13) em `assets/marca/` (SVG + PNG); `components/Logo.tsx` (`SimboloHelpp`, `LogoHelpp`). PNGs gerados com resvg-py (uv) a partir dos SVG.
+- Etapas: 1 base (feita) · 2 barra inferior + Início · 3 Movimentos + Lançar · 4 Análises (gráficos) · 5 Casal/Minha casa · 6 demais telas · 7 PWA. Publicar cada etapa só com OK do dono. APK 1.6.0 (react-native-svg).
+
 ## Backend
 - Supabase projeto "Helpp", ref `tpsytskbvcousydgpnlp`, chave *publishable* em `apps/mobile/src/lib/supabase.ts` (pode ficar no código; segurança é o RLS).
 - As tabelas antigas `User`, `Receipt`, `Product`... são da API antiga — **não mexer**.
