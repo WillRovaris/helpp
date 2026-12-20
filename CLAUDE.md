@@ -36,7 +36,7 @@ o que mudou para quem usa o app, sem jargão.
 - Marca: arte do dono (três barras = "H", verde #20E88A, fundo #071C13) em `assets/marca/` (SVG + PNG); `components/Logo.tsx` (`SimboloHelpp`, `LogoHelpp`). PNGs gerados com resvg-py (uv) a partir dos SVG.
 - Barra de baixo (`components/BarraInferior.tsx`): Início · Movimentos (Historico) · + (despesa/entrada/nota) · Análises (Relatorios) · Casal (`CasaScreen`, "Minha casa" para quem mora só). Não é navegador de abas: a pilha continua; Início fica no fundo e as outras abas fazem `replace` entre si. Tela nova com a barra = colocar `<BarraInferior atual=... />` no fim.
 - Início (etapa 2): logo, sino, avatar (→ Configurações), saudação, cartão do mês com Entradas/Disponível, 4 atalhos (Lançar, Compras, Contas, Relatórios), contas fixas, categorias, últimos lançamentos com quem pagou. `Avatar` = iniciais (sem foto).
-- Etapas: 1 base (feita) · 2 barra inferior + Início (feita) · 3 Movimentos + Lançar · 4 Análises (gráficos) · 5 Casal/Minha casa · 6 demais telas · 7 PWA. Publicar cada etapa só com OK do dono. APK 1.6.0 (react-native-svg).
+- Etapas 1 e 2 publicadas em 20/12 (APK 1.6.0 + Web). Etapas: 1 base (feita) · 2 barra inferior + Início (feita) · 3 Movimentos + Lançar · 4 Análises (gráficos) · 5 Casal/Minha casa · 6 demais telas · 7 PWA. Publicar cada etapa só com OK do dono. APK 1.6.0 (react-native-svg).
 
 ## Backend
 - Supabase projeto "Helpp", ref `tpsytskbvcousydgpnlp`, chave *publishable* em `apps/mobile/src/lib/supabase.ts` (pode ficar no código; segurança é o RLS).
@@ -55,7 +55,7 @@ o que mudou para quem usa o app, sem jargão.
   npx eas-cli build -p android --profile preview --non-interactive --no-wait
   ```
   Ao gerar APK com módulo nativo novo, **suba `version` e `versionCode`** em `app.json` (runtimeVersion = appVersion),
-  senão a OTA pode chegar num APK antigo sem o módulo e quebrar. Versão atual: **1.5.0 / versionCode 6** (16/12: leitor de notificações dos bancos, módulo nativo próprio; OTA de runtime 1.5.0 só chega em quem instalou o APK 1.5.0 — antes era 1.4.0).
+  senão a OTA pode chegar num APK antigo sem o módulo e quebrar. Versão atual: **1.6.0 / versionCode 7** (20/12: remodelação visual — react-native-svg, ícone novo; OTA de runtime 1.6.0 só chega em quem instalou o APK 1.6.0. Antes: 1.5.0 leitor de notificações dos bancos).
 - Fora deste PC é preciso estar logado no Expo: `npx eas-cli login`, ou variável de ambiente `EXPO_TOKEN`
   (token criado em expo.dev → Account settings → Access tokens). **Nunca** escrever o token em arquivo do repositório.
 
