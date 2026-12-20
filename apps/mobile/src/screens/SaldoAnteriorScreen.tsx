@@ -42,8 +42,8 @@ export function SaldoAnteriorScreen({ navigation, route }: Props) {
         {ajustado ? "" : ` Valor calculado agora: ${formatarReais(saldo)}.`}
       </Text>
       <View style={{ flexDirection: "row", gap: spacing.sm, marginBottom: spacing.md }}>
-        <Chip rotulo="✅ Sobrou" ativo={!negativo} onPress={() => setNegativo(false)} />
-        <Chip rotulo="⚠️ Faltou" ativo={negativo} cor={colors.danger} onPress={() => setNegativo(true)} />
+        <Chip rotulo="Sobrou" ativo={!negativo} onPress={() => setNegativo(false)} />
+        <Chip rotulo="Faltou" ativo={negativo} cor={colors.danger} onPress={() => setNegativo(true)} />
       </View>
       <Campo
         rotulo={negativo ? `QUANTO FALTOU EM ${nomeAnterior.toUpperCase()}` : `QUANTO SOBROU EM ${nomeAnterior.toUpperCase()}`}

@@ -65,8 +65,8 @@ export function IconeCategoria({
   emoji?: string;
   style?: ViewStyle;
 }) {
-  // Emoji forçado (ex.: ✅ conta paga) continua emoji; senão, o desenho padronizado da categoria.
-  const Desenho = emoji ? null : desenhoDaCategoria(categoria?.icone);
+  // Emoji forçado (ex.: ✅ conta paga, ícone da conta fixa) vira desenho quando tem par; senão continua emoji.
+  const Desenho = emoji ? desenhoDaCategoria(emoji) : desenhoDaCategoria(categoria?.icone);
   return (
     <View
       style={[

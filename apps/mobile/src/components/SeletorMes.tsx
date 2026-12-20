@@ -3,6 +3,7 @@ import { Modal, Pressable, TouchableOpacity, View } from "react-native";
 import { Text } from "./Texto";
 import { colors, radius, spacing, typography } from "../theme";
 import { Botao } from "./ui";
+import { Icone } from "./Icone";
 
 const MESES_CURTOS = ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun", "Jul", "Ago", "Set", "Out", "Nov", "Dez"];
 
@@ -44,11 +45,11 @@ export function SeletorMes({
           <Text style={[typography.label, { marginBottom: spacing.sm }]}>{titulo.toUpperCase()}</Text>
           <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", marginBottom: spacing.md }}>
             <TouchableOpacity onPress={() => setAno(ano - 1)} style={{ padding: spacing.sm }}>
-              <Text style={{ fontSize: 22, color: colors.accent }}>‹</Text>
+              <Icone nome="esquerda" tamanho={22} cor={colors.accent} />
             </TouchableOpacity>
             <Text style={[typography.body, { fontWeight: "700", fontSize: 18 }]}>{ano}</Text>
             <TouchableOpacity onPress={() => setAno(ano + 1)} style={{ padding: spacing.sm }}>
-              <Text style={{ fontSize: 22, color: colors.accent }}>›</Text>
+              <Icone nome="direita" tamanho={22} cor={colors.accent} />
             </TouchableOpacity>
           </View>
           <View style={{ flexDirection: "row", flexWrap: "wrap", gap: spacing.sm, justifyContent: "space-between" }}>

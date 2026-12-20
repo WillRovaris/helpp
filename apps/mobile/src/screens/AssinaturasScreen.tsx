@@ -7,6 +7,7 @@ import { useAssinaturas, useCartoes } from "../data/hooks";
 import type { RootStackParamList } from "../navigation/types";
 import { BotaoOlho, usePrivacidade } from "../privacidade/PrivacidadeContext";
 import { colors, spacing, typography } from "../theme";
+import { Icone } from "../components/Icone";
 
 type Props = NativeStackScreenProps<RootStackParamList, "Assinaturas">;
 
@@ -47,14 +48,16 @@ export function AssinaturasScreen({ navigation }: Props) {
           return (
             <Cartao key={`${a.chave}|${a.cartaoId}`}>
               <View style={{ flexDirection: "row", alignItems: "center", gap: spacing.sm }}>
-                <Text style={{ fontSize: 24 }}>🔁</Text>
+                <View style={{ width: 40, height: 40, borderRadius: 20, backgroundColor: colors.surfaceAlt, alignItems: "center", justifyContent: "center" }}>
+              <Icone nome="repetir" tamanho={20} cor={colors.accent} />
+            </View>
                 <View style={{ flex: 1 }}>
                   <Text style={[typography.body, { fontWeight: "700" }]} numberOfLines={1}>
                     {a.nome}
                   </Text>
                   <Text style={typography.label}>
                     cobrada em {a.meses} meses · por volta do dia {a.dia}
-                    {cartao ? ` · 💳 ${cartao.nome}` : ""}
+                    {cartao ? ` · ${cartao.nome}` : ""}
                   </Text>
                 </View>
                 <Text style={[typography.body, { fontWeight: "700" }]}>{mostrarValor(a.valor)}</Text>

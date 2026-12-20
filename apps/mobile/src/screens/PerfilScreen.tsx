@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Alert, Switch, View } from "react-native";
+import { ICONES, type NomeIcone } from "../components/Icone";
 import { Text } from "../components/Texto";
 import { useAuth } from "../auth/AuthContext";
 import { useCasa } from "../casa/CasaContext";
@@ -9,10 +10,10 @@ import { carregarContato, mascaraTelefone, salvarContato, trocarSenha } from "..
 import { type PreferenciaTema, useTema } from "../tema/TemaContext";
 import { colors, spacing, typography } from "../theme";
 
-const TEMAS: { valor: PreferenciaTema; rotulo: string }[] = [
-  { valor: "sistema", rotulo: "📱 Igual ao celular" },
-  { valor: "claro", rotulo: "☀️ Claro" },
-  { valor: "escuro", rotulo: "🌙 Escuro" },
+const TEMAS: { valor: PreferenciaTema; rotulo: string; icone: NomeIcone }[] = [
+  { valor: "sistema", rotulo: "Igual ao celular", icone: "telefone" },
+  { valor: "claro", rotulo: "Claro", icone: "sol" },
+  { valor: "escuro", rotulo: "Escuro", icone: "lua" },
 ];
 
 // Perfil: dados cadastrais (nome, e-mail, telefone), aparência e troca de senha.
@@ -69,7 +70,7 @@ export function PerfilScreen() {
   return (
     <TelaFormulario contentStyle={{ gap: spacing.md }}>
       <Cartao>
-        <Text style={[typography.label, { marginBottom: spacing.md }]}>👤 DADOS CADASTRAIS</Text>
+        <Text style={[typography.label, { marginBottom: spacing.md }]}>DADOS CADASTRAIS</Text>
         <Campo rotulo="NOME" value={nome} onChangeText={setNome} placeholder="Seu nome" autoCapitalize="words" />
         <Campo rotulo="E-MAIL" value={email} editable={false} style={{ opacity: 0.6 }} />
         <Campo rotulo="TELEFONE (WHATSAPP)" value={telefone} onChangeText={(t) => setTelefone(mascaraTelefone(t))} keyboardType="phone-pad" placeholder="(48) 99999-9999" />
@@ -81,16 +82,16 @@ export function PerfilScreen() {
       </Cartao>
 
       <Cartao>
-        <Text style={[typography.label, { marginBottom: spacing.sm }]}>🎨 APARÊNCIA</Text>
+        <Text style={[typography.label, { marginBottom: spacing.sm }]}>APARÊNCIA</Text>
         <View style={{ flexDirection: "row", flexWrap: "wrap", gap: spacing.sm }}>
           {TEMAS.map((t) => (
-            <Chip key={t.valor} rotulo={t.rotulo} ativo={preferencia === t.valor} onPress={() => escolher(t.valor)} />
+            <Chip key={t.valor} rotulo={t.rotulo} desenho={ICONES[t.icone]} ativo={preferencia === t.valor} onPress={() => escolher(t.valor)} />
           ))}
         </View>
       </Cartao>
 
       <Cartao>
-        <Text style={[typography.label, { marginBottom: spacing.md }]}>🔑 TROCAR SENHA</Text>
+        <Text style={[typography.label, { marginBottom: spacing.md }]}>TROCAR SENHA</Text>
         <CampoSenha rotulo="NOVA SENHA" value={novaSenha} onChangeText={setNovaSenha} placeholder="mínimo 6 caracteres" autoComplete="new-password" />
         <CampoSenha rotulo="CONFIRME A NOVA SENHA" value={confirmacao} onChangeText={setConfirmacao} placeholder="digite de novo" autoComplete="new-password" />
         {confirmacao.length > 0 && confirmacao !== novaSenha && (

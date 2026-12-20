@@ -58,7 +58,7 @@ export function SugestoesScreen() {
 
   return (
     <TelaFormulario contentStyle={{ gap: spacing.md }}>
-      {admin && <Botao titulo="📥 Sugestões recebidas (todas as casas)" variante="secundario" onPress={() => navigation.navigate("SugestoesRecebidas")} />}
+      {admin && <Botao titulo="Sugestões recebidas (todas as casas)" variante="secundario" onPress={() => navigation.navigate("SugestoesRecebidas")} />}
       <Cartao>
         <Text style={[typography.label, { marginBottom: spacing.xs }]}>O QUE PODERIA SER MELHOR NO APP?</Text>
         <TextInput
@@ -82,13 +82,13 @@ export function SugestoesScreen() {
         <Cartao style={{ paddingVertical: spacing.xs }}>
           {pendentes.map((s, i) => (
             <LinhaSugestao key={s.id} s={s} borda={i > 0} autor={membros.length > 1 ? nomeDe(s.created_by) : ""} quando={quando(s)}>
-              <BotaoPequeno rotulo="✅ Feita" onPress={() => marcar(s, true)} />
+              <BotaoPequeno rotulo="Feita" onPress={() => marcar(s, true)} />
               {s.created_by === userId && <BotaoPequeno rotulo="🗑" onPress={() => apagar(s)} perigo />}
             </LinhaSugestao>
           ))}
         </Cartao>
       )}
-      {pendentes.length > 0 && <Botao titulo="📤 Enviar lista de pendentes" variante="secundario" onPress={compartilhar} />}
+      {pendentes.length > 0 && <Botao titulo="Enviar lista de pendentes" variante="secundario" onPress={compartilhar} />}
 
       {feitas.length > 0 && (
         <>
@@ -124,7 +124,7 @@ function LinhaSugestao({ s, borda, autor, quando, feita, children }: { s: Sugest
       <Text style={[typography.body, { textDecorationLine: feita ? "line-through" : "none", opacity: feita ? 0.6 : 1 }]}>{s.texto}</Text>
       {/* Situação e resposta dadas pela equipe do Helpp. */}
       {!!s.status && s.status !== "nova" && <Text style={[typography.label, { marginTop: spacing.xs }]}>{rotuloSituacao(s.status)}</Text>}
-      {!!s.resposta && <Text style={[typography.body, { fontSize: 14, color: colors.accent, marginTop: spacing.xs }]}>💬 Resposta do Helpp: {s.resposta}</Text>}
+      {!!s.resposta && <Text style={[typography.body, { fontSize: 14, color: colors.accent, marginTop: spacing.xs }]}>Resposta do Helpp: {s.resposta}</Text>}
       <View style={{ flexDirection: "row", alignItems: "center", gap: spacing.sm, marginTop: spacing.xs }}>
         <Text style={[typography.label, { flex: 1 }]}>{autor ? `${autor} · ${quando}` : quando}</Text>
         {children}

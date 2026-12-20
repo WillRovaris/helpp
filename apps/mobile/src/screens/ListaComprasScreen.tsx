@@ -13,6 +13,7 @@ import { atualizar, excluir, inserir } from "../offline/repo";
 import type { RootStackParamList } from "../navigation/types";
 import { BotaoOlho, usePrivacidade } from "../privacidade/PrivacidadeContext";
 import { colors, spacing, typography } from "../theme";
+import { Icone } from "../components/Icone";
 
 type Props = NativeStackScreenProps<RootStackParamList, "ListaCompras">;
 
@@ -93,7 +94,7 @@ export function ListaComprasScreen({ navigation }: Props) {
 
       {pendentes.length > 0 && (
         <Cartao>
-          <Text style={typography.label}>💰 TOTAL ESTIMADO</Text>
+          <Text style={typography.label}>TOTAL ESTIMADO</Text>
           <Text style={{ fontSize: 28, fontWeight: "700", color: colors.textPrimary }}>{mostrarValor(resumo.total)}</Text>
           <Text style={typography.label}>
             {resumo.comPreco} de {pendentes.length} {pendentes.length === 1 ? "item" : "itens"} com preço das notas lidas
@@ -165,23 +166,23 @@ export function ListaComprasScreen({ navigation }: Props) {
       <Cartao style={{ gap: spacing.sm }}>
         <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
           <TouchableOpacity onPress={() => setMesCompras(mesAnterior(mesCompras))} hitSlop={10} accessibilityLabel="Mês anterior" style={{ paddingHorizontal: spacing.sm }}>
-            <Text style={{ fontSize: 24, color: colors.accent }}>‹</Text>
+            <Icone nome="esquerda" tamanho={24} cor={colors.accent} />
           </TouchableOpacity>
           <Text style={[typography.body, { fontWeight: "700" }]}>
             🧾 Compras de {MESES[Number(mesCompras.slice(5, 7)) - 1].toLowerCase()}
             {mesCompras.slice(0, 4) !== mesAtual.slice(0, 4) ? ` de ${mesCompras.slice(0, 4)}` : ""}
           </Text>
           <TouchableOpacity onPress={() => setMesCompras(proximoMes(mesCompras))} disabled={mesCompras >= mesAtual} hitSlop={10} accessibilityLabel="Próximo mês" style={{ paddingHorizontal: spacing.sm, opacity: mesCompras >= mesAtual ? 0.3 : 1 }}>
-            <Text style={{ fontSize: 24, color: colors.accent }}>›</Text>
+            <Icone nome="direita" tamanho={24} cor={colors.accent} />
           </TouchableOpacity>
         </View>
         <View>
-          <Text style={typography.label}>🛒 GASTO NO SUPERMERCADO</Text>
+          <Text style={typography.label}>GASTO NO SUPERMERCADO</Text>
           <Text style={{ fontSize: 24, fontWeight: "700", color: colors.textPrimary }}>{mostrarValor(comprasMes.totalMercado)}</Text>
         </View>
         {porTipo.alimentos.length > 0 ? (
           <View>
-            <Text style={[typography.label, { marginBottom: 4 }]}>🥗 TIPOS DE ALIMENTOS · {mostrarValor(porTipo.totalAlimentos)}</Text>
+            <Text style={[typography.label, { marginBottom: 4 }]}>TIPOS DE ALIMENTOS · {mostrarValor(porTipo.totalAlimentos)}</Text>
             {porTipo.alimentos.slice(0, TIPOS_NO_RESUMO).map((g) => (
               <View key={g.id} style={{ flexDirection: "row", justifyContent: "space-between", paddingVertical: 3 }}>
                 <Text style={[typography.body, { fontSize: 14, flexShrink: 1 }]} numberOfLines={1}>

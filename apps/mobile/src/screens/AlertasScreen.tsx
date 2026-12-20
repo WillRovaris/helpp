@@ -10,6 +10,7 @@ import { useAlertas } from "../data/hooks";
 import type { RootStackParamList } from "../navigation/types";
 import { BotaoOlho, usePrivacidade } from "../privacidade/PrivacidadeContext";
 import { colors, spacing, typography } from "../theme";
+import { Icone } from "../components/Icone";
 
 type Props = NativeStackScreenProps<RootStackParamList, "Alertas">;
 
@@ -30,7 +31,9 @@ export function AlertasScreen({ navigation }: Props) {
       {detectados.length > 0 && (
         <TouchableOpacity onPress={() => navigation.navigate("Detectados")} activeOpacity={0.8}>
           <Cartao style={{ flexDirection: "row", alignItems: "center", gap: spacing.md, borderColor: colors.accent }}>
-            <Text style={{ fontSize: 26 }}>📥</Text>
+            <View style={{ width: 44, height: 44, borderRadius: 22, backgroundColor: colors.surfaceAlt, alignItems: "center", justifyContent: "center" }}>
+              <Icone nome="caixaEntrada" tamanho={22} cor={colors.accent} />
+            </View>
             <View style={{ flex: 1 }}>
               <Text style={[typography.body, { fontWeight: "700" }]}>
                 {detectados.length === 1 ? "1 movimentação para conferir" : `${detectados.length} movimentações para conferir`}
@@ -50,7 +53,7 @@ export function AlertasScreen({ navigation }: Props) {
           onAbrir={(a) => (a.categoriaId ? navigation.navigate("Historico", { categoriaId: a.categoriaId }) : a.gastoId ? navigation.navigate("GastoForm", { gastoId: a.gastoId }) : undefined)}
         />
       ) : (
-        <Text style={[typography.body, { textAlign: "center", paddingVertical: spacing.lg }]}>✅ Nenhum alerta agora. Tudo dentro do normal!</Text>
+        <Text style={[typography.body, { textAlign: "center", paddingVertical: spacing.lg }]}>Nenhum alerta agora. Tudo dentro do normal!</Text>
       )}
     </ScrollView>
   );

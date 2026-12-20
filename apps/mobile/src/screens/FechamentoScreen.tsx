@@ -17,6 +17,7 @@ import { mesAnterior } from "../lib/saldo";
 import type { RootStackParamList } from "../navigation/types";
 import { BotaoOlho, usePrivacidade } from "../privacidade/PrivacidadeContext";
 import { colors, spacing, typography } from "../theme";
+import { Icone } from "../components/Icone";
 
 type Props = NativeStackScreenProps<RootStackParamList, "Fechamento">;
 
@@ -104,7 +105,7 @@ export function FechamentoScreen({ navigation, route }: Props) {
     <ScrollView style={{ backgroundColor: colors.background }} contentContainerStyle={{ padding: spacing.lg, gap: spacing.md, paddingBottom: rodape }}>
       <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
         <TouchableOpacity onPress={() => setMes(mesAnterior(mes))} style={{ padding: spacing.sm }} accessibilityLabel="Mês anterior">
-          <Text style={{ fontSize: 22, color: colors.accent }}>‹</Text>
+          <Icone nome="esquerda" tamanho={22} cor={colors.accent} />
         </TouchableOpacity>
         <Text style={[typography.body, { fontWeight: "700", fontSize: 18 }]}>
           {MESES[m]} {ano}
@@ -115,28 +116,28 @@ export function FechamentoScreen({ navigation, route }: Props) {
           style={{ padding: spacing.sm }}
           accessibilityLabel="Próximo mês"
         >
-          <Text style={{ fontSize: 22, color: colors.accent }}>›</Text>
+          <Icone nome="direita" tamanho={22} cor={colors.accent} />
         </TouchableOpacity>
       </View>
 
       <Cartao>
         {temEntradas ? (
           <>
-            <Text style={typography.label}>{futuro ? (r.sobra >= 0 ? "🔮 VAI SOBRAR" : "⚠️ VAI FALTAR") : r.sobra >= 0 ? "✅ SOBROU" : "⚠️ FALTOU"}</Text>
+            <Text style={typography.label}>{futuro ? (r.sobra >= 0 ? "VAI SOBRAR" : "VAI FALTAR") : r.sobra >= 0 ? "SOBROU" : "FALTOU"}</Text>
             <Text style={{ fontSize: 36, fontWeight: "700", color: r.sobra >= 0 ? colors.accent : colors.danger }}>{mostrarValor(Math.abs(r.sobra))}</Text>
           </>
         ) : (
           <>
-            <Text style={typography.label}>💰 DESPESAS</Text>
+            <Text style={typography.label}>DESPESAS</Text>
             <Text style={{ fontSize: 36, fontWeight: "700", color: colors.textPrimary }}>{mostrarValor(r.totalDespesas)}</Text>
           </>
         )}
         <View style={{ marginTop: spacing.md, gap: spacing.xs }}>
-          {temEntradas && <Linha rotulo="📥 Entradas" valor={mostrarValor(r.totalEntradas)} cor={colors.accent} />}
+          {temEntradas && <Linha rotulo="Entradas" valor={mostrarValor(r.totalEntradas)} cor={colors.accent} />}
           {r.saldoAnterior !== 0 && (
-            <Linha rotulo={`↪️ Sobra de ${MESES[Number(ant.slice(5, 7)) - 1].toLowerCase()}`} valor={`${r.saldoAnterior < 0 ? "−" : "+"}${mostrarValor(Math.abs(r.saldoAnterior))}`} />
+            <Linha rotulo={`Sobra de ${MESES[Number(ant.slice(5, 7)) - 1].toLowerCase()}`} valor={`${r.saldoAnterior < 0 ? "−" : "+"}${mostrarValor(Math.abs(r.saldoAnterior))}`} />
           )}
-          <Linha rotulo="💸 Despesas" valor={`−${mostrarValor(r.totalDespesas)}`} cor={colors.danger} />
+          <Linha rotulo="Despesas" valor={`−${mostrarValor(r.totalDespesas)}`} cor={colors.danger} />
         </View>
         {diff != null && Math.abs(diff) >= 0.01 && (
           <Text style={[typography.label, { marginTop: spacing.sm, color: diff > 0 ? colors.danger : colors.accent }]}>
@@ -148,7 +149,7 @@ export function FechamentoScreen({ navigation, route }: Props) {
 
       {futuro && (
         <Cartao>
-          <Text style={typography.label}>📋 LANÇAMENTOS PREVISTOS ({previstos.length})</Text>
+          <Text style={typography.label}>LANÇAMENTOS PREVISTOS ({previstos.length})</Text>
           <Text style={[typography.label, { marginBottom: spacing.sm }]}>Parcelas, contas fixas e compras no cartão que caem neste mês.</Text>
           {previstos.length === 0 ? (
             <Text style={[typography.body, { color: colors.textSecondary }]}>Nada previsto ainda para este mês.</Text>
@@ -258,11 +259,11 @@ export function FechamentoScreen({ navigation, route }: Props) {
 
       {acerto && (
         <Cartao>
-          <Text style={typography.label}>👫 ACERTO DO CASAL</Text>
+          <Text style={typography.label}>ACERTO DO CASAL</Text>
           <Text style={[typography.label, { marginBottom: spacing.sm }]}>Quanto cada um pagou das despesas e quanto seria a parte de cada um.</Text>
           <View style={{ flexDirection: "row", gap: spacing.sm, marginBottom: spacing.md }}>
             <Chip rotulo="½ Meio a meio" ativo={divisao === "metade"} onPress={() => escolherDivisao("metade")} />
-            <Chip rotulo="⚖️ Pelas entradas" ativo={divisao === "proporcional"} onPress={() => escolherDivisao("proporcional")} />
+            <Chip rotulo="Pelas entradas" ativo={divisao === "proporcional"} onPress={() => escolherDivisao("proporcional")} />
           </View>
           {divisao === "proporcional" && !temEntradasPorPessoa && (
             <Text style={[typography.label, { marginBottom: spacing.sm, color: colors.warning }]}>
@@ -290,7 +291,7 @@ export function FechamentoScreen({ navigation, route }: Props) {
                 💸 {acerto.transferencia.de} deve {mostrarValor(acerto.transferencia.valor)} para {acerto.transferencia.para}
               </Text>
             ) : (
-              <Text style={[typography.body, { fontWeight: "700", textAlign: "center", color: colors.accent }]}>✅ Contas acertadas: cada um pagou a sua parte</Text>
+              <Text style={[typography.body, { fontWeight: "700", textAlign: "center", color: colors.accent }]}>Contas acertadas: cada um pagou a sua parte</Text>
             )}
           </View>
           {totalPessoal > 0 && (
@@ -304,7 +305,7 @@ export function FechamentoScreen({ navigation, route }: Props) {
         </Cartao>
       )}
 
-      <Botao titulo="📤 Enviar resumo no WhatsApp" variante="secundario" onPress={compartilhar} />
+      <Botao titulo="Enviar resumo no WhatsApp" variante="secundario" onPress={compartilhar} />
     </ScrollView>
   );
 }

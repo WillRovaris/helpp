@@ -15,7 +15,7 @@ import { colors, spacing, typography } from "../theme";
 
 type Props = NativeStackScreenProps<RootStackParamList, "Detectados">;
 
-const ROTULO = { compra: "💳 Compra", pix_enviado: "↗️ Pix enviado", recebido: "↙️ Dinheiro recebido" } as const;
+const ROTULO = { compra: "Compra", pix_enviado: "Pix enviado", recebido: "Dinheiro recebido" } as const;
 
 // Movimentações lidas das notificações dos bancos, esperando a pessoa conferir (pedido do dono, 16/12).
 export function DetectadosScreen({ navigation }: Props) {
@@ -92,14 +92,14 @@ export function DetectadosScreen({ navigation }: Props) {
               <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "flex-start" }}>
                 <View style={{ flex: 1 }}>
                   <Text style={typography.label}>
-                    {m ? ROTULO[m.tipo] : "❓ Não entendi"} · {banco} · {rotuloDia(m?.data ?? new Date(d.notificacao.quando).toISOString().slice(0, 10))}
+                    {m ? ROTULO[m.tipo] : "Não entendi"} · {banco} · {rotuloDia(m?.data ?? new Date(d.notificacao.quando).toISOString().slice(0, 10))}
                   </Text>
                   <Text style={[typography.body, { fontWeight: "700", marginTop: 2 }]}>{m?.descricao ?? d.notificacao.titulo}</Text>
                   {!m && <Text style={[typography.label, { marginTop: 2 }]}>{d.notificacao.texto}</Text>}
                 </View>
                 {m && <Text style={[typography.body, { fontWeight: "700", color: m.tipo === "recebido" ? colors.accent : colors.textPrimary }]}>{mostrarValor(m.valor)}</Text>}
               </View>
-              {d.pareceLancado && <Text style={[typography.label, { marginTop: spacing.xs, color: colors.warning }]}>⚠️ Já existe um lançamento com esse valor nesse dia. Confira antes.</Text>}
+              {d.pareceLancado && <Text style={[typography.label, { marginTop: spacing.xs, color: colors.warning }]}>Já existe um lançamento com esse valor nesse dia. Confira antes.</Text>}
               <View style={{ flexDirection: "row", gap: spacing.sm, marginTop: spacing.sm }}>
                 <Botao titulo={m?.tipo === "recebido" ? "Lançar entrada" : "Lançar despesa"} onPress={() => lancar(d)} style={{ flex: 1 }} />
                 <Botao titulo="Descartar" variante="secundario" onPress={() => descartar(d)} style={{ flex: 1 }} />

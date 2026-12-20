@@ -9,6 +9,7 @@ import { principaisDe, subcategoriasDe } from "../lib/categorias";
 import type { RootStackParamList } from "../navigation/types";
 import { usePrivacidade } from "../privacidade/PrivacidadeContext";
 import { colors, spacing, typography } from "../theme";
+import { Icone } from "../components/Icone";
 
 type Props = NativeStackScreenProps<RootStackParamList, "Categorias">;
 
@@ -33,7 +34,7 @@ export function CategoriasScreen({ navigation }: Props) {
               <Text style={[typography.body, { fontWeight: "700" }]}>{c.nome}</Text>
               {c.limite ? <Text style={typography.label}>🎯 limite {mostrarValor(c.limite)} por mês</Text> : null}
             </View>
-            <Text style={{ color: colors.textSecondary, fontSize: 18 }}>›</Text>
+            <Icone nome="direita" tamanho={18} cor={colors.textSecondary} />
           </TouchableOpacity>
           {subcategoriasDe(categorias, c.id).map((s) => (
             <TouchableOpacity
@@ -43,12 +44,12 @@ export function CategoriasScreen({ navigation }: Props) {
             >
               <Text style={{ fontSize: 16 }}>{emojiCategoria(s.icone)}</Text>
               <Text style={[typography.body, { flex: 1 }]}>{s.nome}</Text>
-              <Text style={{ color: colors.textSecondary, fontSize: 18 }}>›</Text>
+              <Icone nome="direita" tamanho={18} cor={colors.textSecondary} />
             </TouchableOpacity>
           ))}
           {emojiCategoria(c.icone) === "🛒" && (
             <TouchableOpacity onPress={() => navigation.navigate("Alimentos")} style={{ paddingVertical: spacing.sm, paddingLeft: 50, borderTopWidth: 1, borderTopColor: colors.border }}>
-              <Text style={[typography.label, { color: colors.accent, fontWeight: "700" }]}>🥗 Tipos de produto (carnes, frutas...) ›</Text>
+              <Text style={[typography.label, { color: colors.accent, fontWeight: "700" }]}>Tipos de produto (carnes, frutas...) ›</Text>
             </TouchableOpacity>
           )}
           <TouchableOpacity onPress={() => navigation.navigate("CategoriaForm", { paiId: c.id })} style={{ paddingVertical: spacing.sm, paddingLeft: 50, borderTopWidth: 1, borderTopColor: colors.border }}>

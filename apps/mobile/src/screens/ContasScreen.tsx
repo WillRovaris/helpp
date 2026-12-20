@@ -13,6 +13,7 @@ import { hojeISO, MESES } from "../lib/format";
 import type { RootStackParamList } from "../navigation/types";
 import { colors, spacing, typography } from "../theme";
 import { BotaoOlho, usePrivacidade } from "../privacidade/PrivacidadeContext";
+import { Icone } from "../components/Icone";
 
 type Props = NativeStackScreenProps<RootStackParamList, "Contas">;
 
@@ -26,14 +27,14 @@ export function ContasScreen({ navigation, route }: Props) {
   // Casal: mostra de quem é cada conta (" · 👤 Will").
   const quemPaga = (id?: string | null) => {
     const nome = membros.length > 1 && id ? membros.find((m) => m.user_id === id)?.nome : undefined;
-    return nome ? ` · 👤 ${nome}` : "";
+    return nome ? ` · ${nome}` : "";
   };
   const { cartoes } = useCartoes();
   const comoPaga = (c: ContaFixa) => {
     if (!c.forma_pagamento) return "";
     if (c.forma_pagamento === "credito") {
       const cartao = cartoes.find((x) => x.id === c.cartao_id)?.nome;
-      if (cartao) return ` · 💳 ${cartao}`;
+      if (cartao) return ` · ${cartao}`;
     }
     return ` · ${FORMAS_PAGAMENTO.find((f) => f.valor === c.forma_pagamento)?.rotulo ?? ""}`;
   };
@@ -76,13 +77,13 @@ export function ContasScreen({ navigation, route }: Props) {
     <ScrollView style={{ backgroundColor: colors.background }} contentContainerStyle={{ padding: spacing.lg, gap: spacing.md, paddingBottom: rodape }}>
       <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
         <TouchableOpacity onPress={() => mudarMes(-1)} style={{ padding: spacing.sm }}>
-          <Text style={{ fontSize: 22, color: colors.accent }}>‹</Text>
+          <Icone nome="esquerda" tamanho={22} cor={colors.accent} />
         </TouchableOpacity>
         <Text style={[typography.body, { fontWeight: "700", fontSize: 18 }]}>
           {MESES[mes]} {ano}
         </Text>
         <TouchableOpacity onPress={() => mudarMes(1)} style={{ padding: spacing.sm }}>
-          <Text style={{ fontSize: 22, color: colors.accent }}>›</Text>
+          <Icone nome="direita" tamanho={22} cor={colors.accent} />
         </TouchableOpacity>
       </View>
 
@@ -129,7 +130,9 @@ export function ContasScreen({ navigation, route }: Props) {
                     </Text>
                   </View>
                   <Text style={[typography.body, { fontWeight: "600", marginRight: spacing.sm }]}>{valor != null ? mostrarValor(valor) : "—"}</Text>
-                  <Text accessibilityLabel={`Editar ${c.conta.nome}`} style={{ fontSize: 14, marginRight: spacing.sm }}>✏️</Text>
+                  <View accessibilityLabel={`Editar ${c.conta.nome}`} style={{ marginRight: spacing.sm }}>
+                    <Icone nome="editar" tamanho={16} cor={colors.textSecondary} />
+                  </View>
                 </TouchableOpacity>
                 <TouchableOpacity
                   onPress={() => navigation.navigate("PagarConta", { contaId: c.conta.id, competencia: comp })}
@@ -182,7 +185,9 @@ export function ContasScreen({ navigation, route }: Props) {
                       </Text>
                     </View>
                     <Text style={[typography.body, { fontWeight: "600", marginRight: spacing.sm }]}>{c.valor != null ? mostrarValor(c.valor) : "—"}</Text>
-                    <Text accessibilityLabel={`Editar ${c.nome}`} style={{ fontSize: 14 }}>✏️</Text>
+                    <View accessibilityLabel={`Editar ${c.nome}`}>
+                      <Icone nome="editar" tamanho={16} cor={colors.textSecondary} />
+                    </View>
                   </TouchableOpacity>
                 );
               })}

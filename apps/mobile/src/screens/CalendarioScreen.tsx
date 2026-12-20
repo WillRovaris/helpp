@@ -10,6 +10,7 @@ import { hojeISO, MESES } from "../lib/format";
 import type { RootStackParamList } from "../navigation/types";
 import { BotaoOlho, usePrivacidade } from "../privacidade/PrivacidadeContext";
 import { colors, spacing, typography } from "../theme";
+import { Icone } from "../components/Icone";
 
 type Props = NativeStackScreenProps<RootStackParamList, "Calendario">;
 
@@ -112,13 +113,13 @@ export function CalendarioScreen({ navigation }: Props) {
     <ScrollView style={{ backgroundColor: colors.background }} contentContainerStyle={{ padding: spacing.lg, gap: spacing.md, paddingBottom: rodape }}>
       <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
         <TouchableOpacity onPress={() => mudarMes(-1)} style={{ padding: spacing.sm }} accessibilityLabel="Mês anterior">
-          <Text style={{ fontSize: 22, color: colors.accent }}>‹</Text>
+          <Icone nome="esquerda" tamanho={22} cor={colors.accent} />
         </TouchableOpacity>
         <Text style={[typography.body, { fontWeight: "700", fontSize: 18 }]}>
           {MESES[mes]} {ano}
         </Text>
         <TouchableOpacity onPress={() => mudarMes(1)} style={{ padding: spacing.sm }} accessibilityLabel="Próximo mês">
-          <Text style={{ fontSize: 22, color: colors.accent }}>›</Text>
+          <Icone nome="direita" tamanho={22} cor={colors.accent} />
         </TouchableOpacity>
       </View>
 

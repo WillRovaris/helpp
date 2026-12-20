@@ -10,6 +10,7 @@ import { mesAnterior } from "../lib/saldo";
 import type { RootStackParamList } from "../navigation/types";
 import { BotaoOlho } from "../privacidade/PrivacidadeContext";
 import { colors, spacing, typography } from "../theme";
+import { Icone } from "../components/Icone";
 
 type Props = NativeStackScreenProps<RootStackParamList, "Alimentos">;
 
@@ -53,11 +54,11 @@ export function AlimentosScreen({ navigation, route }: Props) {
       {periodo === "mes" ? (
       <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
         <TouchableOpacity onPress={() => setMes(mesAnterior(mes))} hitSlop={10} accessibilityLabel="Mês anterior" style={{ padding: spacing.sm }}>
-          <Text style={{ fontSize: 24, color: colors.accent }}>‹</Text>
+          <Icone nome="esquerda" tamanho={24} cor={colors.accent} />
         </TouchableOpacity>
         <Text style={[typography.body, { fontWeight: "700" }]}>{`${MESES[Number(mes.slice(5, 7)) - 1]} de ${mes.slice(0, 4)}`}</Text>
         <TouchableOpacity onPress={() => setMes(proximoMes(mes))} disabled={mes >= mesAtual} hitSlop={10} accessibilityLabel="Próximo mês" style={{ padding: spacing.sm, opacity: mes >= mesAtual ? 0.3 : 1 }}>
-          <Text style={{ fontSize: 24, color: colors.accent }}>›</Text>
+          <Icone nome="direita" tamanho={24} cor={colors.accent} />
         </TouchableOpacity>
       </View>
       ) : (

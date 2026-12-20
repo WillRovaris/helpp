@@ -16,6 +16,7 @@ import { atualizar, excluir, inserir, inserirVarios } from "../offline/repo";
 import type { RootStackParamList } from "../navigation/types";
 import { colors, spacing, typography } from "../theme";
 import { BotaoOlho, usePrivacidade } from "../privacidade/PrivacidadeContext";
+import { Icone } from "../components/Icone";
 
 type Props = NativeStackScreenProps<RootStackParamList, "CartaoDetalhe">;
 
@@ -164,14 +165,14 @@ export function CartaoDetalheScreen({ navigation, route }: Props) {
     <ScrollView style={{ backgroundColor: colors.background }} contentContainerStyle={{ padding: spacing.lg, gap: spacing.md, paddingBottom: rodape }}>
       <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
         <TouchableOpacity onPress={() => setDeslocamento(deslocamento - 1)} style={{ padding: spacing.sm }}>
-          <Text style={{ fontSize: 22, color: colors.accent }}>‹</Text>
+          <Icone nome="esquerda" tamanho={22} cor={colors.accent} />
         </TouchableOpacity>
         <View style={{ alignItems: "center" }}>
           <Text style={[typography.body, { fontWeight: "700", fontSize: 18 }]}>Fatura de {MESES[mesVenc]}</Text>
           <Text style={typography.label}>{situacao}</Text>
         </View>
         <TouchableOpacity onPress={() => setDeslocamento(deslocamento + 1)} style={{ padding: spacing.sm }}>
-          <Text style={{ fontSize: 22, color: colors.accent }}>›</Text>
+          <Icone nome="direita" tamanho={22} cor={colors.accent} />
         </TouchableOpacity>
       </View>
 
@@ -183,11 +184,11 @@ export function CartaoDetalheScreen({ navigation, route }: Props) {
         </Text>
         {registroPaga ? (
           <TouchableOpacity onPress={desfazerPaga} style={{ marginTop: spacing.md }}>
-            <Text style={{ color: colors.accent, fontWeight: "700", fontSize: 16 }}>✅ PAGA em {diaMes(registroPaga.pago_em)}</Text>
+            <Text style={{ color: colors.accent, fontWeight: "700", fontSize: 16 }}>PAGA em {diaMes(registroPaga.pago_em)}</Text>
             <Text style={typography.label}>Toque para desmarcar</Text>
           </TouchableOpacity>
         ) : (
-          podeMarcarPaga && <Botao titulo="✅ Marcar fatura como paga" onPress={marcarPaga} carregando={salvandoPaga} style={{ marginTop: spacing.md }} />
+          podeMarcarPaga && <Botao titulo="Marcar fatura como paga" onPress={marcarPaga} carregando={salvandoPaga} style={{ marginTop: spacing.md }} />
         )}
       </Cartao>
 

@@ -25,7 +25,7 @@ export function NotificacoesScreen() {
     <ScrollView style={{ backgroundColor: colors.background }} contentContainerStyle={{ padding: spacing.lg, gap: spacing.md, paddingBottom: rodape }}>
       {lembretes && (
         <Cartao>
-          <Text style={[typography.label, { marginBottom: spacing.xs }]}>🔔 LEMBRETES DE CONTAS E FATURAS</Text>
+          <Text style={[typography.label, { marginBottom: spacing.xs }]}>LEMBRETES DE CONTAS E FATURAS</Text>
           <Text style={[typography.label, { marginBottom: spacing.md }]}>Avisa no dia anterior e no dia do vencimento das contas fixas e das faturas dos cartões.</Text>
           <View style={{ flexDirection: "row", gap: spacing.sm }}>
             <Chip rotulo="Ligados" ativo={lembretes.ativo} onPress={() => mudar({ ...lembretes, ativo: true })} />
@@ -46,7 +46,7 @@ export function NotificacoesScreen() {
 
       {lembretes && (
         <Cartao>
-          <Text style={[typography.label, { marginBottom: spacing.xs }]}>🌙 LEMBRETE PARA LANÇAR AS DESPESAS</Text>
+          <Text style={[typography.label, { marginBottom: spacing.xs }]}>LEMBRETE PARA LANÇAR AS DESPESAS</Text>
           <Text style={[typography.label, { marginBottom: spacing.md }]}>
             Toda noite: &quot;Lançou as despesas de hoje?&quot;. Não avisa nos dias em que alguém da casa já lançou alguma despesa.
           </Text>

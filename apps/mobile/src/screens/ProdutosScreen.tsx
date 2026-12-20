@@ -10,6 +10,7 @@ import { buscarProdutos, maisGastos, type Produto } from "../lib/produtos";
 import type { RootStackParamList } from "../navigation/types";
 import { BotaoOlho, usePrivacidade } from "../privacidade/PrivacidadeContext";
 import { colors, spacing, typography } from "../theme";
+import { Icone } from "../components/Icone";
 
 type Props = NativeStackScreenProps<RootStackParamList, "Produtos">;
 
@@ -126,7 +127,7 @@ function LinhaProduto({ p, borda, onPress, children }: { p: Produto; borda: bool
         </Text>
       </View>
       {children}
-      <Text style={{ color: colors.textSecondary, fontSize: 18 }}>›</Text>
+      <Icone nome="direita" tamanho={18} cor={colors.textSecondary} />
     </TouchableOpacity>
   );
 }

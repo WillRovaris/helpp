@@ -33,7 +33,7 @@ export function DividasScreen({ navigation }: Props) {
   return (
     <ScrollView style={{ backgroundColor: colors.background }} contentContainerStyle={{ padding: spacing.lg, gap: spacing.md, paddingBottom: rodape }}>
       <Cartao>
-        <Text style={typography.label}>💳 FALTA PAGAR NO TOTAL</Text>
+        <Text style={typography.label}>FALTA PAGAR NO TOTAL</Text>
         <Text style={{ fontSize: 32, fontWeight: "700", color: total > 0 ? colors.danger : colors.accent }}>{mostrarValor(total)}</Text>
         <Text style={typography.label}>
           {dividas.length} {dividas.length === 1 ? "dívida/conta com prazo" : "dívidas/contas com prazo"} · {parcelados.length}{" "}
@@ -41,7 +41,7 @@ export function DividasScreen({ navigation }: Props) {
         </Text>
       </Cartao>
 
-      <Text style={typography.label}>🏦 EMPRÉSTIMOS E CONTAS COM PRAZO</Text>
+      <Text style={typography.label}>EMPRÉSTIMOS E CONTAS COM PRAZO</Text>
       {dividas.length === 0 ? (
         <Text style={[typography.label, { paddingVertical: spacing.xs }]}>Nenhuma. Cadastre um empréstimo como conta fixa com número de meses.</Text>
       ) : (
@@ -67,7 +67,7 @@ export function DividasScreen({ navigation }: Props) {
       )}
       <Botao titulo="+ Novo empréstimo ou dívida" variante="secundario" onPress={novaDivida} />
 
-      <Text style={[typography.label, { marginTop: spacing.md }]}>🛍️ COMPRAS PARCELADAS</Text>
+      <Text style={[typography.label, { marginTop: spacing.md }]}>COMPRAS PARCELADAS</Text>
       {parcelados.length === 0 ? (
         <Text style={[typography.label, { paddingVertical: spacing.xs }]}>Nenhuma compra parcelada com parcelas a pagar.</Text>
       ) : (
@@ -84,7 +84,7 @@ export function DividasScreen({ navigation }: Props) {
                   <Text style={[typography.body, { fontWeight: "600" }]}>{mostrarValor(p.valorRestante)}</Text>
                 </View>
                 <Text style={typography.label}>
-                  {cartao ? `💳 ${cartao.nome} · ` : ""}
+                  {cartao ? `${cartao.nome} · ` : ""}
                   {pagas} de {p.total} · faltam {p.restantes} · termina em {mesAno(p.termina)}
                 </Text>
               </View>

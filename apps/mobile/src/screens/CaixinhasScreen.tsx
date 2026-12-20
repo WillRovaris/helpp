@@ -10,6 +10,7 @@ import { hojeISO } from "../lib/format";
 import type { RootStackParamList } from "../navigation/types";
 import { BotaoOlho, usePrivacidade } from "../privacidade/PrivacidadeContext";
 import { colors, spacing, typography } from "../theme";
+import { Icone } from "../components/Icone";
 
 type Props = NativeStackScreenProps<RootStackParamList, "Caixinhas">;
 
@@ -26,7 +27,7 @@ export function CaixinhasScreen({ navigation }: Props) {
   return (
     <ScrollView style={{ backgroundColor: colors.background }} contentContainerStyle={{ padding: spacing.lg, gap: spacing.md, paddingBottom: rodape }}>
       <Cartao>
-        <Text style={typography.label}>🐷 TOTAL GUARDADO</Text>
+        <Text style={typography.label}>TOTAL GUARDADO</Text>
         <Text style={{ fontSize: 32, fontWeight: "700", color: colors.accent }}>{mostrarValor(totalGuardado)}</Text>
         <Text style={typography.label}>
           {caixinhas.length} {caixinhas.length === 1 ? "caixinha" : "caixinhas"}
@@ -53,7 +54,7 @@ export function CaixinhasScreen({ navigation }: Props) {
                     {c.meta ? ` de ${mostrarValor(c.meta)}` : ""}
                   </Text>
                 </View>
-                <Text style={{ color: colors.textSecondary, fontSize: 18 }}>›</Text>
+                <Icone nome="direita" tamanho={18} cor={colors.textSecondary} />
               </View>
               {p.progresso != null && (
                 <View style={{ marginTop: spacing.sm }}>

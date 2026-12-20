@@ -11,6 +11,7 @@ import { mesAnterior } from "../lib/saldo";
 import type { RootStackParamList } from "../navigation/types";
 import { BotaoOlho, usePrivacidade } from "../privacidade/PrivacidadeContext";
 import { colors, spacing, typography } from "../theme";
+import { Icone } from "../components/Icone";
 
 type Props = NativeStackScreenProps<RootStackParamList, "Entradas">;
 
@@ -42,13 +43,13 @@ export function EntradasScreen({ navigation, route }: Props) {
     <ScrollView style={{ backgroundColor: colors.background }} contentContainerStyle={{ padding: spacing.lg, gap: spacing.md, paddingBottom: rodape }}>
       <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
         <TouchableOpacity onPress={() => setMes(mesAnterior(mes))} style={{ padding: spacing.sm }} accessibilityLabel="Mês anterior">
-          <Text style={{ fontSize: 22, color: colors.accent }}>‹</Text>
+          <Icone nome="esquerda" tamanho={22} cor={colors.accent} />
         </TouchableOpacity>
         <Text style={[typography.body, { fontWeight: "700" }]}>
           {nomeMes(mes)} {ano}
         </Text>
         <TouchableOpacity onPress={() => setMes(proximoMes(mes))} style={{ padding: spacing.sm }} accessibilityLabel="Próximo mês">
-          <Text style={{ fontSize: 22, color: colors.accent }}>›</Text>
+          <Icone nome="direita" tamanho={22} cor={colors.accent} />
         </TouchableOpacity>
       </View>
 
@@ -63,7 +64,9 @@ export function EntradasScreen({ navigation, route }: Props) {
       {/* Sobra do mês anterior: entra sozinha; ✏️ corrige. */}
       <TouchableOpacity onPress={() => navigation.navigate("SaldoAnterior", { mes })} activeOpacity={0.8}>
         <Cartao style={{ flexDirection: "row", alignItems: "center", gap: spacing.md }}>
-          <Text style={{ fontSize: 26 }}>↪️</Text>
+          <View style={{ width: 40, height: 40, borderRadius: 20, backgroundColor: colors.surfaceAlt, alignItems: "center", justifyContent: "center" }}>
+            <Icone nome="repetir" tamanho={20} cor={colors.accent} />
+          </View>
           <View style={{ flex: 1 }}>
             <Text style={[typography.body, { fontWeight: "600" }]}>Sobra de {anterior}</Text>
             <Text style={typography.label}>{ajustado ? "Corrigida por você" : saldo === 0 ? `Nada sobrou ou ${anterior} não teve entradas` : "Calculada sozinha"}</Text>
@@ -72,7 +75,7 @@ export function EntradasScreen({ navigation, route }: Props) {
             {saldo < 0 ? "−" : ""}
             {mostrarValor(Math.abs(saldo))}
           </Text>
-          <Text style={{ fontSize: 16 }}>✏️</Text>
+          <Icone nome="editar" tamanho={16} cor={colors.textSecondary} />
         </Cartao>
       </TouchableOpacity>
 
@@ -85,8 +88,8 @@ export function EntradasScreen({ navigation, route }: Props) {
             const t = tipoReceita(r.tipo);
             const detalhes = [
               membros.length > 1 ? nomeDe(r.recebido_por) : "",
-              r.recorrente ? (r.variavel ? "📈 varia todo mês" : "🔁 todo mês") : r.data.split("-").reverse().slice(0, 2).join("/"),
-              r.ajustes?.[mes] != null ? `✏️ valor de ${nomeMes(mes).toLowerCase()}` : "",
+              r.recorrente ? (r.variavel ? "varia todo mês" : "todo mês") : r.data.split("-").reverse().slice(0, 2).join("/"),
+              r.ajustes?.[mes] != null ? `valor ajustado de ${nomeMes(mes).toLowerCase()}` : "",
             ].filter(Boolean);
             return (
               <TouchableOpacity

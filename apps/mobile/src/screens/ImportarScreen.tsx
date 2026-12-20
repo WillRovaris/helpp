@@ -22,6 +22,7 @@ import { atualizar, inserir, inserirVarios } from "../offline/repo";
 import { BotaoOlho, usePrivacidade } from "../privacidade/PrivacidadeContext";
 import type { RootStackParamList } from "../navigation/types";
 import { colors, spacing, typography } from "../theme";
+import { ICONES, Icone } from "../components/Icone";
 
 type Props = NativeStackScreenProps<RootStackParamList, "Importar">;
 
@@ -364,7 +365,7 @@ export function ImportarScreen({ navigation }: Props) {
         {pdf && !pdf.pedindoSenha && <PdfTexto key={pdf.tentativa} base64={pdf.base64} senha={pdf.senha} onResultado={aoLerPdf} />}
         {pdf?.pedindoSenha && (
           <Cartao>
-            <Text style={[typography.body, { marginBottom: spacing.sm }]}>🔒 Este PDF tem senha. Muitos bancos usam parte do CPF (ex.: os 5 primeiros números).</Text>
+            <Text style={[typography.body, { marginBottom: spacing.sm }]}>Este PDF tem senha. Muitos bancos usam parte do CPF (ex.: os 5 primeiros números).</Text>
             <Campo rotulo="SENHA DO PDF" value={senhaDigitada} onChangeText={setSenhaDigitada} secureTextEntry autoFocus />
             <Botao
               titulo="Abrir PDF"
@@ -403,7 +404,9 @@ export function ImportarScreen({ navigation }: Props) {
                   onPress={() => abrirRenomear(imp)}
                   style={{ flexDirection: "row", alignItems: "center", gap: spacing.sm, paddingVertical: spacing.sm, borderTopWidth: i ? 1 : 0, borderTopColor: colors.border }}
                 >
-                  <Text style={{ fontSize: 22 }}>{imp.tipo === "fatura" ? "💳" : "🏦"}</Text>
+                  <View style={{ width: 36, height: 36, borderRadius: 18, backgroundColor: colors.surfaceAlt, alignItems: "center", justifyContent: "center" }}>
+                    <Icone nome={imp.tipo === "fatura" ? "cartao" : "banco"} tamanho={18} cor={colors.accent} />
+                  </View>
                   <View style={{ flex: 1 }}>
                     <Text style={[typography.body, { fontWeight: "600" }]} numberOfLines={1}>
                       {rotulo(imp)}
@@ -412,7 +415,7 @@ export function ImportarScreen({ navigation }: Props) {
                       {quando(imp.created_at)} · {haQuanto(imp.created_at)}
                     </Text>
                   </View>
-                  <Text style={{ fontSize: 16 }}>✏️</Text>
+                  <Icone nome="editar" tamanho={16} cor={colors.textSecondary} />
                 </TouchableOpacity>
               ))}
             </Cartao>
@@ -430,7 +433,7 @@ export function ImportarScreen({ navigation }: Props) {
                     <TouchableOpacity key={imp.id} onPress={() => abrirRenomear(imp)} style={{ paddingVertical: spacing.sm, borderTopWidth: i ? 1 : 0, borderTopColor: colors.border }}>
                       <View style={{ flexDirection: "row", alignItems: "center" }}>
                         <Text style={[typography.body, { flex: 1, fontWeight: "600" }]} numberOfLines={1}>
-                          {imp.tipo === "fatura" ? "💳" : "🏦"} {rotulo(imp)} ✏️
+                          {rotulo(imp)}
                         </Text>
                         {imp.total != null && <Text style={[typography.body, { fontWeight: "600" }]}>{mostrarValor(imp.total)}</Text>}
                       </View>
@@ -487,7 +490,7 @@ export function ImportarScreen({ navigation }: Props) {
       {pdf && !pdf.pedindoSenha && <PdfTexto key={pdf.tentativa} base64={pdf.base64} senha={pdf.senha} onResultado={aoLerPdf} />}
       {pdf?.pedindoSenha && (
         <Cartao>
-          <Text style={[typography.body, { marginBottom: spacing.sm }]}>🔒 Este PDF tem senha. Muitos bancos usam parte do CPF (ex.: os 5 primeiros números).</Text>
+          <Text style={[typography.body, { marginBottom: spacing.sm }]}>Este PDF tem senha. Muitos bancos usam parte do CPF (ex.: os 5 primeiros números).</Text>
           <Campo rotulo="SENHA DO PDF" value={senhaDigitada} onChangeText={setSenhaDigitada} secureTextEntry autoFocus />
           <Botao
             titulo="Abrir PDF"
@@ -504,8 +507,8 @@ export function ImportarScreen({ navigation }: Props) {
       <View>
         <Text style={[typography.label, { marginBottom: spacing.sm }]}>ESTE ARQUIVO É</Text>
         <View style={{ flexDirection: "row", gap: spacing.sm }}>
-          <Chip rotulo="🏦 Extrato da conta" ativo={tipo === "extrato"} onPress={() => setTipo("extrato")} />
-          <Chip rotulo="💳 Fatura do cartão" ativo={tipo === "fatura"} onPress={() => setTipo("fatura")} />
+          <Chip rotulo="Extrato da conta" desenho={ICONES.banco} ativo={tipo === "extrato"} onPress={() => setTipo("extrato")} />
+          <Chip rotulo="Fatura do cartão" desenho={ICONES.cartao} ativo={tipo === "fatura"} onPress={() => setTipo("fatura")} />
         </View>
       </View>
 
@@ -514,7 +517,7 @@ export function ImportarScreen({ navigation }: Props) {
           <Text style={[typography.label, { marginBottom: spacing.sm }]}>DE QUAL BANCO</Text>
           <View style={{ flexDirection: "row", flexWrap: "wrap", gap: spacing.sm }}>
             {BANCOS.map((b) => (
-              <Chip key={b} rotulo={`🏦 ${b}`} ativo={banco === b} onPress={() => setBanco(b)} />
+              <Chip key={b} rotulo={b} desenho={ICONES.banco} ativo={banco === b} onPress={() => setBanco(b)} />
             ))}
           </View>
         </View>
@@ -525,20 +528,20 @@ export function ImportarScreen({ navigation }: Props) {
           <Text style={[typography.label, { marginBottom: spacing.sm }]}>DE QUAL CARTÃO</Text>
           <View style={{ flexDirection: "row", flexWrap: "wrap", gap: spacing.sm }}>
             {cartoes.map((c) => (
-              <Chip key={c.id} rotulo={`💳 ${c.nome}`} ativo={cartaoId === c.id} onPress={() => setCartaoId(c.id)} />
+              <Chip key={c.id} rotulo={c.nome} desenho={ICONES.cartao} ativo={cartaoId === c.id} onPress={() => setCartaoId(c.id)} />
             ))}
             <Chip rotulo="+ Novo cartão" ativo={false} onPress={() => navigation.navigate("CartaoForm", {})} />
           </View>
           {fatura && (
             <View style={{ flexDirection: "row", alignItems: "center", marginTop: spacing.sm }}>
               <TouchableOpacity onPress={() => setDeslocFatura(deslocFatura - 1)} style={{ paddingHorizontal: spacing.sm }}>
-                <Text style={{ fontSize: 20, color: colors.accent }}>‹</Text>
+                <Icone nome="esquerda" tamanho={20} cor={colors.accent} />
               </TouchableOpacity>
               <Text style={[typography.label, { flex: 1, textAlign: "center" }]}>
                 Fatura de {MESES[Number(fatura.vencimento.slice(5, 7)) - 1]} · fecha {diaMes(fatura.fechamento)} · vence {diaMes(fatura.vencimento)}
               </Text>
               <TouchableOpacity onPress={() => setDeslocFatura(deslocFatura + 1)} style={{ paddingHorizontal: spacing.sm }}>
-                <Text style={{ fontSize: 20, color: colors.accent }}>›</Text>
+                <Icone nome="direita" tamanho={20} cor={colors.accent} />
               </TouchableOpacity>
             </View>
           )}

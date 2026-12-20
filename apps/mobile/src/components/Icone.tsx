@@ -1,6 +1,6 @@
 import {
   ArrowDownLeft, ArrowLeftRight, ArrowUpRight, Baby, Banknote, Beer, Bell, Blocks, BookOpen, Briefcase, Bus, Cake, Calendar,
-  CalendarDays, Camera, Car, ChartColumn, ChartLine, ChartPie, Check, ChevronDown, ChevronLeft, ChevronRight, Church, CircleCheck, ClipboardList,
+  CalendarDays, Camera, Car, ChartColumn, ChartLine, ChartPie, Check, ChevronDown, ChevronLeft, ChevronRight, Church, CircleCheck, ClipboardList, Cloud,
   Clapperboard, Clock, Coffee, Coins, CreditCard, Download, Droplet, Dumbbell, Ellipsis, Eye, EyeOff, FileText, FileUp, Footprints,
   Fuel, Funnel, Gamepad2, Gift, Globe, GraduationCap, Hammer, HandCoins, Heart, HeartHandshake, Hospital, House, Inbox, Info,
   KeyRound, Landmark, Lightbulb, ListChecks, Lock, LogOut, Mail, MessageCircle, Moon, Package, PartyPopper, PawPrint, Pencil,
@@ -28,7 +28,7 @@ export const ICONES = {
   cadeado: Lock, chave: KeyRound, escudo: ShieldCheck, sol: Sun, lua: Moon, documento: FileText, termos: ScrollText,
   qrcode: QrCode, camera: Camera, lista: ListChecks, ideia: Lightbulb, mensagem: MessageCircle, email: Mail,
   telefone: Phone, semInternet: WifiOff, sincronizar: RefreshCw, mais: Ellipsis, parceria: HeartHandshake, coracao: Heart,
-  etiqueta: Tag, pacote: Package, raio: Zap, alimentos: Salad,
+  etiqueta: Tag, pacote: Package, raio: Zap, alimentos: Salad, nuvem: Cloud, trofeu: Trophy,
 } satisfies Record<string, LucideIcon>;
 
 export type NomeIcone = keyof typeof ICONES;
@@ -43,7 +43,7 @@ export function Icone({ nome, tamanho = 22, cor, espessura = 2 }: { nome: NomeIc
  * escolhido. Os dois viram o desenho equivalente; emoji sem equivalente continua aparecendo como emoji.
  */
 const DE_CATEGORIA: Record<string, LucideIcon> = {
-  cart: ShoppingCart, "🛒": ShoppingCart, home: House, "🏠": House, receipt: Receipt, "🧾": Receipt, car: Car, "🚗": Car,
+  "✅": Check, cart: ShoppingCart, "🛒": ShoppingCart, home: House, "🏠": House, receipt: Receipt, "🧾": Receipt, car: Car, "🚗": Car,
   "⛽": Fuel, "🚌": Bus, medkit: Pill, "💊": Pill, "🏥": Hospital, "🦷": Stethoscope, "game-controller": Gamepad2, "🎮": Gamepad2,
   restaurant: Utensils, "🍽️": Utensils, "🍔": UtensilsCrossed, "☕": Coffee, "🍺": Beer, paw: PawPrint, "🐾": PawPrint,
   school: GraduationCap, "🎓": GraduationCap, "📚": BookOpen, shirt: Shirt, "👕": Shirt, "👟": Footprints, "💄": Sparkles,

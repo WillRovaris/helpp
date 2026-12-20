@@ -16,6 +16,7 @@ import { obter } from "../offline/banco";
 import { atualizar, inserir } from "../offline/repo";
 import type { RootStackParamList } from "../navigation/types";
 import { colors, spacing, typography } from "../theme";
+import { ICONES } from "../components/Icone";
 
 type Props = NativeStackScreenProps<RootStackParamList, "ContaForm">;
 
@@ -177,8 +178,8 @@ export function ContaFormScreen({ navigation, route }: Props) {
       <Campo rotulo="DIA DO VENCIMENTO" value={dia} onChangeText={(t) => setDia(t.replace(/\D/g, ""))} keyboardType="number-pad" maxLength={2} placeholder="Ex.: 10" />
 
       <View style={{ flexDirection: "row", gap: spacing.sm, marginBottom: spacing.md }}>
-        <CaixaMes rotulo="📅 COMEÇA EM" texto={inicio ? nomeMes(inicio) : "Desde o cadastro"} onPress={() => setEscolhendo("inicio")} />
-        <CaixaMes rotulo="🏁 TERMINA EM" texto={ultimoMes ? nomeMes(ultimoMes) : "Sem prazo"} onPress={() => setEscolhendo("fim")} />
+        <CaixaMes rotulo="COMEÇA EM" texto={inicio ? nomeMes(inicio) : "Desde o cadastro"} onPress={() => setEscolhendo("inicio")} />
+        <CaixaMes rotulo="TERMINA EM" texto={ultimoMes ? nomeMes(ultimoMes) : "Sem prazo"} onPress={() => setEscolhendo("fim")} />
       </View>
       <SeletorMes
         visivel={escolhendo === "inicio"}
@@ -294,7 +295,7 @@ export function ContaFormScreen({ navigation, route }: Props) {
           <Text style={[typography.label, { marginTop: spacing.lg, marginBottom: spacing.sm }]}>CARTÃO</Text>
           <View style={{ flexDirection: "row", flexWrap: "wrap", gap: spacing.sm }}>
             {cartoes.map((c) => (
-              <Chip key={c.id} rotulo={`💳 ${c.nome}`} ativo={cartaoId === c.id} onPress={() => setCartaoId(c.id)} />
+              <Chip key={c.id} rotulo={c.nome} desenho={ICONES.cartao} ativo={cartaoId === c.id} onPress={() => setCartaoId(c.id)} />
             ))}
             <Chip rotulo="+ Novo cartão" ativo={false} onPress={() => navigation.navigate("CartaoForm", {})} />
           </View>
@@ -306,7 +307,7 @@ export function ContaFormScreen({ navigation, route }: Props) {
           <Text style={[typography.label, { marginTop: spacing.lg, marginBottom: spacing.sm }]}>QUEM PAGA ESTA CONTA</Text>
           <View style={{ flexDirection: "row", flexWrap: "wrap", gap: spacing.sm }}>
             {membros.map((m) => (
-              <Chip key={m.user_id} rotulo={`👤 ${m.user_id === userId ? `${m.nome} (eu)` : m.nome}`} ativo={pagoPor === m.user_id} onPress={() => setPagoPor(m.user_id)} />
+              <Chip key={m.user_id} rotulo={m.user_id === userId ? `${m.nome} (eu)` : m.nome} desenho={ICONES.pessoa} ativo={pagoPor === m.user_id} onPress={() => setPagoPor(m.user_id)} />
             ))}
           </View>
         </>

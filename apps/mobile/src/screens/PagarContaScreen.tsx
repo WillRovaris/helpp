@@ -14,6 +14,7 @@ import { linhas, obter } from "../offline/banco";
 import { atualizar, excluir, inserir } from "../offline/repo";
 import type { RootStackParamList } from "../navigation/types";
 import { colors, spacing, typography } from "../theme";
+import { ICONES } from "../components/Icone";
 
 type Props = NativeStackScreenProps<RootStackParamList, "PagarConta">;
 
@@ -170,9 +171,9 @@ export function PagarContaScreen({ navigation, route }: Props) {
           <Text style={typography.label}>PAGA · {MESES[mes].toUpperCase()}</Text>
           <Text style={{ fontSize: 30, fontWeight: "700", color: colors.accent }}>{formatarReais(pagamento.valor)}</Text>
           <Text style={typography.label}>Paga em {diaMes(pagamento.pago_em)} · vencia {diaMes(vencimento)}</Text>
-          {!!rotuloForma && <Text style={typography.label}>{cartaoPago ? `💳 ${cartaoPago}` : rotuloForma}</Text>}
+          {!!rotuloForma && <Text style={typography.label}>{cartaoPago ?? rotuloForma}</Text>}
         </Cartao>
-        <Botao titulo="✏️ Editar pagamento" variante="secundario" onPress={editarPagamento} style={{ marginTop: spacing.md }} />
+        <Botao titulo="Editar pagamento" variante="secundario" onPress={editarPagamento} style={{ marginTop: spacing.md }} />
         <Botao titulo="Desfazer pagamento" variante="link" onPress={desfazer} style={{ marginTop: spacing.sm }} />
       </TelaFormulario>
     );
@@ -205,7 +206,7 @@ export function PagarContaScreen({ navigation, route }: Props) {
       {!semDespesa && forma === "credito" && (
         <Secao titulo="CARTÃO">
           {cartoes.map((c) => (
-            <Chip key={c.id} rotulo={`💳 ${c.nome}`} ativo={cartaoId === c.id} onPress={() => setCartaoId(c.id)} />
+            <Chip key={c.id} rotulo={c.nome} desenho={ICONES.cartao} ativo={cartaoId === c.id} onPress={() => setCartaoId(c.id)} />
           ))}
           <Chip rotulo="+ Novo cartão" ativo={false} onPress={() => navigation.navigate("CartaoForm", {})} />
         </Secao>

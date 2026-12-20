@@ -15,6 +15,7 @@ import { linhas } from "../offline/banco";
 import { atualizar, inserir, inserirVarios } from "../offline/repo";
 import type { RootStackParamList } from "../navigation/types";
 import { colors, spacing, typography } from "../theme";
+import { ICONES } from "../components/Icone";
 
 type Props = NativeStackScreenProps<RootStackParamList, "NotaConfirmar">;
 
@@ -182,7 +183,7 @@ export function NotaConfirmarScreen({ navigation, route }: Props) {
           {cartoes.length === 0 ? (
             <Botao titulo="+ Cadastrar cartão" variante="secundario" onPress={() => navigation.navigate("CartaoForm", {})} />
           ) : (
-            cartoes.map((c) => <Chip key={c.id} rotulo={`💳 ${c.nome}`} ativo={cartaoId === c.id} onPress={() => setCartaoId(c.id)} />)
+            cartoes.map((c) => <Chip key={c.id} rotulo={c.nome} desenho={ICONES.cartao} ativo={cartaoId === c.id} onPress={() => setCartaoId(c.id)} />)
           )}
         </Secao>
       )}

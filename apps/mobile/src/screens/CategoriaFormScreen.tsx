@@ -166,10 +166,10 @@ export function CategoriaFormScreen({ navigation, route }: Props) {
       </View>
 
       {paiId ? (
-        <Text style={[typography.label, { marginTop: spacing.lg }]}>🎯 O limite fica na categoria principal; esta subcategoria entra na soma dela.</Text>
+        <Text style={[typography.label, { marginTop: spacing.lg }]}>O limite fica na categoria principal; esta subcategoria entra na soma dela.</Text>
       ) : (
         <>
-          <Text style={[typography.label, { marginTop: spacing.lg, marginBottom: spacing.xs }]}>🎯 LIMITE POR MÊS (OPCIONAL)</Text>
+          <Text style={[typography.label, { marginTop: spacing.lg, marginBottom: spacing.xs }]}>LIMITE POR MÊS (OPCIONAL)</Text>
           <TextInput
             value={limite ? formatarReais(limite / 100) : ""}
             onChangeText={(t) => setLimite(centavosDoTexto(t))}

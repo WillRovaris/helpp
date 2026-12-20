@@ -24,7 +24,7 @@ export function CartaoAlertas({
   return (
     <Cartao style={{ borderColor: colors.warning }}>
       <View style={{ flexDirection: "row", justifyContent: "space-between", marginBottom: spacing.xs }}>
-        <Text style={[typography.label, { color: colors.warning }]}>💡 ALERTAS ({alertas.length})</Text>
+        <Text style={[typography.label, { color: colors.warning }]}>ALERTAS ({alertas.length})</Text>
         {onVerTodos && alertas.length > mostrados.length && (
           <TouchableOpacity onPress={onVerTodos} hitSlop={8}>
             <Text style={[typography.label, { color: colors.accent }]}>ver todos ›</Text>

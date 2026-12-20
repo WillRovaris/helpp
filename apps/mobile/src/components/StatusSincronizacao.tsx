@@ -5,6 +5,7 @@ import { useCasa } from "../casa/CasaContext";
 import { useSincronizacao } from "../offline/SincronizacaoContext";
 import { colors, radius, spacing, typography } from "../theme";
 import { usePrivacidade } from "../privacidade/PrivacidadeContext";
+import { Icone, type NomeIcone } from "./Icone";
 
 /** "22/10 às 14:32" (sempre com data e hora). */
 export function quandoFoi(iso: string | null): string {
@@ -24,7 +25,7 @@ export function StatusSincronizacao() {
   const { membros } = useCasa();
   const { sincronizando, online, ultimaSync, pendentes, pendentesDespesas, novidades, novidadesDesde, sincronizarAgora, limparNovidades } = useSincronizacao();
 
-  let icone = "☁️";
+  let icone: NomeIcone = "nuvem";
   let texto = `Última sincronização: ${quandoFoi(ultimaSync)}`;
   let cor = colors.textSecondary;
   let fundo = "transparent";
@@ -32,7 +33,7 @@ export function StatusSincronizacao() {
 
   if (novidades.length) {
     const nomes = [...new Set(novidades.map((g) => membros.find((m) => m.user_id === g.created_by)?.nome).filter(Boolean))].join(" e ") || "outra pessoa";
-    icone = "🔄";
+    icone = "sincronizar";
     texto = `${novidades.length} ${novidades.length === 1 ? "despesa nova" : "despesas novas"} de ${nomes} desde ${quandoFoi(novidadesDesde)}`;
     cor = colors.accent;
     fundo = colors.surface;
@@ -46,7 +47,7 @@ export function StatusSincronizacao() {
         [{ text: "OK", onPress: limparNovidades }],
       );
   } else if (pendentes > 0) {
-    icone = "⏳";
+    icone = "relogio";
     // conta despesas; se só houver outras alterações (cartão, conta fixa...), fala em "alterações"
     const n = pendentesDespesas || pendentes;
     const coisa = pendentesDespesas ? (n === 1 ? "despesa" : "despesas") : n === 1 ? "alteração" : "alterações";
@@ -58,7 +59,7 @@ export function StatusSincronizacao() {
     cor = colors.warning;
     fundo = colors.surface;
   } else if (online === false) {
-    icone = "📴";
+    icone = "semInternet";
     texto = `Sem internet · dados salvos no celular (de ${quandoFoi(ultimaSync)})`;
     cor = colors.warning;
   }
@@ -78,7 +79,7 @@ export function StatusSincronizacao() {
           borderColor: colors.border,
         }}
       >
-        <Text>{icone}</Text>
+        <Icone nome={icone} tamanho={16} cor={cor} />
         <Text style={[typography.label, { color: cor, flex: 1 }]} numberOfLines={2}>
           {texto}
         </Text>

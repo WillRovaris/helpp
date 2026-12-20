@@ -13,6 +13,7 @@ import { excluir, inserir } from "../offline/repo";
 import type { RootStackParamList } from "../navigation/types";
 import { BotaoOlho, usePrivacidade } from "../privacidade/PrivacidadeContext";
 import { colors, spacing, typography } from "../theme";
+import { Icone } from "../components/Icone";
 
 type Props = NativeStackScreenProps<RootStackParamList, "Caixinha">;
 
@@ -114,7 +115,9 @@ export function CaixinhaScreen({ navigation, route }: Props) {
               onLongPress={() => apagarMovimento(m.id, m.valor)}
               style={{ flexDirection: "row", alignItems: "center", paddingVertical: spacing.sm, borderTopWidth: i ? 1 : 0, borderTopColor: colors.border }}
             >
-              <Text style={{ fontSize: 18, marginRight: spacing.sm }}>{m.valor > 0 ? "⬆️" : "⬇️"}</Text>
+              <View style={{ marginRight: spacing.sm }}>
+                  <Icone nome={m.valor > 0 ? "entrada" : "saida"} tamanho={18} cor={m.valor > 0 ? colors.accent : colors.danger} />
+                </View>
               <View style={{ flex: 1 }}>
                 <Text style={typography.body}>{m.descricao || (m.valor > 0 ? "Guardou" : "Tirou")}</Text>
                 <Text style={typography.label}>

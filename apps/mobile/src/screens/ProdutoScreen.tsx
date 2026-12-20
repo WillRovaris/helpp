@@ -7,6 +7,7 @@ import { useProdutos } from "../data/hooks";
 import type { RootStackParamList } from "../navigation/types";
 import { BotaoOlho, usePrivacidade } from "../privacidade/PrivacidadeContext";
 import { colors, spacing, typography } from "../theme";
+import { Icone } from "../components/Icone";
 
 type Props = NativeStackScreenProps<RootStackParamList, "Produto">;
 
@@ -47,7 +48,9 @@ export function ProdutoScreen({ navigation, route }: Props) {
 
       {p.maisBarato && (
         <Cartao style={{ flexDirection: "row", alignItems: "center", gap: spacing.md }}>
-          <Text style={{ fontSize: 26 }}>🏆</Text>
+          <View style={{ width: 44, height: 44, borderRadius: 22, backgroundColor: colors.surfaceAlt, alignItems: "center", justifyContent: "center" }}>
+          <Icone nome="trofeu" tamanho={22} cor={colors.accent} />
+        </View>
           <View style={{ flex: 1 }}>
             <Text style={typography.label}>ONDE ESTÁ MAIS BARATO</Text>
             <Text style={[typography.body, { fontWeight: "700" }]}>{p.maisBarato.mercado}</Text>

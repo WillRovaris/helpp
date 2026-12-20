@@ -126,7 +126,7 @@ export function RootNavigator() {
             <Stack.Screen name="SugestoesRecebidas" component={SugestoesRecebidasScreen} options={{ headerShown: true, title: "Sugestões recebidas" }} />
             <Stack.Screen name="SaldoAnterior" component={SaldoAnteriorScreen} options={{ headerShown: true, title: "Saldo do mês anterior" }} />
             <Stack.Screen name="Perfil" component={PerfilScreen} options={{ headerShown: true, title: "Perfil" }} />
-            <Stack.Screen name="Notificacoes" component={NotificacoesScreen} options={{ headerShown: true, title: "Notificações" }} />
+            <Stack.Screen name="Notificacoes" component={NotificacoesScreen} options={{ headerShown: true, title: "Lembretes" }} />
             <Stack.Screen name="Termos" component={TermosScreen} options={{ headerShown: true, title: "Termos de Uso" }} />
             <Stack.Screen name="Limites" component={LimitesScreen} options={{ headerShown: true, title: "Limites por categoria" }} />
             <Stack.Screen name="Produtos" component={ProdutosScreen} options={{ headerShown: true, title: "Preço dos produtos" }} />
@@ -141,13 +141,13 @@ export function RootNavigator() {
             <Stack.Screen name="Caixinhas" component={CaixinhasScreen} options={{ headerShown: true, title: "Caixinhas" }} />
             <Stack.Screen name="Caixinha" component={CaixinhaScreen} options={{ headerShown: true, title: "Caixinha" }} />
             <Stack.Screen name="CaixinhaForm" component={CaixinhaFormScreen} options={{ headerShown: true, title: "Caixinha" }} />
-            <Stack.Screen name="Alertas" component={AlertasScreen} options={{ headerShown: true, title: "🔔 Notificações" }} />
+            <Stack.Screen name="Alertas" component={AlertasScreen} options={{ headerShown: true, title: "Notificações" }} />
             <Stack.Screen name="Calendario" component={CalendarioScreen} options={{ headerShown: true, title: "Calendário" }} />
             <Stack.Screen name="ListaCompras" component={ListaComprasScreen} options={{ headerShown: true, title: "Lista de compras" }} />
             <Stack.Screen name="ComprasMes" component={ComprasMesScreen} options={{ headerShown: true, title: "Compras do mês" }} />
             <Stack.Screen name="Alimentos" component={AlimentosScreen} options={{ headerShown: true, title: "Tipos de Alimentos" }} />
             <Stack.Screen name="Assinaturas" component={AssinaturasScreen} options={{ headerShown: true, title: "Assinaturas" }} />
-            <Stack.Screen name="Detectados" component={DetectadosScreen} options={{ headerShown: true, title: "📥 Detectados" }} />
+            <Stack.Screen name="Detectados" component={DetectadosScreen} options={{ headerShown: true, title: "Movimentações detectadas" }} />
             <Stack.Screen name="Dividas" component={DividasScreen} options={{ headerShown: true, title: "Dívidas e parcelamentos" }} />
             <Stack.Screen name="GastoForm" component={GastoFormScreen} options={{ headerShown: true, title: "Nova despesa" }} />
             <Stack.Screen name="Historico" component={HistoricoScreen} options={{ headerShown: true, title: "Movimentos", animation: "fade" }} />

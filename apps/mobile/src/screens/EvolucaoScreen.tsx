@@ -85,9 +85,9 @@ export function EvolucaoScreen({ navigation }: Props) {
       {passados.length > 0 && (
         <Cartao>
           <Text style={[typography.label, { marginBottom: spacing.sm }]}>MÉDIA POR MÊS ({passados.length} {passados.length === 1 ? "MÊS FECHADO" : "MESES FECHADOS"})</Text>
-          <Linha rotulo="📥 Entradas" valor={mostrarValor(media((m) => m.entradas))} cor={colors.accent} />
-          <Linha rotulo="💸 Despesas" valor={mostrarValor(media((m) => m.despesas))} cor={colors.danger} />
-          {melhor && <Linha rotulo={`🏆 Melhor mês: ${MESES[Number(melhor.mes.slice(5, 7)) - 1].toLowerCase()}`} valor={`sobrou ${mostrarValor(melhor.sobra)}`} />}
+          <Linha rotulo="Entradas" valor={mostrarValor(media((m) => m.entradas))} cor={colors.accent} />
+          <Linha rotulo="Despesas" valor={mostrarValor(media((m) => m.despesas))} cor={colors.danger} />
+          {melhor && <Linha rotulo={`Melhor mês: ${MESES[Number(melhor.mes.slice(5, 7)) - 1].toLowerCase()}`} valor={`sobrou ${mostrarValor(melhor.sobra)}`} />}
         </Cartao>
       )}
     </ScrollView>

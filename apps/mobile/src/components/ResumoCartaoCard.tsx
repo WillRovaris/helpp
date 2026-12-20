@@ -7,6 +7,7 @@ import { colors, spacing, typography } from "../theme";
 import { Barra } from "./ResumoMes";
 import { Cartao } from "./ui";
 import { usePrivacidade } from "../privacidade/PrivacidadeContext";
+import { Icone } from "./Icone";
 
 /** Cor do limite: verde, amarelo a partir de 80% usado, vermelho se estourou. */
 export function corLimite(usado: number, limite: number): string {
@@ -23,7 +24,10 @@ export function ResumoCartaoCard({ cartao, resumo, onPress }: { cartao: CartaoTi
     <TouchableOpacity onPress={onPress} activeOpacity={0.8}>
       <Cartao>
         <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "baseline" }}>
-          <Text style={[typography.body, { fontWeight: "700" }]}>💳 {cartao.nome}</Text>
+          <View style={{ flexDirection: "row", alignItems: "center", gap: spacing.sm }}>
+            <Icone nome="cartao" tamanho={18} cor={colors.accent} />
+            <Text style={[typography.body, { fontWeight: "700" }]}>{cartao.nome}</Text>
+          </View>
           <Text style={[typography.label, { color: colors.accent }]}>ver fatura ›</Text>
         </View>
 
