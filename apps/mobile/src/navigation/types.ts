@@ -12,7 +12,7 @@ export type RootStackParamList = {
     preencher?: { valor?: number; descricao?: string | null; data?: string; forma?: "credito" | "debito" | "pix"; cartaoId?: string | null };
     detectadoId?: string;
   };
-  Historico: { categoriaId?: string; mes?: string };
+  Historico: { categoriaId?: string; mes?: string; escopo?: "compartilhadas" | "minhas" };
   Entradas: { mes?: string } | undefined;
   ReceitaForm: { receitaId?: string; mes?: string; soEsteMes?: boolean; preencher?: { valor?: number; descricao?: string | null; data?: string }; detectadoId?: string };
   Importar: undefined;

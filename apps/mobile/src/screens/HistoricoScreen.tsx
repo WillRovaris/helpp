@@ -52,8 +52,8 @@ export function HistoricoScreen({ navigation, route }: Props) {
   const [filtroPessoa, setFiltroPessoa] = useState<string | null>(null);
   /** "pix" | "debito" | "dinheiro" | "credito" (qualquer cartão) | "cartao:<id>" (um cartão). */
   const [filtroPagamento, setFiltroPagamento] = useState<string | null>(null);
-  const [tipo, setTipo] = useState<Tipo>(route.params?.categoriaId ? "despesas" : "tudo");
-  const [escopo, setEscopo] = useState<Escopo>("todas");
+  const [tipo, setTipo] = useState<Tipo>(route.params?.categoriaId || route.params?.escopo ? "despesas" : "tudo");
+  const [escopo, setEscopo] = useState<Escopo>(route.params?.escopo ?? "todas");
   const [filtrosAbertos, setFiltrosAbertos] = useState(!!route.params?.categoriaId);
   const [busca, setBusca] = useState("");
   // Ao tocar na busca, a tela rola até o campo ficar no topo (acima do teclado).
