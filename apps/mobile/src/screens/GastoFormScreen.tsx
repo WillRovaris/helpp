@@ -21,6 +21,10 @@ import { descartarDetectados } from "../data/detectados";
 import type { RootStackParamList } from "../navigation/types";
 import { colors, spacing, typography } from "../theme";
 import { ItensDaNota } from "./NotaConfirmarScreen";
+import { Icone, ICONES, type NomeIcone } from "../components/Icone";
+
+/** Desenho de cada forma de pagamento nos chips. */
+const ICONE_FORMA: Record<string, NomeIcone> = { pix: "raio", debito: "carteira", credito: "cartao", dinheiro: "dinheiro" };
 
 type Props = NativeStackScreenProps<RootStackParamList, "GastoForm">;
 
@@ -312,27 +316,29 @@ export function GastoFormScreen({ navigation, route }: Props) {
     <TelaFormulario>
       {!gastoId && (
         <View style={{ flexDirection: "row", gap: spacing.sm, marginBottom: spacing.lg }}>
-          <Atalho emoji="📷" titulo="Ler nota" onPress={() => navigation.navigate("NotaScanner")} />
-          <Atalho emoji="📄" titulo="Importar extrato ou fatura" onPress={() => navigation.navigate("Importar")} />
-          <Atalho emoji="🧾" titulo="Contas fixas" onPress={() => navigation.navigate("Contas")} />
+          <Atalho icone="camera" titulo="Ler nota" onPress={() => navigation.navigate("NotaScanner")} />
+          <Atalho icone="importar" titulo="Importar arquivo" onPress={() => navigation.navigate("Importar")} />
+          <Atalho icone="recibo" titulo="Contas fixas" onPress={() => navigation.navigate("Contas")} />
         </View>
       )}
 
-      <Text style={typography.label}>{parcelas > 1 ? "VALOR TOTAL DA COMPRA" : "VALOR"}</Text>
-      <TextInput
-        value={formatarReais(centavos / 100)}
-        onChangeText={(t) => setCentavos(centavosDoTexto(t))}
-        keyboardType="number-pad"
-        autoFocus={!gastoId}
-        style={{ fontSize: 40, fontWeight: "700", color: colors.textPrimary, paddingVertical: spacing.sm }}
-      />
-      {parcelamento && (
-        <Text style={[typography.label, { color: colors.accent }]}>
-          🔁 Parcela {parcelamento.parcela} de {parcelamento.parcelas}
-        </Text>
-      )}
+      <View style={{ backgroundColor: colors.surface, borderRadius: 18, borderWidth: 1, borderColor: colors.border, paddingVertical: spacing.md, paddingHorizontal: spacing.md, alignItems: "center" }}>
+        <Text style={typography.label}>{parcelas > 1 ? "Valor total da compra" : "Quanto custou?"}</Text>
+        <TextInput
+          value={formatarReais(centavos / 100)}
+          onChangeText={(t) => setCentavos(centavosDoTexto(t))}
+          keyboardType="number-pad"
+          autoFocus={!gastoId}
+          style={{ fontSize: 40, fontWeight: "700", color: colors.textPrimary, paddingVertical: spacing.xs, textAlign: "center", alignSelf: "stretch", letterSpacing: -0.5 }}
+        />
+        {parcelamento && (
+          <Text style={[typography.label, { color: colors.accent }]}>
+            Parcela {parcelamento.parcela} de {parcelamento.parcelas}
+          </Text>
+        )}
+      </View>
 
-      <Text style={[typography.label, { marginTop: spacing.sm, marginBottom: spacing.xs }]}>DESCRIÇÃO (OPCIONAL)</Text>
+      <Text style={[typography.label, { marginTop: spacing.lg, marginBottom: spacing.sm }]}>DESCRIÇÃO (OPCIONAL)</Text>
       <TextInput value={descricao} onChangeText={setDescricao} placeholder="Ex.: Nome do mercado, farmácia, gasolina" placeholderTextColor={colors.textSecondary} style={estiloInput()} />
 
       <Secao titulo="CATEGORIA">
@@ -341,21 +347,21 @@ export function GastoFormScreen({ navigation, route }: Props) {
 
       <Secao titulo="COMO PAGOU">
         {FORMAS_PAGAMENTO.map((f) => (
-          <Chip key={f.valor} rotulo={f.rotulo} ativo={forma === f.valor} onPress={() => setForma(f.valor)} />
+          <Chip key={f.valor} rotulo={f.rotulo} desenho={ICONES[ICONE_FORMA[f.valor] ?? "carteira"]} ativo={forma === f.valor} onPress={() => setForma(f.valor)} />
         ))}
       </Secao>
 
       {forma === "credito" && (
         <Secao titulo="CARTÃO">
           {cartoes.map((c) => (
-            <Chip key={c.id} rotulo={`💳 ${c.nome}`} ativo={cartaoId === c.id} onPress={() => setCartaoId(c.id)} />
+            <Chip key={c.id} rotulo={c.nome} desenho={ICONES.cartao} ativo={cartaoId === c.id} onPress={() => setCartaoId(c.id)} />
           ))}
           <Chip rotulo="+ Novo cartão" ativo={false} onPress={() => navigation.navigate("CartaoForm", {})} />
         </Secao>
       )}
       {fatura && cartao && (
         <View style={{ marginTop: spacing.lg }}>
-          <Text style={[typography.label, { marginBottom: spacing.sm }]}>📅 VAI PAGAR EM</Text>
+          <Text style={[typography.label, { marginBottom: spacing.sm }]}>VAI PAGAR EM</Text>
           <View style={{ flexDirection: "row", flexWrap: "wrap", gap: spacing.sm, alignItems: "center" }}>
             <Chip
               rotulo={`${diaMes(fatura.vencimento)} · vencimento da fatura`}
@@ -405,8 +411,9 @@ export function GastoFormScreen({ navigation, route }: Props) {
               paddingVertical: 8,
             }}
           >
+            <Icone nome="repetir" tamanho={16} cor={parcelas > 1 ? colors.accent : colors.textSecondary} />
             <Text style={[typography.body, { fontWeight: "600", color: parcelas > 1 ? colors.accent : colors.textPrimary }]}>
-              🔁 Parcelamento{parcelas > 1 ? `: ${parcelas}x` : ""}
+              Parcelamento{parcelas > 1 ? `: ${parcelas}x` : ""}
             </Text>
             <Text style={{ color: colors.textSecondary }}>{escolhendoParcelas ? "▴" : "▾"}</Text>
           </TouchableOpacity>
@@ -481,7 +488,7 @@ export function GastoFormScreen({ navigation, route }: Props) {
       {membros.length > 1 && (
         <View style={{ flexDirection: "row", alignItems: "center", gap: spacing.md, marginTop: spacing.lg }}>
           <View style={{ flex: 1 }}>
-            <Text style={[typography.body, { fontWeight: "600" }]}>👤 Despesa só minha</Text>
+            <Text style={[typography.body, { fontWeight: "600" }]}>Despesa só minha</Text>
             <Text style={typography.label}>Conta no total do mês, mas fica fora do acerto do casal.</Text>
           </View>
           <Switch value={pessoal} onValueChange={setPessoal} trackColor={{ true: colors.accent, false: colors.border }} />
@@ -529,7 +536,7 @@ function Secao({ titulo, children }: { titulo: string; children: React.ReactNode
 }
 
 /** Botão quadrado de atalho no topo de "Lançar despesa". */
-function Atalho({ emoji, titulo, onPress }: { emoji: string; titulo: string; onPress: () => void }) {
+function Atalho({ icone, titulo, onPress }: { icone: NomeIcone; titulo: string; onPress: () => void }) {
   return (
     <TouchableOpacity
       onPress={onPress}
@@ -546,7 +553,9 @@ function Atalho({ emoji, titulo, onPress }: { emoji: string; titulo: string; onP
         backgroundColor: colors.surface,
       }}
     >
-      <Text style={{ fontSize: 26 }}>{emoji}</Text>
+      <View style={{ width: 40, height: 40, borderRadius: 20, backgroundColor: colors.surfaceAlt, alignItems: "center", justifyContent: "center" }}>
+        <Icone nome={icone} tamanho={20} cor={colors.accent} />
+      </View>
       <Text style={[typography.label, { color: colors.textPrimary, textAlign: "center", marginTop: 4 }]} numberOfLines={2}>
         {titulo}
       </Text>

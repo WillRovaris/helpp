@@ -13,6 +13,7 @@ import { atualizar, excluir, inserir } from "../offline/repo";
 import { descartarDetectados } from "../data/detectados";
 import type { RootStackParamList } from "../navigation/types";
 import { colors, spacing, typography } from "../theme";
+import { ICONES } from "../components/Icone";
 
 type Props = NativeStackScreenProps<RootStackParamList, "ReceitaForm">;
 
@@ -44,7 +45,7 @@ export function ReceitaFormScreen({ navigation, route }: Props) {
   const [escolhendoTipo, setEscolhendoTipo] = useState(false);
 
   useEffect(() => {
-    navigation.setOptions({ title: receitaId ? "Editar receita" : "Lançar receita" });
+    navigation.setOptions({ title: receitaId ? "Editar entrada" : "Lançar entrada" });
   }, [navigation, receitaId]);
 
   const t = tipoReceita(tipo);
@@ -152,22 +153,24 @@ export function ReceitaFormScreen({ navigation, route }: Props) {
         </TouchableOpacity>
       </View>
 
-      <Text style={[typography.label, { marginTop: spacing.lg }]}>VALOR</Text>
-      <TextInput
-        value={formatarReais(centavos / 100)}
-        onChangeText={(x) => setCentavos(centavosDoTexto(x))}
-        keyboardType="number-pad"
-        autoFocus={!receitaId}
-        style={{ fontSize: 40, fontWeight: "700", color: colors.accent, paddingVertical: spacing.sm }}
-      />
+      <View style={{ marginTop: spacing.lg, backgroundColor: colors.surface, borderRadius: 18, borderWidth: 1, borderColor: colors.border, paddingVertical: spacing.md, paddingHorizontal: spacing.md, alignItems: "center" }}>
+        <Text style={typography.label}>Quanto entrou?</Text>
+        <TextInput
+          value={formatarReais(centavos / 100)}
+          onChangeText={(x) => setCentavos(centavosDoTexto(x))}
+          keyboardType="number-pad"
+          autoFocus={!receitaId}
+          style={{ fontSize: 40, fontWeight: "700", color: colors.accent, paddingVertical: spacing.xs, textAlign: "center", alignSelf: "stretch", letterSpacing: -0.5 }}
+        />
+      </View>
 
       {/* Pedido do dono (09/12): escolha bem visível entre entrada só deste mês e entrada que repete. */}
       {/* Entrada que já repete não troca aqui (apagaria os outros meses): para parar, "Excluir entrada" → "Parar a partir de". */}
       {!existente?.recorrente && (
         <>
           <Secao titulo="ESSA ENTRADA VALE">
-            <Chip rotulo={`📅 Só em ${data ? nomeMes(data) : "este mês"}`} ativo={!recorrente} onPress={() => setRecorrente(false)} />
-            <Chip rotulo="🔁 Todo mês" ativo={recorrente} onPress={() => setRecorrente(true)} />
+            <Chip rotulo={`Só em ${data ? nomeMes(data) : "este mês"}`} desenho={ICONES.calendario} ativo={!recorrente} onPress={() => setRecorrente(false)} />
+            <Chip rotulo="Todo mês" desenho={ICONES.repetir} ativo={recorrente} onPress={() => setRecorrente(true)} />
           </Secao>
           <Text style={[typography.label, { marginTop: spacing.xs }]}>
             {recorrente ? `Entra sozinha todo mês a partir de ${data ? nomeMes(data) : "…"}.` : "Conta só neste mês; nos outros meses não aparece."}
@@ -175,7 +178,7 @@ export function ReceitaFormScreen({ navigation, route }: Props) {
         </>
       )}
 
-      <Text style={[typography.label, { marginTop: spacing.md, marginBottom: spacing.xs }]}>DESCRIÇÃO (OPCIONAL)</Text>
+      <Text style={[typography.label, { marginTop: spacing.lg, marginBottom: spacing.sm }]}>DESCRIÇÃO (OPCIONAL)</Text>
       <TextInput value={descricao} onChangeText={setDescricao} placeholder="Ex.: Empresa, cliente, serviço" placeholderTextColor={colors.textSecondary} style={estiloInput()} />
 
       {membros.length > 1 && (
@@ -203,7 +206,7 @@ export function ReceitaFormScreen({ navigation, route }: Props) {
       {recorrente && (
         <View style={{ flexDirection: "row", alignItems: "center", marginTop: spacing.md }}>
           <View style={{ flex: 1 }}>
-            <Text style={[typography.body, { fontWeight: "600" }]}>📈 Valor varia todo mês</Text>
+            <Text style={[typography.body, { fontWeight: "600" }]}>Valor varia todo mês</Text>
             <Text style={typography.label}>Para quem não tem salário fixo: quando as despesas passarem das entradas, o app pergunta se esta renda foi maior.</Text>
           </View>
           <Switch value={variavel} onValueChange={setVariavel} trackColor={{ true: colors.accent, false: colors.border }} />
@@ -232,7 +235,7 @@ export function ReceitaFormScreen({ navigation, route }: Props) {
           }}
           style={{ marginTop: spacing.sm }}
         >
-          <Text style={[typography.label, { color: colors.accent, fontWeight: "700" }]}>↩️ Usar o valor de sempre ({formatarReais(valorDeSempre)}) em {nomeMes(mesVisto)}</Text>
+          <Text style={[typography.label, { color: colors.accent, fontWeight: "700" }]}>Usar o valor de sempre ({formatarReais(valorDeSempre)}) em {nomeMes(mesVisto)}</Text>
         </TouchableOpacity>
       )}
 

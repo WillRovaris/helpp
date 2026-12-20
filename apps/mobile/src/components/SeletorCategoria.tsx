@@ -5,6 +5,10 @@ import { type Categoria, emojiCategoria } from "../data/tipos";
 import { idPrincipal, principaisDe, subcategoriasDe } from "../lib/categorias";
 import { spacing, typography } from "../theme";
 import { Chip } from "./ui";
+import { desenhoDaCategoria } from "./Icone";
+
+/** Chip de categoria: desenho padronizado quando existe; senão, o emoji no texto. */
+const rotuloCat = (c: Categoria) => (desenhoDaCategoria(c.icone) ? c.nome : `${emojiCategoria(c.icone)} ${c.nome}`);
 
 /**
  * Escolha da categoria em dois passos: as principais e, ao tocar numa, as subcategorias dela (opcional).
@@ -51,7 +55,8 @@ export function SeletorCategoria({
           {principaisDe(categorias).map((c) => (
             <Chip
               key={c.id}
-              rotulo={`${emojiCategoria(c.icone)} ${c.nome}`}
+              rotulo={rotuloCat(c)}
+                  desenho={desenhoDaCategoria(c.icone)}
               cor={c.cor}
               ativo={principal === c.id}
               onPress={() => onMudar(valor === c.id && limpar ? null : c.id)}
@@ -68,7 +73,8 @@ export function SeletorCategoria({
               {subs.map((c) => (
                 <Chip
                   key={c.id}
-                  rotulo={`${emojiCategoria(c.icone)} ${c.nome}`}
+                  rotulo={rotuloCat(c)}
+                  desenho={desenhoDaCategoria(c.icone)}
                   cor={c.cor}
                   ativo={valor === c.id}
                   onPress={() => onMudar(valor === c.id ? atual.id : c.id)}

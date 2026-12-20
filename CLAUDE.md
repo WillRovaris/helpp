@@ -36,7 +36,7 @@ o que mudou para quem usa o app, sem jargão.
 - Marca: arte do dono (três barras = "H", verde #20E88A, fundo #071C13) em `assets/marca/` (SVG + PNG); `components/Logo.tsx` (`SimboloHelpp`, `LogoHelpp`). PNGs gerados com resvg-py (uv) a partir dos SVG.
 - Barra de baixo (`components/BarraInferior.tsx`): Início · Movimentos (Historico) · + (despesa/entrada/nota) · Análises (Relatorios) · Casal (`CasaScreen`, "Minha casa" para quem mora só). Não é navegador de abas: a pilha continua; Início fica no fundo e as outras abas fazem `replace` entre si. Tela nova com a barra = colocar `<BarraInferior atual=... />` no fim.
 - Início (etapa 2): logo, sino, avatar (→ Configurações), saudação, cartão do mês com Entradas/Disponível, 4 atalhos (Lançar, Compras, Contas, Relatórios), contas fixas, categorias, últimos lançamentos com quem pagou. `Avatar` = iniciais (sem foto).
-- Etapas 1 e 2 publicadas em 20/12 (APK 1.6.0 + Web). Etapas: 1 base (feita) · 2 barra inferior + Início (feita) · 3 Movimentos + Lançar · 4 Análises (gráficos) · 5 Casal/Minha casa · 6 demais telas · 7 PWA. Publicar cada etapa só com OK do dono. APK 1.6.0 (react-native-svg).
+- Etapas 1 e 2 publicadas em 20/12 (APK 1.6.0 + Web). Etapas: 1 base (feita) · 2 barra inferior + Início (feita) · 3 Movimentos + Lançar (feita no ramo 20/12: Movimentos com busca no topo, ‹ mês ›, resumo Entradas/Despesas/Sobra, abas Tudo/Despesas/Entradas — as entradas aparecem na lista —, chips Todas/Da casa/Só minhas para casal e filtros recolhidos; formulários com valor em cartão e chips com desenho — `Chip` aceita `desenho`)  · 4 Análises (gráficos) · 5 Casal/Minha casa · 6 demais telas · 7 PWA. Publicar cada etapa só com OK do dono. APK 1.6.0 (react-native-svg).
 
 ## Backend
 - Supabase projeto "Helpp", ref `tpsytskbvcousydgpnlp`, chave *publishable* em `apps/mobile/src/lib/supabase.ts` (pode ficar no código; segurança é o RLS).
@@ -60,7 +60,7 @@ o que mudou para quem usa o app, sem jargão.
   (token criado em expo.dev → Account settings → Access tokens). **Nunca** escrever o token em arquivo do repositório.
 
 ## Antes de publicar, sempre
-1. `npx tsc --noEmit -p .` (em `apps/mobile`)
+1. `npx tsc --noEmit -p .` (em `apps/mobile`; se der "Maximum call stack size exceeded", usar `node --stack-size=8000 node_modules/typescript/lib/tsc.js --noEmit -p .`)
 2. `npx expo export --platform android --output-dir <pasta temporária>` (confere se empacota)
 3. Antes de APK: `npx expo-doctor` (21/21). Cuidado: `@expo/vector-icons` puxou `expo-font` de outro SDK e quebrou o build — por isso o app usa **emojis** como ícones.
 4. Lógica pura (datas, fatura, contas, importação, lembretes) fica em arquivos sem React Native

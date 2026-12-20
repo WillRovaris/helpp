@@ -6,6 +6,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { colors, radius, spacing, typography } from "../theme";
 import { emojiCategoria } from "../data/tipos";
 import { desenhoDaCategoria, Icone } from "./Icone";
+import type { LucideIcon } from "lucide-react-native";
 
 /**
  * Espaço no fim das telas com rolagem: a altura dos botões de navegação do
@@ -146,14 +147,32 @@ export function estiloInput() {
 }
 
 /** Opção selecionável em linha (categoria, forma de pagamento, data...). */
-export function Chip({ rotulo, ativo, onPress, cor }: { rotulo: string; ativo: boolean; onPress: () => void; cor?: string }) {
+export function Chip({
+  rotulo,
+  ativo,
+  onPress,
+  cor,
+  desenho: Desenho,
+}: {
+  rotulo: string;
+  ativo: boolean;
+  onPress: () => void;
+  cor?: string;
+  /** Desenho (Lucide) antes do texto: na cor da categoria/destaque, ou escuro quando marcado. */
+  desenho?: LucideIcon | null;
+}) {
   const corAtiva = cor ?? colors.accent;
   return (
     <TouchableOpacity
       onPress={onPress}
       activeOpacity={0.8}
-      style={[chipStyles.chip, ativo ? { backgroundColor: corAtiva, borderColor: corAtiva } : { backgroundColor: colors.surfaceAlt, borderColor: colors.border }]}
+      style={[
+        chipStyles.chip,
+        Desenho ? { flexDirection: "row", alignItems: "center", gap: 6, paddingLeft: 11 } : null,
+        ativo ? { backgroundColor: corAtiva, borderColor: corAtiva } : { backgroundColor: colors.surfaceAlt, borderColor: colors.border },
+      ]}
     >
+      {Desenho && <Desenho size={16} strokeWidth={2.2} color={ativo ? colors.accentContrast : corAtiva} />}
       <Text style={[chipStyles.texto, { color: ativo ? colors.accentContrast : colors.textPrimary }]}>{rotulo}</Text>
     </TouchableOpacity>
   );
