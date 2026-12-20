@@ -9,6 +9,7 @@ import { useCasa } from "../casa/CasaContext";
 import { Cartao, useEspacoRodape } from "../components/ui";
 import { useSugestoes } from "../data/hooks";
 import { versaoDoApp } from "../lib/versao";
+import { abertoComoApp, ehIOS, instalar, podeInstalarDireto } from "../lib/instalarWeb";
 import { tamanhoFila } from "../offline/banco";
 import type { RootStackParamList } from "../navigation/types";
 import { colors, spacing, typography } from "../theme";
@@ -30,6 +31,20 @@ export function ConfiguracoesScreen({ navigation }: Props) {
       { text: "Cancelar", style: "cancel" },
       { text: "Sair", style: "destructive", onPress: signOut },
     ]);
+  }
+
+  // Web: instalar como app (Chrome/Edge abrem a janela do navegador; iPhone e outros recebem o passo a passo).
+  async function instalarNoAparelho() {
+    if (podeInstalarDireto()) {
+      await instalar();
+      return;
+    }
+    Alert.alert(
+      "Instalar o Helpp",
+      ehIOS()
+        ? "No Safari do iPhone: toque em Compartilhar (o quadrado com a seta para cima) e depois em \"Adicionar à Tela de Início\". O Helpp aparece com o ícone dele, como um app."
+        : "No menu do navegador (⋮ ou ⋯), toque em \"Instalar app\" ou \"Adicionar à tela inicial\". O Helpp aparece com o ícone dele, como um app.",
+    );
   }
 
   return (
@@ -62,6 +77,7 @@ export function ConfiguracoesScreen({ navigation }: Props) {
         <Item icone="importar" titulo="Importar extrato ou fatura" onPress={() => navigation.navigate("Importar")} />
         {Platform.OS === "android" && <Item icone="telefone" titulo="Lançar pelas notificações do banco" onPress={() => navigation.navigate("Detectados")} borda />}
         <Item icone="sino" titulo="Lembretes" onPress={() => navigation.navigate("Notificacoes")} borda />
+        {Platform.OS === "web" && !abertoComoApp() && <Item icone="baixar" titulo="Instalar o Helpp neste aparelho" onPress={instalarNoAparelho} borda />}
       </Cartao>
 
       <Text style={[typography.label, { marginTop: spacing.sm }]}>Casa e ajuda</Text>
