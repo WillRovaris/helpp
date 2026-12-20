@@ -11,7 +11,7 @@ import { nivelLimite } from "../lib/limites";
 /** Barra horizontal simples (0–1), sem biblioteca de gráfico. */
 export function Barra({ fracao, cor }: { fracao: number; cor: string }) {
   return (
-    <View style={{ height: 8, backgroundColor: colors.border, borderRadius: radius.sm, overflow: "hidden" }}>
+    <View style={{ height: 8, backgroundColor: colors.surfaceAlt, borderRadius: radius.sm, overflow: "hidden" }}>
       <View style={{ width: `${Math.min(100, Math.max(0, fracao * 100))}%`, height: "100%", backgroundColor: cor, borderRadius: radius.sm }} />
     </View>
   );
@@ -109,18 +109,18 @@ export function PorCategoria({
 
   return (
     <Cartao>
-      <View style={{ flexDirection: "row", justifyContent: "space-between", marginBottom: spacing.sm }}>
-        <Text style={typography.label}>CATEGORIA</Text>
+      <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center", marginBottom: spacing.sm }}>
+        <Text style={[typography.body, { fontWeight: "700" }]}>Categorias</Text>
         {onDefinirLimites && (
           <TouchableOpacity onPress={onDefinirLimites} hitSlop={8}>
-            <Text style={[typography.label, { color: colors.accent }]}>🎯 Limites ›</Text>
+            <Text style={[typography.label, { color: colors.accent }]}>Limites ›</Text>
           </TouchableOpacity>
         )}
       </View>
       {totalLimites > 0 && (
         <View style={{ marginBottom: spacing.sm, paddingBottom: spacing.sm, borderBottomWidth: 1, borderBottomColor: colors.border }}>
           <View style={{ flexDirection: "row", justifyContent: "space-between", marginBottom: 4 }}>
-            <Text style={[typography.body, { fontWeight: "600" }]}>🎯 Total dos limites</Text>
+            <Text style={[typography.body, { fontWeight: "600" }]}>Orçamento (soma dos limites)</Text>
             <Text style={typography.body}>
               <Text style={{ fontWeight: "600" }}>{mostrarValor(gastoComLimite)}</Text>
               <Text style={typography.label}> de {mostrarValor(totalLimites)}</Text>

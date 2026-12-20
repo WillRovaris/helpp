@@ -34,7 +34,9 @@ o que mudou para quem usa o app, sem jargão.
 - Fonte Inter (`@expo-google-fonts/inter`, carregada no App.tsx com `useFonts`). TODAS as telas importam `Text`/`TextInput` de `components/Texto.tsx` (não de "react-native"): ele troca `fontWeight` pelo arquivo da fonte do peso.
 - Ícones: `components/Icone.tsx` (Lucide via react-native-svg; nomes em português em `ICONES`). Categorias viram desenho por `desenhoDaCategoria` (nome padrão ou emoji → desenho; emoji sem par continua emoji).
 - Marca: arte do dono (três barras = "H", verde #20E88A, fundo #071C13) em `assets/marca/` (SVG + PNG); `components/Logo.tsx` (`SimboloHelpp`, `LogoHelpp`). PNGs gerados com resvg-py (uv) a partir dos SVG.
-- Etapas: 1 base (feita) · 2 barra inferior + Início · 3 Movimentos + Lançar · 4 Análises (gráficos) · 5 Casal/Minha casa · 6 demais telas · 7 PWA. Publicar cada etapa só com OK do dono. APK 1.6.0 (react-native-svg).
+- Barra de baixo (`components/BarraInferior.tsx`): Início · Movimentos (Historico) · + (despesa/entrada/nota) · Análises (Relatorios) · Casal (`CasaScreen`, "Minha casa" para quem mora só). Não é navegador de abas: a pilha continua; Início fica no fundo e as outras abas fazem `replace` entre si. Tela nova com a barra = colocar `<BarraInferior atual=... />` no fim.
+- Início (etapa 2): logo, sino, avatar (→ Configurações), saudação, cartão do mês com Entradas/Disponível, 4 atalhos (Lançar, Compras, Contas, Relatórios), contas fixas, categorias, últimos lançamentos com quem pagou. `Avatar` = iniciais (sem foto).
+- Etapas: 1 base (feita) · 2 barra inferior + Início (feita) · 3 Movimentos + Lançar · 4 Análises (gráficos) · 5 Casal/Minha casa · 6 demais telas · 7 PWA. Publicar cada etapa só com OK do dono. APK 1.6.0 (react-native-svg).
 
 ## Backend
 - Supabase projeto "Helpp", ref `tpsytskbvcousydgpnlp`, chave *publishable* em `apps/mobile/src/lib/supabase.ts` (pode ficar no código; segurança é o RLS).

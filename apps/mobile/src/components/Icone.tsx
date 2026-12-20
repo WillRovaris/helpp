@@ -1,10 +1,10 @@
 import {
   ArrowDownLeft, ArrowLeftRight, ArrowUpRight, Baby, Banknote, Beer, Bell, Blocks, BookOpen, Briefcase, Bus, Cake, Calendar,
-  CalendarDays, Camera, Car, ChartColumn, ChartLine, ChartPie, Check, ChevronDown, ChevronLeft, ChevronRight, Church, CircleCheck,
+  CalendarDays, Camera, Car, ChartColumn, ChartLine, ChartPie, Check, ChevronDown, ChevronLeft, ChevronRight, Church, CircleCheck, ClipboardList,
   Clapperboard, Clock, Coffee, Coins, CreditCard, Download, Droplet, Dumbbell, Ellipsis, Eye, EyeOff, FileText, FileUp, Footprints,
   Fuel, Funnel, Gamepad2, Gift, Globe, GraduationCap, Hammer, HandCoins, Heart, HeartHandshake, Hospital, House, Inbox, Info,
   KeyRound, Landmark, Lightbulb, ListChecks, Lock, LogOut, Mail, MessageCircle, Moon, Package, PartyPopper, PawPrint, Pencil,
-  Phone, PiggyBank, Pill, Plane, Plus, QrCode, Receipt, RefreshCw, Repeat, Scissors, ScrollText, Search, Settings, Share2,
+  Phone, PiggyBank, Pill, Plane, Plus, QrCode, Receipt, RefreshCw, Salad, Repeat, Scissors, ScrollText, Search, Settings, Share2,
   ShieldCheck, Shirt, ShoppingCart, Smartphone, Sparkles, SprayCan, Sprout, Stethoscope, Sun, Tag, Target, TreePalm,
   TrendingDown, TrendingUp, TriangleAlert, Trash2, Trophy, Tv, Upload, User, Users, Utensils, UtensilsCrossed, Wallet, WifiOff,
   Wrench, X, Zap, type LucideIcon,
@@ -28,7 +28,7 @@ export const ICONES = {
   cadeado: Lock, chave: KeyRound, escudo: ShieldCheck, sol: Sun, lua: Moon, documento: FileText, termos: ScrollText,
   qrcode: QrCode, camera: Camera, lista: ListChecks, ideia: Lightbulb, mensagem: MessageCircle, email: Mail,
   telefone: Phone, semInternet: WifiOff, sincronizar: RefreshCw, mais: Ellipsis, parceria: HeartHandshake, coracao: Heart,
-  etiqueta: Tag, pacote: Package, raio: Zap,
+  etiqueta: Tag, pacote: Package, raio: Zap, alimentos: Salad,
 } satisfies Record<string, LucideIcon>;
 
 export type NomeIcone = keyof typeof ICONES;
@@ -51,7 +51,9 @@ const DE_CATEGORIA: Record<string, LucideIcon> = {
   church: Church, "⛪": Church, "💡": Lightbulb, "💧": Droplet, "📱": Smartphone, "🌐": Globe, "📺": Tv, "🎬": Clapperboard,
   "🏋️": Dumbbell, "⚽": Trophy, "👶": Baby, "🧸": Blocks, "🧹": SprayCan, "🔧": Wrench, "🛠️": Hammer, "🪴": Sprout,
   "💼": Briefcase, "🏦": Landmark, "💳": CreditCard, "📈": TrendingUp, "🎂": Cake, "🎉": PartyPopper, "🍰": Cake, "📦": Package,
-  "ellipsis-horizontal": Package, pricetag: Tag, "🏷️": Tag,
+  "ellipsis-horizontal": Package, pricetag: Tag, "🏷️": Tag, "🔁": Repeat, "📄": FileText, "🛡️": ShieldCheck, "💵": Banknote,
+  "📋": ClipboardList, "💪": Dumbbell, "🩺": Stethoscope, "💰": Banknote, "🍕": UtensilsCrossed, "🎵": PartyPopper, "🚕": Car,
+  "🏍️": Car, "🚲": Bus, "🛍️": ShoppingCart, "🧴": Sparkles, "🐶": PawPrint, "🐱": PawPrint, "📖": BookOpen,
 };
 
 // Emojis às vezes vêm com ou sem o "seletor de variação" (U+FE0F): compara sem ele.

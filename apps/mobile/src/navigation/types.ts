@@ -50,4 +50,6 @@ export type RootStackParamList = {
   Assinaturas: undefined;
   Dividas: undefined;
   Detectados: undefined;
+  /** Aba "Casal" / "Minha casa". */
+  Casa: undefined;
 };

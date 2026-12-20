@@ -36,6 +36,7 @@ import { ListaComprasScreen } from "../screens/ListaComprasScreen";
 import { AssinaturasScreen } from "../screens/AssinaturasScreen";
 import { DividasScreen } from "../screens/DividasScreen";
 import { DetectadosScreen } from "../screens/DetectadosScreen";
+import { CasaScreen } from "../screens/CasaScreen";
 import { ContaFormScreen } from "../screens/ContaFormScreen";
 import { ContasScreen } from "../screens/ContasScreen";
 import { GastoFormScreen } from "../screens/GastoFormScreen";
@@ -133,7 +134,9 @@ export function RootNavigator() {
             <Stack.Screen name="Fechamento" component={FechamentoScreen} options={{ headerShown: true, title: "Balanço do mês" }} />
             <Stack.Screen name="Categorias" component={CategoriasScreen} options={{ headerShown: true, title: "Categorias" }} />
             <Stack.Screen name="CategoriaForm" component={CategoriaFormScreen} options={{ headerShown: true, title: "Categoria" }} />
-            <Stack.Screen name="Relatorios" component={RelatoriosScreen} options={{ headerShown: true, title: "Relatórios" }} />
+            {/* Abas da barra de baixo: troca sem animação de "empurrar" (fade), como num app de abas. */}
+            <Stack.Screen name="Relatorios" component={RelatoriosScreen} options={{ headerShown: true, title: "Análises", animation: "fade", headerBackVisible: false, headerLeft: () => null }} />
+            <Stack.Screen name="Casa" component={CasaScreen} options={{ headerShown: true, title: "Casal", animation: "fade", headerBackVisible: false, headerLeft: () => null }} />
             <Stack.Screen name="Evolucao" component={EvolucaoScreen} options={{ headerShown: true, title: "Evolução dos meses" }} />
             <Stack.Screen name="Caixinhas" component={CaixinhasScreen} options={{ headerShown: true, title: "Caixinhas" }} />
             <Stack.Screen name="Caixinha" component={CaixinhaScreen} options={{ headerShown: true, title: "Caixinha" }} />
@@ -147,7 +150,7 @@ export function RootNavigator() {
             <Stack.Screen name="Detectados" component={DetectadosScreen} options={{ headerShown: true, title: "📥 Detectados" }} />
             <Stack.Screen name="Dividas" component={DividasScreen} options={{ headerShown: true, title: "Dívidas e parcelamentos" }} />
             <Stack.Screen name="GastoForm" component={GastoFormScreen} options={{ headerShown: true, title: "Nova despesa" }} />
-            <Stack.Screen name="Historico" component={HistoricoScreen} options={{ headerShown: true, title: "Histórico" }} />
+            <Stack.Screen name="Historico" component={HistoricoScreen} options={{ headerShown: true, title: "Movimentos", animation: "fade" }} />
             <Stack.Screen name="Cartoes" component={CartoesScreen} options={{ headerShown: true, title: "Cartões" }} />
             <Stack.Screen name="CartaoDetalhe" component={CartaoDetalheScreen} options={{ headerShown: true, title: "Fatura" }} />
             <Stack.Screen name="CartaoForm" component={CartaoFormScreen} options={{ headerShown: true, title: "Cartão" }} />

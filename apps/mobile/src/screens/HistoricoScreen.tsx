@@ -4,9 +4,10 @@ import { HeaderHeightContext } from "@react-navigation/elements";
 import React, { useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { KeyboardAvoidingView, ScrollView, TouchableOpacity, View } from "react-native";
 import { Text, TextInput } from "../components/Texto";
+import { BarraInferior } from "../components/BarraInferior";
 import { useCasa } from "../casa/CasaContext";
 import { ResultadosBusca } from "../components/BuscaDespesas";
-import { Cartao as CartaoUI, Chip, estiloInput, useEspacoRodape, IconeCategoria } from "../components/ui";
+import { Cartao as CartaoUI, Chip, estiloInput, IconeCategoria } from "../components/ui";
 import { useCartoes, useCategorias, useContasFixas, useGastosDoMes, usePagamentosDoMes } from "../data/hooks";
 import { competencia, contasComoDespesas, contasDoMes } from "../lib/contas";
 import { FORMAS_PAGAMENTO, type Gasto, tituloGasto } from "../data/tipos";
@@ -26,7 +27,6 @@ export function HistoricoScreen({ navigation, route }: Props) {
   useEffect(() => {
     navigation.setOptions({ headerRight: () => <BotaoOlho tamanho={24} /> });
   }, [navigation]);
-  const rodape = useEspacoRodape();
   const hoje = new Date();
   // Abre no mês escolhido na tela inicial (YYYY-MM), ou no atual.
   const mesInicial = route.params?.mes;
@@ -122,7 +122,7 @@ export function HistoricoScreen({ navigation, route }: Props) {
 
   return (
     <KeyboardAvoidingView style={{ flex: 1, backgroundColor: colors.background }} behavior="padding" keyboardVerticalOffset={alturaCabecalho}>
-    <ScrollView ref={rolagem} style={{ backgroundColor: colors.background }} contentContainerStyle={{ padding: spacing.lg, gap: spacing.md, paddingBottom: rodape }} keyboardShouldPersistTaps="handled">
+    <ScrollView ref={rolagem} style={{ backgroundColor: colors.background }} contentContainerStyle={{ padding: spacing.lg, gap: spacing.md, paddingBottom: spacing.xl }} keyboardShouldPersistTaps="handled">
       <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
         <TouchableOpacity onPress={() => mudarMes(-1)} style={{ padding: spacing.sm }}>
           <Text style={{ fontSize: 22, color: colors.accent }}>‹</Text>
@@ -286,6 +286,7 @@ export function HistoricoScreen({ navigation, route }: Props) {
       </>
       )}
     </ScrollView>
+    <BarraInferior atual="Historico" />
     </KeyboardAvoidingView>
   );
 }

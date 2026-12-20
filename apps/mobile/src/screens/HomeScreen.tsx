@@ -1,15 +1,19 @@
 import { useFocusEffect } from "@react-navigation/native";
 import type { NativeStackScreenProps } from "@react-navigation/native-stack";
 import React, { useCallback, useEffect, useState } from "react";
-import { Modal, Pressable, ScrollView, TouchableOpacity, View } from "react-native";
+import { ScrollView, TouchableOpacity, View } from "react-native";
 import { Text } from "../components/Texto";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useAuth } from "../auth/AuthContext";
 import { useCasa } from "../casa/CasaContext";
-import { CartaoSobra, PorCategoria, textoComparacao } from "../components/ResumoMes";
+import { Avatar } from "../components/Avatar";
+import { BarraInferior } from "../components/BarraInferior";
+import { Icone, type NomeIcone } from "../components/Icone";
+import { LogoHelpp } from "../components/Logo";
+import { Barra, PorCategoria, textoComparacao } from "../components/ResumoMes";
 import { StatusSincronizacao } from "../components/StatusSincronizacao";
 import { useDetectados } from "../data/detectados";
-import { Botao, Cartao, useEspacoRodape, IconeCategoria } from "../components/ui";
+import { Cartao, IconeCategoria } from "../components/ui";
 import { useAlertas, useCartoes, useCategorias, useContasFixas, useEntradasDoMes, useFaturasPagas, useGastosCredito, useGastosDoMes, useListaCompras, usePagamentosDoMes, useResumoDoMes, useSaldoAnterior, useSugestoes, useUltimosGastos } from "../data/hooks";
 import { reagendarLembretes } from "../lembretes/lembretes";
 import { migrarRendasParaEntradas } from "../data/migrarRendas";
@@ -29,8 +33,7 @@ type Props = NativeStackScreenProps<RootStackParamList, "Home">;
 export function HomeScreen({ navigation }: Props) {
   const { mostrarValor } = usePrivacidade();
   const { alertas } = useAlertas(mostrarValor);
-  const rodape = useEspacoRodape();
-  const { casa, meuNome } = useCasa();
+  const { casa, meuNome, membros } = useCasa();
   const detectados = useDetectados(casa?.id).lista;
   const { userId } = useAuth();
   // Sugestão nova de outra pessoa da casa: bolinha no ⚙️ (fica em Configurações → Sugestões e melhorias).
@@ -49,7 +52,6 @@ export function HomeScreen({ navigation }: Props) {
   // O aviso "Outubro fechou!" é sempre do mês que acabou de verdade, não do mês escolhido.
   const mesAnterior = new Date(hoje.getFullYear(), hoje.getMonth() - 1, 1);
   const antesDoVisto = new Date(anoVisto, mesVisto - 1, 1);
-  const [escolhendoLancamento, setEscolhendoLancamento] = useState(false);
   const resumoAnterior = useResumoDoMes(mesAnterior.getFullYear(), mesAnterior.getMonth());
   const chaveFechamento = `fechamento_visto:${casa?.id}:${mesAnterior.getFullYear()}-${mesAnterior.getMonth()}`;
   const [fechamentoVisto, setFechamentoVisto] = useState(() => !!lerMeta(chaveFechamento));
@@ -108,32 +110,44 @@ export function HomeScreen({ navigation }: Props) {
   const contasAbertas = contasMes.filter((c) => !c.pagamento);
   const pendentesUrgentes = contasAbertas.filter((c) => c.situacao === "atrasada" || c.situacao === "vence-logo");
 
+  const hora = hoje.getHours();
+  const saudacao = hora < 12 ? "Bom dia" : hora < 18 ? "Boa tarde" : "Boa noite";
+  const eu = membros.find((m) => m.user_id === userId);
+  const casal = membros.length >= 2;
+  const nomeDe = (id: string | null) => membros.find((m) => m.user_id === id)?.nome ?? null;
+  // Disponível = entradas do mês + sobra do mês anterior; quanto dele já foi.
+  const disponivel = entradasMes + saldoMesAnterior.saldo;
+  const temEntradas = entradasMes > 0 || saldoMesAnterior.saldo !== 0;
+  const sobra = disponivel - total;
+  const usoDisponivel = disponivel > 0 ? total / disponivel : 1;
+  const corUso = usoDisponivel >= 1 ? colors.danger : usoDisponivel >= 0.8 ? colors.warning : colors.accent;
+  const avisos = alertas.length + detectados.length;
+
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: colors.background }} edges={["top", "left", "right"]}>
-      <ScrollView contentContainerStyle={{ padding: spacing.lg, gap: spacing.md, paddingBottom: rodape }}>
-        <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "flex-start" }}>
+    <View style={{ flex: 1, backgroundColor: colors.background }}>
+    <SafeAreaView style={{ flex: 1 }} edges={["top", "left", "right"]}>
+      <ScrollView contentContainerStyle={{ padding: spacing.lg, gap: spacing.md, paddingBottom: spacing.xl }}>
+        <View style={{ flexDirection: "row", alignItems: "center", gap: spacing.xs }}>
           <View style={{ flex: 1 }}>
-            <Text style={typography.subtitle}>Olá, {meuNome}</Text>
-            <Text style={typography.title}>{casa.nome}</Text>
+            <LogoHelpp tamanho={26} />
           </View>
-          <BotaoOlho />
-          {/* 🔔 Alertas espertos + movimentações detectadas nas notificações do banco (pedido do dono, 16/12). */}
+          {/* Sino: alertas espertos + movimentações detectadas nas notificações do banco. */}
           <TouchableOpacity onPress={() => navigation.navigate("Alertas")} style={{ padding: spacing.sm }} accessibilityLabel="Notificações">
-            <Text style={{ fontSize: 24 }}>🔔</Text>
-            {alertas.length + detectados.length > 0 && (
-              <View style={{ position: "absolute", top: 2, right: 0, minWidth: 18, height: 18, borderRadius: 9, backgroundColor: colors.danger, alignItems: "center", justifyContent: "center", paddingHorizontal: 4 }}>
-                <Text style={{ color: "#fff", fontSize: 11, fontWeight: "700" }}>{alertas.length + detectados.length}</Text>
-              </View>
-            )}
+            <Icone nome="sino" tamanho={24} cor={colors.textPrimary} />
+            {avisos > 0 && <Bolinha numero={avisos} />}
           </TouchableOpacity>
-          <TouchableOpacity onPress={() => navigation.navigate("Configuracoes")} style={{ padding: spacing.sm }} accessibilityLabel="Configurações">
-            <Text style={{ fontSize: 24 }}>⚙️</Text>
-            {sugestoesDeOutros > 0 && (
-              <View style={{ position: "absolute", top: 2, right: 0, minWidth: 18, height: 18, borderRadius: 9, backgroundColor: colors.danger, alignItems: "center", justifyContent: "center", paddingHorizontal: 4 }}>
-                <Text style={{ color: "#fff", fontSize: 11, fontWeight: "700" }}>{sugestoesDeOutros}</Text>
-              </View>
-            )}
+          {/* Avatar: perfil e configurações (bolinha = sugestão nova de outra pessoa). */}
+          <TouchableOpacity onPress={() => navigation.navigate("Configuracoes")} style={{ padding: 4 }} accessibilityLabel="Configurações e perfil">
+            <Avatar id={userId ?? "eu"} nome={eu?.nome ?? meuNome ?? "?"} tamanho={36} />
+            {sugestoesDeOutros > 0 && <Bolinha numero={sugestoesDeOutros} />}
           </TouchableOpacity>
+        </View>
+
+        <View>
+          <Text style={[typography.title, { fontSize: 24 }]}>
+            {saudacao}, {meuNome}!
+          </Text>
+          <Text style={typography.subtitle}>{casal ? "Nossa vida financeira" : casa.nome}</Text>
         </View>
 
         <StatusSincronizacao />
@@ -142,7 +156,7 @@ export function HomeScreen({ navigation }: Props) {
         {hoje.getDate() <= 7 && !fechamentoVisto && (
           <TouchableOpacity onPress={() => navigation.navigate("Fechamento", {})} activeOpacity={0.8}>
             <Cartao style={{ flexDirection: "row", alignItems: "center", gap: spacing.md, borderColor: colors.accent }}>
-              <Text style={{ fontSize: 26 }}>📅</Text>
+              <Icone nome="calendarioDias" tamanho={24} cor={colors.accent} />
               <View style={{ flex: 1 }}>
                 <Text style={[typography.body, { fontWeight: "700" }]}>{MESES[mesAnterior.getMonth()]} fechou!</Text>
                 <Text style={typography.label}>
@@ -152,116 +166,105 @@ export function HomeScreen({ navigation }: Props) {
                 </Text>
               </View>
               <TouchableOpacity onPress={esconderFechamento} hitSlop={10} accessibilityLabel="Esconder aviso">
-                <Text style={{ fontSize: 18, color: colors.textSecondary }}>✕</Text>
+                <Icone nome="fechar" tamanho={20} cor={colors.textSecondary} />
               </TouchableOpacity>
             </Cartao>
           </TouchableOpacity>
         )}
 
-        <Cartao>
-          <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", marginBottom: spacing.xs }}>
-            <TouchableOpacity onPress={() => mudarMes(-1)} hitSlop={10} accessibilityLabel="Mês anterior" style={{ paddingHorizontal: spacing.sm }}>
-              <Text style={{ fontSize: 24, color: colors.accent }}>‹</Text>
-            </TouchableOpacity>
-            <View style={{ alignItems: "center" }}>
-              <Text style={[typography.body, { fontWeight: "700" }]}>
-                {MESES[mesVisto]} {anoVisto !== hoje.getFullYear() ? anoVisto : ""}
-                {ehFuturo ? " (previsão)" : ""}
+        {/* Cartão principal do mês (‹ › troca o mês; tocar no valor abre os movimentos). */}
+        <Cartao style={{ padding: spacing.lg }}>
+          <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
+            <View style={{ flexDirection: "row", alignItems: "center", backgroundColor: colors.surfaceAlt, borderRadius: 999, borderWidth: 1, borderColor: colors.border }}>
+              <TouchableOpacity onPress={() => mudarMes(-1)} hitSlop={8} accessibilityLabel="Mês anterior" style={{ padding: 6 }}>
+                <Icone nome="esquerda" tamanho={18} cor={colors.textSecondary} />
+              </TouchableOpacity>
+              <Text style={[typography.body, { fontWeight: "600", fontSize: 14, minWidth: 86, textAlign: "center" }]}>
+                {MESES[mesVisto]}
+                {anoVisto !== hoje.getFullYear() ? ` ${anoVisto}` : ""}
               </Text>
-              {!ehMesAtual && (
-                <TouchableOpacity onPress={() => setVisto(new Date(hoje.getFullYear(), hoje.getMonth(), 1))} hitSlop={8}>
-                  <Text style={[typography.label, { color: colors.accent }]}>voltar para o mês atual</Text>
-                </TouchableOpacity>
-              )}
+              <TouchableOpacity onPress={() => mudarMes(1)} hitSlop={8} accessibilityLabel="Próximo mês" style={{ padding: 6 }}>
+                <Icone nome="direita" tamanho={18} cor={colors.textSecondary} />
+              </TouchableOpacity>
             </View>
-            <TouchableOpacity onPress={() => mudarMes(1)} hitSlop={10} accessibilityLabel="Próximo mês" style={{ paddingHorizontal: spacing.sm }}>
-              <Text style={{ fontSize: 24, color: colors.accent }}>›</Text>
+            <BotaoOlho tamanho={24} />
+          </View>
+          {!ehMesAtual && (
+            <TouchableOpacity onPress={() => setVisto(new Date(hoje.getFullYear(), hoje.getMonth(), 1))} hitSlop={8} style={{ marginTop: 6 }}>
+              <Text style={[typography.label, { color: colors.accent }]}>{ehFuturo ? "Previsão · " : ""}voltar para o mês atual</Text>
             </TouchableOpacity>
-          </View>
-          <TouchableOpacity onPress={() => navigation.navigate("Historico", { mes: mesVistoISO })} activeOpacity={0.8}>
-            <Text style={typography.label}>DESPESAS DE {MESES[mesVisto].toUpperCase()}</Text>
-            <Text style={{ fontSize: 34, fontWeight: "700", color: colors.textPrimary, marginTop: spacing.xs }}>{mostrarValor(total)}</Text>
-            {comparacao && <Text style={[typography.label, { color: comparacao.cor }]}>{comparacao.texto}</Text>}
-            <Text style={[typography.label, { color: colors.accent, marginTop: spacing.xs }]}>Ver histórico ›</Text>
+          )}
+          <TouchableOpacity onPress={() => navigation.navigate("Historico", { mes: mesVistoISO })} activeOpacity={0.8} style={{ marginTop: spacing.md }}>
+            <Text style={typography.label}>Despesas do mês</Text>
+            <Text style={{ fontSize: 34, fontWeight: "700", color: colors.textPrimary, marginTop: 2, letterSpacing: -0.5 }}>{mostrarValor(total)}</Text>
+            {comparacao && <Text style={[typography.label, { color: comparacao.cor, fontWeight: "600" }]}>{comparacao.texto}</Text>}
           </TouchableOpacity>
-          <View style={{ marginTop: spacing.md }}>
-            <CartaoSobra
-              total={total}
-              entradas={entradasMes}
-              saldoAnterior={saldoMesAnterior.saldo}
-              nomeMesAnterior={MESES[antesDoVisto.getMonth()]}
-              onPress={() => navigation.navigate("Entradas", { mes: mesVistoISO })}
-            />
-          </View>
+
+          {temEntradas ? (
+            <TouchableOpacity onPress={() => navigation.navigate("Entradas", { mes: mesVistoISO })} activeOpacity={0.8} style={{ marginTop: spacing.md }}>
+              <Barra fracao={usoDisponivel} cor={corUso} />
+              <View style={{ flexDirection: "row", justifyContent: "space-between", marginTop: spacing.md }}>
+                <View>
+                  <Text style={typography.label}>Entradas</Text>
+                  <Text style={[typography.body, { fontWeight: "700", fontSize: 16 }]}>{mostrarValor(entradasMes)}</Text>
+                  {saldoMesAnterior.saldo !== 0 && (
+                    <Text style={[typography.label, { fontSize: 11 }]}>
+                      {saldoMesAnterior.saldo < 0 ? "−" : "+"} sobra de {MESES[antesDoVisto.getMonth()].toLowerCase()} {mostrarValor(Math.abs(saldoMesAnterior.saldo))}
+                    </Text>
+                  )}
+                </View>
+                <View style={{ alignItems: "flex-end" }}>
+                  <Text style={typography.label}>{sobra < 0 ? "Passou" : "Disponível"}</Text>
+                  <Text style={[typography.body, { fontWeight: "700", fontSize: 16, color: sobra < 0 ? colors.danger : colors.accent }]}>{mostrarValor(Math.abs(sobra))}</Text>
+                  <Text style={[typography.label, { fontSize: 11 }]}>{Math.round(usoDisponivel * 100)}% usado</Text>
+                </View>
+              </View>
+            </TouchableOpacity>
+          ) : (
+            <TouchableOpacity onPress={() => navigation.navigate("Entradas", { mes: mesVistoISO })} style={{ marginTop: spacing.md }}>
+              <Text style={[typography.label, { color: colors.accent }]}>+ Lançar as entradas do mês para ver quanto sobra (opcional)</Text>
+            </TouchableOpacity>
+          )}
         </Cartao>
 
-        <Botao titulo="+ Lançamento" onPress={() => setEscolhendoLancamento(true)} style={{ minHeight: 58 }} />
-        <Botao
-          titulo={`🛒 Lista de compras${itensParaComprar ? ` (${itensParaComprar})` : ""}`}
-          onPress={() => navigation.navigate("ListaCompras")}
-          style={{ minHeight: 58 }}
-        />
-        <Botao
-          titulo={`📊 Relatórios${temFaturaAVencer ? "  ⏰" : ""}`}
-          variante="secundario"
-          onPress={() => navigation.navigate("Relatorios")}
-          style={{ minHeight: 58 }}
-        />
-
-        {/* "+ Lançamento": escolhe entre despesa e receita. */}
-        <Modal visible={escolhendoLancamento} transparent animationType="fade" onRequestClose={() => setEscolhendoLancamento(false)}>
-          <Pressable onPress={() => setEscolhendoLancamento(false)} style={{ flex: 1, backgroundColor: "rgba(0,0,0,0.5)", justifyContent: "flex-end" }}>
-            <Pressable style={{ backgroundColor: colors.background, borderTopLeftRadius: 20, borderTopRightRadius: 20, padding: spacing.lg, paddingBottom: rodape, gap: spacing.md }}>
-              <Text style={[typography.label, { textAlign: "center" }]}>O QUE VOCÊ QUER LANÇAR?</Text>
-              <OpcaoLancamento
-                emoji="💸"
-                titulo="Lançar despesa"
-                detalhe="Compra, conta, Pix, cartão, nota fiscal"
-                cor={colors.danger}
-                onPress={() => {
-                  setEscolhendoLancamento(false);
-                  navigation.navigate("GastoForm", {});
-                }}
-              />
-              <OpcaoLancamento
-                emoji="💰"
-                titulo="Lançar receita"
-                detalhe="Salário, atividade extra, comissão, bônus"
-                cor={colors.accent}
-                onPress={() => {
-                  setEscolhendoLancamento(false);
-                  navigation.navigate("ReceitaForm", {});
-                }}
-              />
-            </Pressable>
-          </Pressable>
-        </Modal>
+        {/* Atalhos rápidos */}
+        <View style={{ flexDirection: "row", gap: spacing.sm }}>
+          <Atalho icone="adicionar" rotulo="Lançar" onPress={() => navigation.navigate("GastoForm", {})} destaque />
+          <Atalho icone="compras" rotulo="Compras" numero={itensParaComprar} onPress={() => navigation.navigate("ListaCompras")} />
+          <Atalho icone="recibo" rotulo="Contas" alerta={pendentesUrgentes.length > 0} onPress={() => navigation.navigate("Contas", { mes: mesVistoISO })} />
+          <Atalho icone="relatorios" rotulo="Relatórios" alerta={temFaturaAVencer} onPress={() => navigation.navigate("Relatorios")} />
+        </View>
 
         {contasMes.length > 0 && (
           <TouchableOpacity onPress={() => navigation.navigate("Contas", { mes: mesVistoISO })} activeOpacity={0.8}>
             <Cartao>
-              <View style={{ flexDirection: "row", justifyContent: "space-between" }}>
-                <Text style={typography.label}>CONTAS FIXAS</Text>
+              <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center" }}>
+                <Text style={[typography.body, { fontWeight: "700" }]}>Contas fixas</Text>
                 <Text style={[typography.label, { color: colors.accent }]}>
                   {contasMes.length - contasAbertas.length} de {contasMes.length} pagas ›
                 </Text>
               </View>
               {pendentesUrgentes.length === 0 ? (
-                <Text style={[typography.body, { marginTop: spacing.xs, color: contasAbertas.length ? colors.textPrimary : colors.accent }]}>
-                  {contasAbertas.length ? `Próxima: ${contasAbertas[0].conta.nome} · ${textoSituacao(contasAbertas[0]).toLowerCase()}` : "✅ Todas pagas este mês"}
-                </Text>
+                <View style={{ flexDirection: "row", alignItems: "center", gap: spacing.sm, marginTop: spacing.sm }}>
+                  <Icone nome={contasAbertas.length ? "relogio" : "okCirculo"} tamanho={18} cor={contasAbertas.length ? colors.textSecondary : colors.accent} />
+                  <Text style={[typography.body, { flex: 1, color: contasAbertas.length ? colors.textPrimary : colors.accent }]} numberOfLines={1}>
+                    {contasAbertas.length ? `Próxima: ${contasAbertas[0].conta.nome} · ${textoSituacao(contasAbertas[0]).toLowerCase()}` : "Todas pagas este mês"}
+                  </Text>
+                </View>
               ) : (
                 pendentesUrgentes.slice(0, 3).map((c) => (
-                  <Text key={c.conta.id} style={[typography.body, { marginTop: spacing.xs, color: corSituacao(c) }]}>
-                    {c.situacao === "atrasada" ? "⚠️" : "⏰"} {c.conta.nome}{c.conta.valor ? ` (${mostrarValor(c.conta.valor)})` : ""} · {textoSituacao(c).toLowerCase()}
-                  </Text>
+                  <View key={c.conta.id} style={{ flexDirection: "row", alignItems: "center", gap: spacing.sm, marginTop: spacing.sm }}>
+                    <Icone nome={c.situacao === "atrasada" ? "alerta" : "relogio"} tamanho={18} cor={corSituacao(c)} />
+                    <Text style={[typography.body, { flex: 1, color: corSituacao(c) }]} numberOfLines={1}>
+                      {c.conta.nome}
+                      {c.conta.valor ? ` (${mostrarValor(c.conta.valor)})` : ""} · {textoSituacao(c).toLowerCase()}
+                    </Text>
+                  </View>
                 ))
               )}
             </Cartao>
           </TouchableOpacity>
         )}
-
-
 
         <PorCategoria
           gastos={despesasMes}
@@ -272,21 +275,31 @@ export function HomeScreen({ navigation }: Props) {
 
         {ultimos.length > 0 && (
           <Cartao style={{ paddingVertical: spacing.xs }}>
-            <Text style={[typography.label, { paddingVertical: spacing.sm }]}>ÚLTIMOS LANÇAMENTOS</Text>
-            {ultimos.map((g, i) => {
+            <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center", paddingVertical: spacing.sm }}>
+              <Text style={[typography.body, { fontWeight: "700" }]}>Últimos lançamentos</Text>
+              <TouchableOpacity onPress={() => navigation.navigate("Historico", {})} hitSlop={8}>
+                <Text style={[typography.label, { color: colors.accent }]}>Ver todos ›</Text>
+              </TouchableOpacity>
+            </View>
+            {ultimos.map((g) => {
               const cat = g.categoria_id ? categoriaPorId.get(g.categoria_id) : undefined;
+              const quem = casal ? nomeDe(g.pago_por) : null;
               return (
                 <TouchableOpacity
                   key={g.id}
                   onPress={() => navigation.navigate("GastoForm", { gastoId: g.id })}
-                  style={{ flexDirection: "row", alignItems: "center", paddingVertical: spacing.sm, borderTopWidth: 1, borderTopColor: colors.border }}
+                  style={{ flexDirection: "row", alignItems: "center", gap: spacing.sm, paddingVertical: spacing.sm, borderTopWidth: 1, borderTopColor: colors.border }}
                 >
-                  <IconeCategoria categoria={cat} style={{ marginRight: spacing.sm }} />
+                  <IconeCategoria categoria={cat} />
                   <View style={{ flex: 1 }}>
                     <Text style={typography.body} numberOfLines={1}>{tituloGasto(g, cat?.nome)}</Text>
-                    <Text style={typography.label}>{rotuloDia(g.data)}</Text>
+                    <Text style={typography.label} numberOfLines={1}>
+                      {cat?.nome ? `${cat.nome} · ` : ""}
+                      {rotuloDia(g.data)}
+                      {quem ? ` · ${quem}` : ""}
+                    </Text>
                   </View>
-                  <Text style={[typography.body, { fontWeight: "600" }]}>{mostrarValor(g.valor)}</Text>
+                  <Text style={[typography.body, { fontWeight: "600", color: colors.danger }]}>−{mostrarValor(g.valor)}</Text>
                 </TouchableOpacity>
               );
             })}
@@ -294,25 +307,35 @@ export function HomeScreen({ navigation }: Props) {
         )}
       </ScrollView>
     </SafeAreaView>
+    <BarraInferior atual="Home" />
+    </View>
   );
 }
 
-/** Opção grande do "+ Lançamento" (despesa ou receita). */
-function OpcaoLancamento({ emoji, titulo, detalhe, cor, onPress }: { emoji: string; titulo: string; detalhe: string; cor: string; onPress: () => void }) {
+/** Número vermelho em cima de um ícone. */
+function Bolinha({ numero }: { numero: number }) {
+  return (
+    <View style={{ position: "absolute", top: 0, right: -2, minWidth: 18, height: 18, borderRadius: 9, backgroundColor: colors.danger, alignItems: "center", justifyContent: "center", paddingHorizontal: 4, borderWidth: 2, borderColor: colors.background }}>
+      <Text style={{ color: "#fff", fontSize: 10, fontWeight: "700" }}>{numero > 99 ? "99+" : numero}</Text>
+    </View>
+  );
+}
+
+/** Atalho quadrado da tela inicial. */
+function Atalho({ icone, rotulo, onPress, numero, alerta, destaque }: { icone: NomeIcone; rotulo: string; onPress: () => void; numero?: number; alerta?: boolean; destaque?: boolean }) {
   return (
     <TouchableOpacity
       onPress={onPress}
-      activeOpacity={0.8}
-      style={{ flexDirection: "row", alignItems: "center", gap: spacing.md, padding: spacing.md, borderRadius: 14, borderWidth: 1, borderColor: cor, backgroundColor: colors.surface }}
+      activeOpacity={0.85}
+      accessibilityLabel={rotulo}
+      style={{ flex: 1, alignItems: "center", gap: 6, paddingVertical: spacing.md, borderRadius: 18, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface }}
     >
-      <View style={{ width: 48, height: 48, borderRadius: 24, backgroundColor: cor, alignItems: "center", justifyContent: "center" }}>
-        <Text style={{ fontSize: 24 }}>{emoji}</Text>
+      <View style={{ width: 40, height: 40, borderRadius: 20, alignItems: "center", justifyContent: "center", backgroundColor: destaque ? colors.accent : colors.surfaceAlt }}>
+        <Icone nome={icone} tamanho={20} cor={destaque ? colors.accentContrast : colors.accent} />
       </View>
-      <View style={{ flex: 1 }}>
-        <Text style={[typography.body, { fontWeight: "700", fontSize: 17 }]}>{titulo}</Text>
-        <Text style={typography.label}>{detalhe}</Text>
-      </View>
-      <Text style={{ color: colors.textSecondary, fontSize: 20 }}>›</Text>
+      <Text style={{ fontSize: 12, fontWeight: "600", color: colors.textPrimary }} numberOfLines={1}>{rotulo}</Text>
+      {(numero ?? 0) > 0 && <Bolinha numero={numero!} />}
+      {alerta && !numero && <View style={{ position: "absolute", top: 8, right: 10, width: 10, height: 10, borderRadius: 5, backgroundColor: colors.warning }} />}
     </TouchableOpacity>
   );
 }
