@@ -363,6 +363,9 @@ export function HistoricoScreen({ navigation, route }: Props) {
                   ))}
                 </>
               ) : null}
+              {casal && escopo !== "todas" && (
+                <Chip rotulo={`${escopo === "minhas" ? "Só minhas" : "Da casa"}  ✕`} ativo onPress={() => setEscopo("todas")} />
+              )}
               <View style={{ flex: 1 }} />
               <TouchableOpacity
                 onPress={() => setFiltrosAbertos(!filtrosAbertos)}
@@ -432,6 +435,11 @@ export function HistoricoScreen({ navigation, route }: Props) {
             {!carregando && movimentos.length === 0 && (
               <Text style={[typography.body, { color: colors.textSecondary, textAlign: "center", marginTop: spacing.lg }]}>
                 {tipo === "entradas" ? "Nenhuma entrada por aqui." : tipo === "despesas" ? "Nenhuma despesa por aqui." : "Nenhum movimento por aqui."}
+                {qtdFiltros > 0
+                  ? escopo === "minhas"
+                    ? "\nO filtro \"Só minhas\" mostra só as despesas marcadas como \"só minha\" (fora do acerto). Toque no ✕ para ver todas."
+                    : "\nHá filtros ligados — toque no funil e em \"Limpar filtros\"."
+                  : ""}
               </Text>
             )}
 
