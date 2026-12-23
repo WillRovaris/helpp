@@ -5,7 +5,7 @@ import React, { useCallback, useContext, useEffect, useMemo, useRef, useState } 
 import { KeyboardAvoidingView, ScrollView, TouchableOpacity, View } from "react-native";
 import { Text, TextInput } from "../components/Texto";
 import { BarraInferior } from "../components/BarraInferior";
-import { Icone } from "../components/Icone";
+import { Icone, ICONES } from "../components/Icone";
 import { useAuth } from "../auth/AuthContext";
 import { useCasa } from "../casa/CasaContext";
 import { ResultadosBusca } from "../components/BuscaDespesas";
@@ -93,6 +93,8 @@ export function HistoricoScreen({ navigation, route }: Props) {
     if (filtroPagamento.startsWith("cartao:")) return g.cartao_id === filtroPagamento.slice(7);
     return g.forma_pagamento === filtroPagamento;
   };
+  // De quem é a despesa: quem pagou; se ninguém foi marcado, quem lançou.
+  const donoDa = (g: Gasto) => g.pago_por ?? ((g as Gasto & { created_by?: string | null }).created_by ?? null);
   const passaEscopo = (g: Gasto) =>
     escopo === "todas" ? true : escopo === "compartilhadas" ? !g.pessoal : !!g.pessoal && g.pago_por === userId;
   // Contas fixas do mês ainda não pagas entram como despesas comuns (no dia do vencimento).
@@ -100,7 +102,7 @@ export function HistoricoScreen({ navigation, route }: Props) {
   // Filtrar uma principal mostra também as subcategorias dela.
   const familiaFiltro = filtroCategoria ? idsDaFamilia(filtroCategoria, categorias) : null;
   const despesas = [...gastos, ...contasAPagar].filter(
-    (g) => (!familiaFiltro || (!!g.categoria_id && familiaFiltro.has(g.categoria_id))) && (!filtroPessoa || g.pago_por === filtroPessoa) && passaPagamento(g) && passaEscopo(g),
+    (g) => (!familiaFiltro || (!!g.categoria_id && familiaFiltro.has(g.categoria_id))) && (!filtroPessoa || donoDa(g) === filtroPessoa) && passaPagamento(g) && passaEscopo(g),
   );
   // Categoria e forma de pagamento são só de despesa: com elas marcadas, as entradas saem da lista.
   const entradasFiltradas =
@@ -114,7 +116,8 @@ export function HistoricoScreen({ navigation, route }: Props) {
   const totalDespesas = despesas.reduce((s, g) => s + g.valor, 0);
   const totalEntradas = entradasFiltradas.reduce((s, r) => s + r.valor, 0);
   const saldo = totalEntradas - totalDespesas;
-  const qtdFiltros = (filtroCategoria ? 1 : 0) + (filtroPagamento ? 1 : 0) + (filtroPessoa ? 1 : 0);
+  // A pessoa fica nos botões de fora; o funil conta categoria, forma de pagamento e Da casa/Só minhas.
+  const qtdFiltros = (filtroCategoria ? 1 : 0) + (filtroPagamento ? 1 : 0) + (escopo !== "todas" ? 1 : 0);
 
   const movimentos: Movimento[] = useMemo(() => {
     const lista: Movimento[] = [];
@@ -167,7 +170,7 @@ export function HistoricoScreen({ navigation, route }: Props) {
   function limparFiltros() {
     setFiltroCategoria(null);
     setFiltroPagamento(null);
-    setFiltroPessoa(null);
+    setEscopo("todas");
   }
 
   function linhaDespesa(g: Gasto) {
@@ -350,13 +353,14 @@ export function HistoricoScreen({ navigation, route }: Props) {
               })}
             </View>
 
-            {/* Casal: compartilhadas × só minhas; e o botão de filtros */}
+            {/* Casal: de quem é (Todas · cada pessoa); e o botão de filtros */}
             <View style={{ flexDirection: "row", alignItems: "center", gap: spacing.sm, flexWrap: "wrap" }}>
               {casal ? (
                 <>
-                  <Chip rotulo="Todas" ativo={escopo === "todas"} onPress={() => setEscopo("todas")} />
-                  <Chip rotulo="Da casa" ativo={escopo === "compartilhadas"} onPress={() => setEscopo(escopo === "compartilhadas" ? "todas" : "compartilhadas")} />
-                  <Chip rotulo="Só minhas" ativo={escopo === "minhas"} onPress={() => setEscopo(escopo === "minhas" ? "todas" : "minhas")} />
+                  <Chip rotulo="Todas" ativo={!filtroPessoa} onPress={() => setFiltroPessoa(null)} />
+                  {membros.map((m) => (
+                    <Chip key={m.user_id} rotulo={m.nome} desenho={ICONES.pessoa} ativo={filtroPessoa === m.user_id} onPress={() => setFiltroPessoa(filtroPessoa === m.user_id ? null : m.user_id)} />
+                  ))}
                 </>
               ) : null}
               <View style={{ flex: 1 }} />
@@ -405,12 +409,11 @@ export function HistoricoScreen({ navigation, route }: Props) {
 
                 {casal && (
                   <>
-                    <Text style={[typography.label, { marginTop: spacing.xs }]}>Quem pagou / recebeu</Text>
+                    <Text style={[typography.label, { marginTop: spacing.xs }]}>Despesas da casa ou só minhas</Text>
                     <View style={{ flexDirection: "row", gap: spacing.sm, flexWrap: "wrap" }}>
-                      <Chip rotulo="Todos" ativo={!filtroPessoa} onPress={() => setFiltroPessoa(null)} />
-                      {membros.map((m) => (
-                        <Chip key={m.user_id} rotulo={m.nome} ativo={filtroPessoa === m.user_id} onPress={() => setFiltroPessoa(filtroPessoa === m.user_id ? null : m.user_id)} />
-                      ))}
+                      <Chip rotulo="Todas" ativo={escopo === "todas"} onPress={() => setEscopo("todas")} />
+                      <Chip rotulo="Da casa" ativo={escopo === "compartilhadas"} onPress={() => setEscopo(escopo === "compartilhadas" ? "todas" : "compartilhadas")} />
+                      <Chip rotulo="Só minhas" ativo={escopo === "minhas"} onPress={() => setEscopo(escopo === "minhas" ? "todas" : "minhas")} />
                     </View>
                   </>
                 )}
